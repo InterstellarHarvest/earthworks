@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#24342f" />
+    <title>Earthworks: Municipal Matters</title>
+    <meta name="description" content="An isometric environmental management game about evidence, infrastructure, and municipal tradeoffs." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23263432'/%3E%3Cpath d='M3 18 16 10l13 8-13 8L3 18Z' fill='%2375a85d'/%3E%3Cpath d='M14 6h4v14h-4z' fill='%23e1d3a5'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-page">
+      <section class="game-frame" aria-label="Earthworks game prototype">
+        <header class="top-hud bevel">
+          <div class="brand-lockup">
+            <div class="brand-mark" aria-hidden="true"></div>
+            <div><h1>Earthworks</h1><p>Municipal Matters</p></div>
+          </div>
+          <div class="scenario-name"><span>Scenario 01</span><strong>Riverbend Power</strong></div>
+          <div class="time-cluster">
+            <div class="date-display"><span class="icon calendar">▦</span><span><small id="day-number">Day 1</small><strong id="current-date">Mar 1, 2032</strong></span></div>
+            <div class="time-controls" aria-label="Simulation speed">
+              <button id="pause-button" class="active" aria-label="Pause" title="Pause [Space]">Ⅱ</button>
+              <button id="play-button" aria-label="Play at normal speed" title="Play at 1× speed">▶</button>
+              <button id="fast-button" aria-label="Play at double speed" title="Play at 2× speed">▶▶<em>2×</em></button>
+            </div>
+          </div>
+          <div class="funds-display"><span>Project reserve</span><strong id="funds-value">$14.80M</strong><small id="daily-balance" class="positive">+$33K/day</small></div>
+          <div class="utility-buttons"><button id="save-button" aria-label="Save game" title="Save game">▣</button><button id="help-button" aria-label="Field guide" title="Field guide">?</button></div>
+        </header>
+
+        <div class="world-wrap" id="world-wrap">
+          <canvas id="game-canvas" width="960" height="600" aria-label="Isometric map of Riverbend. Select buildings to inspect and manage them."></canvas>
+
+          <nav class="tool-dock bevel" aria-label="Consultant tools">
+            <button class="tool-button active" data-tool="select" data-tooltip="Select and inspect" aria-label="Select and inspect">➤</button>
+            <button class="tool-button" data-tool="build" data-tooltip="Construction projects" aria-label="Construction projects">▰</button>
+            <button class="tool-button" data-overlay="air" data-tooltip="Air-quality overlay" aria-label="Air-quality overlay">≋</button>
+            <button class="tool-button" data-overlay="water" data-tooltip="Water-impact overlay" aria-label="Water-impact overlay">◆</button>
+            <button class="tool-button" data-overlay="power" data-tooltip="Power-grid overlay" aria-label="Power-grid overlay">ϟ</button>
+            <button class="tool-button" data-panel="budget" data-tooltip="Municipal budget" aria-label="Municipal budget">$</button>
+            <button class="tool-button" data-panel="advisors" data-tooltip="Department advisors" aria-label="Department advisors">▣<i id="advisor-alert"></i></button>
+            <button class="tool-button" data-panel="objectives" data-tooltip="Scenario objectives" aria-label="Scenario objectives">⚑</button>
+          </nav>
+
+          <aside id="build-drawer" class="build-drawer bevel hidden" aria-label="Construction projects"></aside>
+          <div id="map-tooltip" class="map-tooltip bevel hidden"></div>
+          <div id="radial-menu" class="radial-menu hidden" aria-live="polite"></div>
+
+          <div class="objective-ribbon bevel"><span>Consultant brief</span><strong id="current-prompt">Select the generating station and collect air and water evidence.</strong><i id="stable-days"></i></div>
+
+          <aside class="metric-panel bevel" aria-label="Environmental indicators">
+            <div class="metric-panel-heading"><strong>Town indicators</strong><span>Daily</span></div>
+            <div id="metric-list"></div>
+          </aside>
+
+          <button id="advisor-toast" class="advisor-toast bevel" aria-label="Open latest department advice"></button>
+          <div id="project-strip" class="project-strip bevel hidden"></div>
+          <div id="game-notice" class="game-notice bevel hidden"></div>
+        </div>
+
+        <div id="intro-screen" class="modal-backdrop intro-backdrop">
+          <section class="intro-card bevel" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+            <div class="intro-seal" aria-hidden="true"></div>
+            <p class="eyebrow">New municipal contract</p>
+            <h2 id="intro-title">Riverbend Power</h2>
+            <p class="intro-lead">Fish are dying near the old mill, haze complaints are rising, and the town council needs evidence—not guesses.</p>
+            <div class="intro-grid">
+              <article><span>01</span><strong>Investigate</strong><p>Select buildings and collect air, water, and runoff evidence.</p></article>
+              <article><span>02</span><strong>Intervene</strong><p>Repair, upgrade, construct, and manage operations.</p></article>
+              <article><span>03</span><strong>Prove recovery</strong><p>Meet environmental goals without bankrupting the town or losing power.</p></article>
+            </div>
+            <div class="contract-row"><span><small>Project reserve</small><strong>$14.8 million</strong></span><span><small>Starting date</small><strong>March 1, 2032</strong></span><span><small>Target play time</small><strong>12–18 minutes</strong></span></div>
+            <button id="start-button" class="primary-button">Accept consultancy</button>
+            <small class="intro-note">The clock begins at 1× speed. Pause whenever you need to inspect reports.</small>
+          </section>
+        </div>
+
+        <div id="modal-backdrop" class="modal-backdrop hidden">
+          <section id="game-modal" class="game-modal bevel" role="dialog" aria-modal="true">
+            <button id="modal-close" class="modal-close" aria-label="Close report">×</button>
+            <div id="modal-content"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

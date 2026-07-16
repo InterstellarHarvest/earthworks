@@ -1,0 +1,64 @@
+# Earthworks: Municipal Matters
+
+An isometric, browser-based environmental management game inspired by the clarity and charm of classic 1990s simulation games.
+
+## Playable prototype
+
+The first scenario, **Riverbend Power**, asks the player to serve as a newly hired municipal resilience consultant. The town has rising haze complaints, dying fish, farm runoff, a limited capital reserve, and a power grid that cannot tolerate careless decisions.
+
+The prototype includes:
+
+- A fixed-screen 18×18 isometric town rendered in code-native pixel art
+- Text radial interaction menus for every selectable building
+- A deterministic day-by-day simulation with pause, 1×, and 2× speed
+- Air, water, nutrient, habitat, public-health, electricity, and economic systems
+- Capital costs, daily operating costs, agriculture, tourism, and electricity export revenue
+- Plant operation modes, environmental testing, construction projects, and gradual recovery
+- Six portrait department advisors with situation-aware guidance
+- Air, water, and electricity overlays
+- Scenario objectives, failure conditions, automatic saving, and keyboard controls
+- Responsive desktop-first layout with a landscape fallback for smaller screens
+
+## Run locally
+
+No dependency installation or build step is required.
+
+```bash
+npm run dev
+```
+
+Then open `http://localhost:4173`.
+
+## Tests
+
+```bash
+npm test
+```
+
+The simulation tests cover daily accounting, evidence-gated projects, a successful recovery path, and a grid-reliability failure path.
+
+## Structure
+
+```text
+index.html          Game shell and accessible interface structure
+styles.css          Classic beveled UI and responsive layout
+src/data.js         Scenario, buildings, advisors, projects, and starting state
+src/simulation.js   Pure daily simulation and player actions
+src/renderer.js     Isometric terrain and code-native pixel sprites
+src/main.js         Input, UI panels, radial menus, saving, and game loop
+tests/              Deterministic simulation checks
+```
+
+The simulation, rendering, interface, and content are deliberately separated so costs, timings, scenario rules, art palettes, or UI behavior can be changed without loading one enormous source file.
+
+## Controls
+
+- Click a building: open its text radial menu
+- Space: pause or resume
+- 1: normal speed
+- 2: double speed
+- Escape: close a report or cancel the current selection
+
+## Prototype note
+
+Environmental values and prices are tuned for a short educational scenario. Before classroom release, scenario data should be reviewed against selected NGSS performance expectations and cited real-world datasets.

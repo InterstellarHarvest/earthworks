@@ -1,0 +1,58 @@
+export const WORLD = { cols: 18, rows: 18, width: 960, height: 600, tileW: 42, tileH: 21, originX: 480, originY: 102 };
+
+export const BUILDINGS = [
+  { id:"power-plant", kind:"powerPlant", name:"Riverbend Generating Station", x:13, y:12, w:2, h:2, description:"A 32 MW municipal gas plant. Recent complaints mention haze and unusually warm water downstream." },
+  { id:"town-hall", kind:"townHall", name:"Riverbend Town Hall", x:4, y:11, description:"The consultant office, department advisors, town budget, and scenario objectives are managed here." },
+  { id:"north-farm", kind:"farmstead", name:"Northbank Cooperative", x:3, y:4, description:"A productive cooperative growing corn and vegetables along the upper river valley." },
+  { id:"market", kind:"market", name:"Riverside Market", x:5, y:8, description:"Local produce, shops, and weekend stalls generate tax and agricultural income." },
+  { id:"school", kind:"school", name:"Riverbend Middle School", x:2, y:13, description:"A sensitive population center. The health department closely watches local air quality." },
+  { id:"homes-west", kind:"homes", name:"Willow Street Homes", x:2, y:10, description:"A compact neighborhood downwind of the generating station during prevailing summer winds." },
+  { id:"homes-east", kind:"homes", name:"Millbank Homes", x:6, y:12, description:"Homes near the riverfront. Water quality and tourism strongly affect this neighborhood." },
+  { id:"waterfront", kind:"waterfront", name:"Old Mill Waterfront", x:7, y:10, description:"A small public promenade whose visitors and businesses depend on a healthy river." },
+  { id:"substation", kind:"substation", name:"Regional Grid Intertie", x:15, y:9, description:"Imports electricity during shortages and exports up to 12 MW when Riverbend has a surplus." },
+  { id:"solar-site", kind:"solarSite", name:"South Ridge Municipal Parcel", x:15, y:15, w:2, h:2, description:"A cleared brownfield with a completed grid study—suitable for a 10 MW solar farm." },
+  { id:"wetland-site", kind:"wetlandSite", name:"Southbank Wetland", x:9, y:15, w:2, h:2, description:"A degraded floodplain wetland that once filtered runoff and supported river habitat." },
+  { id:"treatment", kind:"treatment", name:"Municipal Water Works", x:11, y:7, description:"Treats drinking water for Riverbend. Intake sensors provide a second view of river conditions." }
+];
+
+export const PROJECTS = {
+  scrubber:{ name:"High-efficiency emissions controls", short:"Emissions retrofit", target:"power-plant", cost:3200000, days:45, description:"Replace the failed catalytic controls and modernize continuous emissions monitoring.", impact:"Cuts plant air pollutants about 76%; output is reduced during work.", advisor:"environment", requires:"testedAir" },
+  cooling:{ name:"Closed-loop cooling retrofit", short:"Cooling retrofit", target:"power-plant", cost:4800000, days:60, description:"Replace once-through discharge with a recirculating cooling loop and heat exchanger.", impact:"Cuts thermal discharge about 84%; output is reduced during work.", advisor:"utilities", requires:"testedWater" },
+  precisionFarm:{ name:"Precision nutrient program", short:"Farm nutrient plan", target:"north-farm", cost:900000, days:30, description:"Fund soil mapping, split fertilizer applications, and vegetated buffer strips.", impact:"Cuts nutrient runoff and gradually improves farm revenue.", advisor:"planning", requires:"testedFarm" },
+  solarFarm:{ name:"South Ridge solar farm", short:"10 MW solar farm", target:"solar-site", cost:6400000, days:75, description:"Construct a 10 MW municipal solar array using a pre-approved clean-energy grant.", impact:"Produces clean power and can earn export revenue when supply exceeds demand.", advisor:"utilities" },
+  wetlandRestoration:{ name:"Southbank wetland restoration", short:"Restore wetland", target:"wetland-site", cost:2400000, days:55, description:"Reconnect the floodplain, remove fill, and replant native wetland vegetation.", impact:"Speeds river recovery, filters nutrients, and supports ecotourism.", advisor:"environment", requiresAny:["testedWater","testedFarm"] }
+};
+
+export const ADVISORS = [
+  { id:"environment", name:"Dr. Lena Ortiz", role:"Environmental Science", color:"#4f7651", skin:"#b96f4b", hair:"#32251f", jacket:"#3f6654" },
+  { id:"utilities", name:"Samir Patel", role:"Utilities Engineering", color:"#46758a", skin:"#9d6044", hair:"#211d1b", jacket:"#315e73" },
+  { id:"budget", name:"Mara Chen", role:"Budget Office", color:"#9a7540", skin:"#d29b72", hair:"#28201f", jacket:"#70512e" },
+  { id:"health", name:"Dr. June Bell", role:"Public Health", color:"#8a5570", skin:"#6f4435", hair:"#17191d", jacket:"#774b64" },
+  { id:"planning", name:"Eli Mercer", role:"Planning & Agriculture", color:"#7d6a3e", skin:"#d59a6f", hair:"#59402c", jacket:"#5f6741" },
+  { id:"community", name:"Rosa Alvarez", role:"Community Liaison", color:"#8a5a47", skin:"#a85f42", hair:"#2b1b18", jacket:"#7a4739" }
+];
+
+export function terrainKind(x,y){
+  if(x===8||x===9) return "water";
+  if(y===9&&x!==8&&x!==9) return "road";
+  if(x>=1&&x<=6&&y>=1&&y<=6) return "farm";
+  if(x>=10&&x<=16&&y>=11&&y<=16) return "concrete";
+  if(x>=6&&x<=10&&y>=13) return "wetland";
+  if((x+y)%11===0) return "soil";
+  return "grass";
+}
+
+export function initialState(){
+  return {
+    version:1,date:"2032-03-01",day:0,speed:0,funds:14800000,plantMode:"full",intro:false,
+    activeProjects:[],completedProjects:[],stableDays:0,lowReliabilityDays:0,
+    metrics:{air:47,river:38,nutrients:57,habitat:42,health:76,support:61,demand:24,local:32,imports:0,exports:8,reliability:100,plant:32,solar:0,emissions:74,thermal:64},
+    ledger:{taxes:55000,agriculture:18000,tourism:5000,electricity:56640,civic:72000,plant:29184,imports:0,net:33456},
+    flags:{testedAir:false,testedWater:false,testedFarm:false,completed:false,failed:false,unread:true,seen:["welcome","first-tests"]},
+    messages:[
+      {id:"welcome",advisor:"community",day:0,text:"Welcome to Riverbend. Fish are dying near the old mill, haze complaints are rising, and the council wants evidence before funding repairs."},
+      {id:"first-tests",advisor:"environment",day:0,text:"Start with measurements. Test the generating station's air emissions and cooling-water discharge, then compare upstream farm runoff."}
+    ],
+    activity:["Consultant appointed by Riverbend Town Council.","Initial project reserve: $14.8 million."]
+  };
+}
