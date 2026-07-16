@@ -22,7 +22,7 @@ The prototype includes:
 - Animated municipal vehicles, river traffic, farm activity, wildlife, construction, and environmental recovery states
 - Terrain-aware placement rules for roads, water access, industrial pads, wetlands, and overlapping footprints
 - Pixel-accurate building hit masks and sprite-outline hover/selection feedback
-- Three-frame functional idle animations for the mill, water works, and completed solar farm
+- Three-frame functional idle animations across nine building types, including both power-plant states
 
 ## Run locally
 

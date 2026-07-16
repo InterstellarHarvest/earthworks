@@ -5,15 +5,36 @@ const ASSET_ROOT = "./assets/sprites";
 const spriteSources = {
   "power-dirty": `${ASSET_ROOT}/buildings/power-dirty.png`,
   "power-clean": `${ASSET_ROOT}/buildings/power-clean.png`,
+  "power-dirty-frame-1": `${ASSET_ROOT}/buildings/power-dirty-frame-1.png`,
+  "power-dirty-frame-2": `${ASSET_ROOT}/buildings/power-dirty-frame-2.png`,
+  "power-dirty-frame-3": `${ASSET_ROOT}/buildings/power-dirty-frame-3.png`,
+  "power-clean-frame-1": `${ASSET_ROOT}/buildings/power-clean-frame-1.png`,
+  "power-clean-frame-2": `${ASSET_ROOT}/buildings/power-clean-frame-2.png`,
+  "power-clean-frame-3": `${ASSET_ROOT}/buildings/power-clean-frame-3.png`,
   "town-hall": `${ASSET_ROOT}/buildings/town-hall.png`,
+  "town-hall-frame-1": `${ASSET_ROOT}/buildings/town-hall-frame-1.png`,
+  "town-hall-frame-2": `${ASSET_ROOT}/buildings/town-hall-frame-2.png`,
+  "town-hall-frame-3": `${ASSET_ROOT}/buildings/town-hall-frame-3.png`,
   farmstead: `${ASSET_ROOT}/buildings/farmstead.png`,
+  "farmstead-frame-1": `${ASSET_ROOT}/buildings/farmstead-frame-1.png`,
+  "farmstead-frame-2": `${ASSET_ROOT}/buildings/farmstead-frame-2.png`,
+  "farmstead-frame-3": `${ASSET_ROOT}/buildings/farmstead-frame-3.png`,
   market: `${ASSET_ROOT}/buildings/market.png`,
+  "market-frame-1": `${ASSET_ROOT}/buildings/market-frame-1.png`,
+  "market-frame-2": `${ASSET_ROOT}/buildings/market-frame-2.png`,
+  "market-frame-3": `${ASSET_ROOT}/buildings/market-frame-3.png`,
   school: `${ASSET_ROOT}/buildings/school.png`,
   homes: `${ASSET_ROOT}/buildings/homes.png`,
   waterworks: `${ASSET_ROOT}/buildings/waterworks.png`,
   substation: `${ASSET_ROOT}/buildings/substation.png`,
+  "substation-frame-1": `${ASSET_ROOT}/buildings/substation-frame-1.png`,
+  "substation-frame-2": `${ASSET_ROOT}/buildings/substation-frame-2.png`,
+  "substation-frame-3": `${ASSET_ROOT}/buildings/substation-frame-3.png`,
   "solar-farm": `${ASSET_ROOT}/buildings/solar-farm.png`,
   wetland: `${ASSET_ROOT}/buildings/wetland.png`,
+  "wetland-frame-1": `${ASSET_ROOT}/buildings/wetland-frame-1.png`,
+  "wetland-frame-2": `${ASSET_ROOT}/buildings/wetland-frame-2.png`,
+  "wetland-frame-3": `${ASSET_ROOT}/buildings/wetland-frame-3.png`,
   waterfront: `${ASSET_ROOT}/buildings/waterfront.png`,
   "waterfront-frame-1": `${ASSET_ROOT}/buildings/waterfront-frame-1.png`,
   "waterfront-frame-2": `${ASSET_ROOT}/buildings/waterfront-frame-2.png`,
@@ -271,12 +292,17 @@ const animationFrame = (time, seconds = 0.72) => Math.floor(time / (seconds * 10
 
 function buildingSprite(building, state, time = 0) {
   if (building.kind === "powerPlant") {
-    return { key: projectComplete(state, "scrubber") && projectComplete(state, "cooling") ? "power-clean" : "power-dirty", scale: 1.03, lift: 12 };
+    const stateName = projectComplete(state, "scrubber") && projectComplete(state, "cooling") ? "clean" : "dirty";
+    return { key: `power-${stateName}-frame-${animationFrame(time + 180, 0.82)}`, scale: 1.01, lift: 12 };
   }
+  if (building.kind === "townHall") return { key: `town-hall-frame-${animationFrame(time + 420, 1.16)}`, scale: 0.91, lift: 3 };
+  if (building.kind === "farmstead") return { key: `farmstead-frame-${animationFrame(time + 760, 1.02)}`, scale: 0.93, lift: 1 };
+  if (building.kind === "market") return { key: `market-frame-${animationFrame(time + 260, 0.84)}`, scale: 0.84, lift: 2 };
+  if (building.kind === "substation") return { key: `substation-frame-${animationFrame(time + 610, 0.66)}`, scale: 0.83, lift: 0 };
   if (building.kind === "waterfront") return { key: `waterfront-frame-${animationFrame(time, 0.62)}`, scale: 0.9, lift: 2 };
   if (building.kind === "treatment") return { key: `waterworks-frame-${animationFrame(time, 0.78)}`, scale: 0.88, lift: 2 };
   if (building.kind === "solarSite" && projectComplete(state, "solarFarm")) return { key: `solar-frame-${animationFrame(time, 0.92)}`, scale: 0.93, lift: 10 };
-  if (building.kind === "wetlandSite" && projectComplete(state, "wetlandRestoration")) return { key: "wetland", scale: 1.1, lift: 13 };
+  if (building.kind === "wetlandSite" && projectComplete(state, "wetlandRestoration")) return { key: `wetland-frame-${animationFrame(time + 330, 0.94)}`, scale: 0.98, lift: 13 };
   const art = buildingArt[building.kind];
   return art ? { ...art } : null;
 }

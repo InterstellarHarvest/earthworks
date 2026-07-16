@@ -5,9 +5,13 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
+const animationPrefixes = ["waterfront", "waterworks", "solar", "power-dirty", "power-clean", "farmstead", "market", "substation", "town-hall", "wetland"];
 const sprites = {
   advisors: ["budget", "community", "environment", "health", "planning", "utilities"],
-  buildings: ["farmstead", "homes", "market", "power-clean", "power-dirty", "school", "solar-farm", "solar-frame-1", "solar-frame-2", "solar-frame-3", "substation", "town-hall", "waterfront", "waterfront-frame-1", "waterfront-frame-2", "waterfront-frame-3", "waterworks", "waterworks-frame-1", "waterworks-frame-2", "waterworks-frame-3", "wetland"],
+  buildings: [
+    "farmstead", "homes", "market", "power-clean", "power-dirty", "school", "solar-farm", "substation", "town-hall", "waterfront", "waterworks", "wetland",
+    ...animationPrefixes.flatMap(prefix => [1, 2, 3].map(frame => `${prefix}-frame-${frame}`)),
+  ],
   props: ["barriers", "boat", "car", "concrete", "farm", "grass", "marsh", "road", "shore", "smoke", "soil", "tractor", "tree-conifer", "tree-deciduous", "truck", "water"],
 };
 
@@ -29,7 +33,7 @@ test("production sprite library is complete and browser-ready", () => {
 });
 
 test("building animation frames have consistent dimensions and distinct pixels", () => {
-  for (const prefix of ["waterfront", "waterworks", "solar"]) {
+  for (const prefix of animationPrefixes) {
     const hashes = [];
     for (let frame = 1; frame <= 3; frame += 1) {
       const path = `${ROOT}assets/sprites/buildings/${prefix}-frame-${frame}.png`;
