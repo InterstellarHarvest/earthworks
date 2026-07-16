@@ -747,3 +747,324 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Cohesive sprite-era UI: chunky outlines, modern spacing, readable school-age hierarchy. */
+:root {
+  --ui: Inter, ui-rounded, "Segoe UI", Arial, sans-serif;
+  --pixel: "Courier New", ui-monospace, monospace;
+  --shell: #163c3b;
+  --shell-2: #24534c;
+  --ink: #203331;
+  --cream: #fff4ce;
+  --paper: #f4e5b7;
+  --water-blue: #2685a4;
+  --sun-gold: #f2c34d;
+  --brick: #b96743;
+  --outline: #172a28;
+}
+
+.game-frame {
+  overflow: hidden;
+  border: 4px solid var(--outline);
+  border-radius: 12px;
+  background: var(--outline);
+  box-shadow: 0 0 0 2px #73947c, 0 22px 70px #000a;
+}
+
+.bevel {
+  border: 2px solid var(--outline);
+  border-radius: 7px;
+  box-shadow: 0 3px 0 #101d1b66, inset 0 1px #fff7;
+}
+
+.ui-icon {
+  width: 62%;
+  height: 62%;
+  display: block;
+  fill: currentColor;
+  overflow: visible;
+}
+
+.top-hud {
+  color: #f8edc9;
+  background: linear-gradient(180deg, #25544d, #173d3b);
+  border: 0;
+  border-bottom: 3px solid var(--outline);
+  font-family: var(--ui);
+}
+
+.top-hud > div {
+  border-right: 1px solid #78908055;
+}
+
+.brand-lockup {
+  background: linear-gradient(135deg, #1c4945, #2f6255);
+}
+
+.brand-mark,
+.intro-seal {
+  border-color: #fff0bc;
+  background: #122f31;
+  box-shadow: inset 0 0 0 3px #417865, 3px 3px 0 #102321;
+}
+
+.brand-lockup h1 {
+  color: #fff4c9;
+  text-shadow: 3px 3px #132d2a;
+}
+
+.brand-lockup p,
+.scenario-name span,
+.funds-display span {
+  color: #bad3bc;
+}
+
+.scenario-name strong,
+.funds-display strong {
+  color: #fff2c4;
+}
+
+.time-cluster {
+  background: #1d4542;
+}
+
+.date-display {
+  color: #203634;
+  background: var(--cream);
+  border: 2px solid #102825;
+  border-radius: 6px;
+  box-shadow: inset 0 -3px #d6c28c;
+}
+
+.date-display small {
+  color: #58726b;
+}
+
+.date-display > .icon {
+  color: var(--water-blue);
+}
+
+.time-controls button,
+.utility-buttons button,
+.tool-dock button,
+.drawer-heading button {
+  color: #213735;
+  background: var(--paper);
+  border: 2px solid var(--outline);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 #0e201e, inset 0 2px #fff6;
+  transition: transform 90ms ease, background 90ms ease, color 90ms ease, box-shadow 90ms ease;
+}
+
+.time-controls button:hover,
+.utility-buttons button:hover,
+.tool-dock button:hover,
+.drawer-heading button:hover {
+  color: #153431;
+  background: #fff4c9;
+  transform: translateY(-1px);
+}
+
+.time-controls button:active,
+.utility-buttons button:active,
+.tool-dock button:active,
+.time-controls button.active,
+.tool-dock button.active {
+  color: #fff8d8;
+  background: var(--water-blue);
+  border-color: #102725;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0e201e, inset 0 2px #175b72;
+}
+
+.tool-dock {
+  background: #173c3be8;
+  border: 2px solid #8ca584;
+  border-radius: 10px;
+  box-shadow: 0 5px 0 #102724aa, inset 0 1px #ffffff30;
+}
+
+.tool-dock button {
+  color: #27413d;
+}
+
+#advisor-alert,
+.unread-dot {
+  background: #ef684b;
+  border: 2px solid #fff1b7;
+  box-shadow: 0 0 0 2px #592c26;
+}
+
+[data-tooltip]::after {
+  color: #fff5d0;
+  background: #183d3b;
+  border: 2px solid #f0d996;
+  border-radius: 5px;
+  box-shadow: 0 4px 0 #11252299;
+}
+
+.metric-panel,
+.advisor-toast,
+.build-drawer,
+.project-strip {
+  background: #f4e5b7f4;
+  border-color: #19322f;
+  box-shadow: 0 5px 0 #18312e88, inset 0 1px #fff8;
+}
+
+.metric-panel-heading,
+.drawer-heading {
+  color: #fff3c9;
+  background: #20504b;
+  border-radius: 4px 4px 2px 2px;
+}
+
+.metric-panel-heading span {
+  color: #bbd5c0;
+}
+
+.metric-track {
+  overflow: hidden;
+  height: calc(12px * var(--ui-scale));
+  padding: 2px;
+  background: #203a36;
+  border: 0;
+  border-radius: 4px;
+}
+
+.metric-track i {
+  border-radius: 2px;
+}
+
+.metric-track .good { background: #64a85f; }
+.metric-track .watch { background: #edb948; }
+.metric-track .bad { background: #d7654f; }
+
+.advisor-toast:hover {
+  background: #fff1c4;
+  transform: translateY(-2px);
+}
+
+.advisor-toast {
+  transition: transform 100ms ease, background 100ms ease;
+}
+
+.portrait {
+  border: 3px solid #18312f;
+  border-radius: 5px;
+  box-shadow: 3px 3px 0 #18312f55, inset 0 0 0 2px #f4df9e;
+}
+
+.objective-ribbon {
+  color: #fff4ce;
+  background: #183c3beF;
+  border-color: #e7cf8a;
+  border-radius: 8px;
+}
+
+.objective-ribbon span {
+  color: #efc95e;
+}
+
+.radial-center {
+  color: #fff3cc;
+  background: #1b4844;
+  border-color: #f0d78c;
+  border-radius: 8px;
+}
+
+.radial-action {
+  color: #223735;
+  background: #f4e5b7;
+  border: 2px solid #19322f;
+  border-radius: 7px;
+  box-shadow: 0 4px 0 #142a27aa, inset 0 1px #fff9;
+}
+
+.radial-action:hover {
+  color: #132c29;
+  background: #ffefb9;
+  transform-origin: center;
+}
+
+.game-modal,
+.intro-card {
+  color: #263936;
+  background: #f6e9bf;
+  border: 3px solid #19322f;
+  border-radius: 12px;
+  box-shadow: 0 10px 0 #10252280, inset 0 2px #fff9;
+}
+
+.modal-heading h2,
+.intro-card h2,
+.advisor-heading h3 {
+  color: #153a38;
+  font-family: var(--ui);
+  font-weight: 850;
+}
+
+.eyebrow,
+.section-label {
+  color: #2a6a60;
+}
+
+.fact-grid > div,
+.project-facts > div,
+.budget-summary > div,
+.choice-list button,
+.project-list button,
+.goal-list article,
+.ledger-columns section,
+.help-steps article,
+.intro-grid article {
+  background: #ead9a9;
+  border: 2px solid #9e966f;
+  border-radius: 7px;
+  box-shadow: inset 0 1px #fff7;
+}
+
+.choice-list button:hover,
+.choice-list button.selected,
+.project-list button:hover,
+.advisor-roster button:hover,
+.advisor-roster button.active {
+  background: #fff0bd;
+  border-color: #2d6d60;
+}
+
+.primary-button,
+.secondary-button {
+  border: 2px solid #17312e;
+  border-radius: 7px;
+  background: #2c7867;
+  box-shadow: 0 4px 0 #132b28, inset 0 2px #ffffff38;
+}
+
+.primary-button:hover {
+  background: #3d9275;
+  transform: translateY(-1px);
+}
+
+.science-note,
+.failure-note,
+.advisor-detail blockquote {
+  background: #e5d5a8;
+  border-color: #2d7468;
+  border-radius: 0 7px 7px 0;
+}
+
+.map-tooltip,
+.game-notice {
+  color: #fff3cb;
+  background: #173b39;
+  border-color: #efd58c;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .advisor-toast {
+    transition: none !important;
+  }
+}

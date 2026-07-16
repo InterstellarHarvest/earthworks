@@ -1,10 +1,10 @@
-import { ADVISORS, BUILDINGS, PROJECTS, WORLD, initialState } from "./data.js";
+import { ADVISORS, BUILDINGS, PROJECTS, WORLD, initialState, placementIssue } from "./data.js";
 import { advanceDay, canStart, projectActive, projectComplete, runTest, setPlantMode, startProject } from "./simulation.js";
 import { buildingPosition, pickBuilding, render } from "./renderer.js";
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const canvas=$("#game-canvas"),ctx=canvas.getContext("2d"),saveKey="earthworks-riverbend-v1";
-let state=load(),ui={selected:null,hover:null,overlay:"none",tool:"select",buildTarget:null},modal=null,previousSpeed=1,timer=null,noticeTimer=null,advisorSelected="environment";
+let state=load(),ui={selected:null,hover:null,overlay:"none",tool:"select",buildTarget:null},modal=null,previousSpeed=1,timer=null,noticeTimer=null,advisorSelected="environment",renderTime=0;
 const uiScaleKey="earthworks-ui-scale",uiScales=[1,1.15,1.3];
 let uiScaleIndex=Math.max(0,uiScales.indexOf(Number(localStorage.getItem(uiScaleKey)||1)));
 
@@ -74,9 +74,9 @@ function openModal(type,data=null){if(!modal){previousSpeed=state.speed||previou
 function closeModal(){if(!modal)return;if(modal.type==="result")return;modal=null;$("#modal-backdrop").classList.add("hidden");setSpeed(previousSpeed);showRadial();}
 function restart(){localStorage.removeItem(saveKey);state=initialState();ui={selected:null,hover:null,overlay:"none",tool:"select",buildTarget:null};modal=null;$("#modal-backdrop").classList.add("hidden");$("#intro-screen").classList.remove("hidden");clearInterval(timer);timer=null;update();notice("Scenario restarted.");}
 
-canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*WORLD.width,y=(e.clientY-r.top)/r.height*WORLD.height,b=pickBuilding(x,y);ui.hover=b?.id||null;const t=$("#map-tooltip");if(b&&!ui.selected){const p=buildingPosition(b);t.textContent=b.name;t.style.left=`${p.x/WORLD.width*100}%`;t.style.top=`${(p.y-58)/WORLD.height*100}%`;t.classList.remove("hidden");}else t.classList.add("hidden");});
+canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*WORLD.width,y=(e.clientY-r.top)/r.height*WORLD.height,b=pickBuilding(x,y,state,renderTime);ui.hover=b?.id||null;const t=$("#map-tooltip");if(b&&!ui.selected){const p=buildingPosition(b);t.textContent=b.name;t.style.left=`${p.x/WORLD.width*100}%`;t.style.top=`${(p.y-58)/WORLD.height*100}%`;t.classList.remove("hidden");}else t.classList.add("hidden");});
 canvas.addEventListener("pointerleave",()=>{ui.hover=null;$("#map-tooltip").classList.add("hidden");});
-canvas.addEventListener("pointerdown",e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*WORLD.width,y=(e.clientY-r.top)/r.height*WORLD.height,b=pickBuilding(x,y);if(ui.buildTarget){if(b?.id===PROJECTS[ui.buildTarget].target){ui.selected=b.id;openModal("project",ui.buildTarget);}else notice(ui.buildTarget==="solarFarm"?"Place this on the highlighted South Ridge parcel.":"Restore the highlighted Southbank wetland.");return;}ui.selected=b?.id||null;showRadial();});
+canvas.addEventListener("pointerdown",e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*WORLD.width,y=(e.clientY-r.top)/r.height*WORLD.height,b=pickBuilding(x,y,state,renderTime);if(ui.buildTarget){if(b?.id===PROJECTS[ui.buildTarget].target){const issue=placementIssue(b);if(issue)notice(issue);else{ui.selected=b.id;openModal("project",ui.buildTarget);}}else notice(ui.buildTarget==="solarFarm"?"Place this on the highlighted South Ridge parcel.":"Restore the highlighted Southbank wetland.");return;}ui.selected=b?.id||null;showRadial();});
 $("#radial-menu").addEventListener("click",e=>{const b=e.target.closest("[data-radial]");if(b)radialAction(b.dataset.radial);});
 $("#build-drawer").addEventListener("click",e=>{const b=e.target.closest("[data-build]");if(!b)return;if(b.dataset.build==="close"){ui.tool="select";ui.buildTarget=null;}else if(projectComplete(state,b.dataset.build)||projectActive(state,b.dataset.build))openModal("project",b.dataset.build);else ui.buildTarget=b.dataset.build;update();});
 $("#project-strip").addEventListener("click",e=>{const b=e.target.closest("[data-project]");if(b)openModal("project",b.dataset.project);});
@@ -90,4 +90,4 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(modal)closeModal
 
 if(state.intro)$("#intro-screen").classList.add("hidden");
 applyUiScale();update();setSpeed(state.speed);
-function frame(time){render(ctx,state,ui,time);requestAnimationFrame(frame);}requestAnimationFrame(frame);
+function frame(time){renderTime=time;render(ctx,state,ui,time);requestAnimationFrame(frame);}requestAnimationFrame(frame);

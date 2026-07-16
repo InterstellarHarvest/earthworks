@@ -19,7 +19,10 @@ The prototype includes:
 - Scenario objectives, failure conditions, automatic saving, and keyboard controls
 - Responsive desktop-first layout with a landscape fallback for smaller screens
 - Three interface scales, larger modern-screen typography, and layouts tuned for 720p through 4K desktops and laptops
-- Animated municipal vehicles, river traffic, farm activity, emissions, wildlife, construction, and environmental recovery states
+- Animated municipal vehicles, river traffic, farm activity, wildlife, construction, and environmental recovery states
+- Terrain-aware placement rules for roads, water access, industrial pads, wetlands, and overlapping footprints
+- Pixel-accurate building hit masks and sprite-outline hover/selection feedback
+- Three-frame functional idle animations for the mill, water works, and completed solar farm
 
 ## Run locally
 
@@ -37,7 +40,7 @@ Then open `http://localhost:4173`.
 npm test
 ```
 
-The simulation tests cover daily accounting, evidence-gated projects, a successful recovery path, and a grid-reliability failure path.
+The tests cover daily accounting, evidence-gated projects, a successful recovery path, grid failure, placement rules, and production animation assets.
 
 ## Structure
 
@@ -46,11 +49,11 @@ index.html          Game shell and accessible interface structure
 styles.css          Classic beveled UI and responsive layout
 src/data.js         Scenario, buildings, advisors, projects, and starting state
 src/simulation.js   Pure daily simulation and player actions
-src/renderer.js     Isometric terrain, sprite composition, animation, and visual states
+src/renderer.js     Exact isometric terrain, sprite composition, hit masks, animation, and visual states
 src/main.js         Input, UI panels, radial menus, saving, and game loop
 assets/sprites/     Buildings, terrain props, vehicles, effects, and advisor portraits
 styles-polish.css   Modern-screen scaling and the polished 1990s-inspired visual layer
-tests/              Deterministic simulation checks
+tests/              Deterministic simulation, placement, and production-asset checks
 ```
 
 The simulation, rendering, interface, and content are deliberately separated so costs, timings, scenario rules, art palettes, or UI behavior can be changed without loading one enormous source file.
