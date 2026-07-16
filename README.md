@@ -22,7 +22,9 @@ The prototype includes:
 - Animated municipal vehicles, river traffic, farm activity, wildlife, construction, and environmental recovery states
 - Terrain-aware placement rules for roads, water access, industrial pads, wetlands, and overlapping footprints
 - Pixel-accurate building hit masks and sprite-outline hover/selection feedback
-- Three-frame functional idle animations across nine building types, including both power-plant states
+- Three-frame functional idle animations across nine building types, with fixed base pixels and isolated motion regions to prevent sprite jitter
+- Six selectable landscape regions with continuous-shape highlighting, inspection reports, and context actions
+- A locally bundled rounded Nunito interface typeface alongside the sharper pixel-art wordmark
 
 ## Run locally
 

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BUILDINGS, canPlaceBuilding, isRoadCell, placementIssue, terrainKind } from "../src/data.js";
+import { BUILDINGS, LAND_REGIONS, canPlaceBuilding, isRoadCell, placementIssue, regionAtTile, terrainKind } from "../src/data.js";
 
 test("every Riverbend building obeys its terrain and access rules", () => {
   for (const building of BUILDINGS) {
@@ -21,4 +21,26 @@ test("the main road crosses the river as a bridge without changing river terrain
   assert.equal(isRoadCell(9, 9), true);
   assert.equal(terrainKind(8, 9), "water");
   assert.equal(terrainKind(9, 9), "water");
+});
+
+test("the generating station occupies solid ground with operating clearance", () => {
+  const plant = BUILDINGS.find(building => building.id === "power-plant");
+  for (let dx = 0; dx < plant.w; dx += 1) {
+    for (let dy = 0; dy < plant.h; dy += 1) assert.equal(terrainKind(plant.x + dx, plant.y + dy), "concrete");
+  }
+  const crowdedSolar = { id: "crowded-solar", kind: "solarSite", name: "Crowded solar", x: 14, y: 14, w: 2, h: 2 };
+  assert.match(placementIssue(crowdedSolar, [plant]), /operating clearance/);
+});
+
+test("landscape regions are continuous selectable areas without overlapping ownership", () => {
+  const claimed = new Set();
+  for (const region of LAND_REGIONS) {
+    assert.ok(region.cells.length >= 4, `${region.id} is unexpectedly small`);
+    for (const cell of region.cells) {
+      const key = `${cell.x},${cell.y}`;
+      assert.equal(claimed.has(key), false, `${key} belongs to more than one landscape region`);
+      claimed.add(key);
+      assert.equal(regionAtTile(cell.x, cell.y)?.id, region.id);
+    }
+  }
 });

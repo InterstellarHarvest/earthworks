@@ -1,4 +1,4 @@
-import { WORLD, BUILDINGS, isRoadCell, terrainKind } from "./data.js";
+import { WORLD, BUILDINGS, LAND_REGIONS, isRoadCell, regionAtTile, regionContains, terrainKind } from "./data.js";
 import { projectComplete, projectActive } from "./simulation.js";
 
 const ASSET_ROOT = "./assets/sprites";
@@ -105,6 +105,14 @@ const tilePoints = (x, y) => {
     { x: p.x, y: p.y + WORLD.tileH / 2 },
     { x: p.x - WORLD.tileW / 2, y: p.y },
   ];
+};
+
+const screenToTile = (x, y) => {
+  const horizontal = (x - WORLD.originX) / (WORLD.tileW / 2);
+  const vertical = (y - WORLD.originY) / (WORLD.tileH / 2);
+  const tileX = Math.round((horizontal + vertical) / 2);
+  const tileY = Math.round((vertical - horizontal) / 2);
+  return tileX >= 0 && tileY >= 0 && tileX < WORLD.cols && tileY < WORLD.rows ? { x: tileX, y: tileY } : null;
 };
 
 function polygon(ctx, points, fill, stroke, width = 1) {
@@ -329,7 +337,8 @@ function drawBuilding(ctx, building, state, time) {
   if (building.kind === "wetlandSite") {
     if (!projectComplete(state, "wetlandRestoration")) drawConstruction(ctx, building, state, time, "wetlandRestoration");
     else {
-      drawImage(ctx, "wetland", center.x, center.y + 13, 1.1);
+      const art = buildingSprite(building, state, time);
+      drawImage(ctx, art.key, center.x, center.y + art.lift, art.scale);
       if (state.metrics.habitat > 55) drawBirds(ctx, center.x, center.y - 76, time);
     }
     return;
@@ -355,7 +364,7 @@ function drawBirds(ctx, x, y, time) {
 }
 
 function drawPowerLines(ctx) {
-  const points = [iso(10.5, 11.5, 24), iso(15, 8, 28), iso(9, 9, 18), iso(4, 10, 18)];
+  const points = [iso(13.5, 12.5, 24), iso(15, 8, 28), iso(9, 9, 18), iso(4, 10, 18)];
   ctx.strokeStyle = "rgba(255, 220, 75, .9)";
   ctx.lineWidth = 3;
   ctx.setLineDash([7, 5]);
@@ -522,6 +531,45 @@ export function pickBuilding(x, y, state, time = 0) {
     .find(building => pointHitsSprite(building, x, y, state, time)) || null;
 }
 
+export function pickRegion(x, y) {
+  const tile = screenToTile(x, y);
+  return tile ? regionAtTile(tile.x, tile.y) : null;
+}
+
+export function regionPosition(region) {
+  const total = region.cells.reduce((sum, cell) => {
+    const point = iso(cell.x, cell.y);
+    return { x: sum.x + point.x, y: sum.y + point.y };
+  }, { x: 0, y: 0 });
+  return { x: total.x / region.cells.length, y: total.y / region.cells.length };
+}
+
+function drawRegionHighlight(ctx, region, selected = false) {
+  const fill = selected ? "rgba(255, 211, 82, .23)" : "rgba(234, 247, 205, .16)";
+  const stroke = selected ? "#ffd45d" : "#e5f3c9";
+  for (const cell of region.cells) polygon(ctx, tilePoints(cell.x, cell.y), fill);
+
+  ctx.save();
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = selected ? 4 : 3;
+  ctx.lineJoin = "round";
+  ctx.globalAlpha = selected ? 0.94 : 0.78;
+  const edge = (a, b) => {
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  };
+  for (const cell of region.cells) {
+    const points = tilePoints(cell.x, cell.y);
+    if (!regionContains(region, cell.x, cell.y - 1)) edge(points[0], points[1]);
+    if (!regionContains(region, cell.x + 1, cell.y)) edge(points[1], points[2]);
+    if (!regionContains(region, cell.x, cell.y + 1)) edge(points[2], points[3]);
+    if (!regionContains(region, cell.x - 1, cell.y)) edge(points[3], points[0]);
+  }
+  ctx.restore();
+}
+
 function drawBackdrop(ctx, time) {
   const sky = ctx.createLinearGradient(0, 0, 0, WORLD.height);
   sky.addColorStop(0, "#75b9c4");
@@ -557,6 +605,11 @@ export function render(ctx, state, ui, time) {
   }
   tiles.sort((a, b) => a.x + a.y - (b.x + b.y));
   for (const item of tiles) drawTerrainTile(ctx, item.x, item.y, item.kind, item.variant, ui.overlay, state, time);
+
+  const hoveredRegion = LAND_REGIONS.find(region => region.id === ui.hoverRegion);
+  const selectedRegion = LAND_REGIONS.find(region => region.id === ui.selectedRegion);
+  if (hoveredRegion && hoveredRegion !== selectedRegion) drawRegionHighlight(ctx, hoveredRegion);
+  if (selectedRegion) drawRegionHighlight(ctx, selectedRegion, true);
 
   const trees = [
     [1, 7], [3, 7], [5, 6], [6, 3], [11, 2], [13, 3], [15, 5], [16, 7],

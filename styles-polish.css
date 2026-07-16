@@ -1,6 +1,47 @@
+@font-face {
+  font-family: "Nunito";
+  src: url("assets/fonts/nunito-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("assets/fonts/nunito-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("assets/fonts/nunito-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("assets/fonts/nunito-800.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("assets/fonts/nunito-900.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
 :root {
   --ui-scale: 1;
-  --ui: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --ui: "Nunito", ui-rounded, "Avenir Next Rounded", "Trebuchet MS", sans-serif;
+  --copy: "Nunito", ui-rounded, "Avenir Next Rounded", "Trebuchet MS", sans-serif;
   --pixel: "Courier New", ui-monospace, monospace;
   --panel: #aaa891;
   --panel-light: #d9d1af;
