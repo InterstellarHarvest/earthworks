@@ -5,6 +5,8 @@ import { buildingPosition, pickBuilding, render } from "./renderer.js";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const canvas=$("#game-canvas"),ctx=canvas.getContext("2d"),saveKey="earthworks-riverbend-v1";
 let state=load(),ui={selected:null,hover:null,overlay:"none",tool:"select",buildTarget:null},modal=null,previousSpeed=1,timer=null,noticeTimer=null,advisorSelected="environment";
+const uiScaleKey="earthworks-ui-scale",uiScales=[1,1.15,1.3];
+let uiScaleIndex=Math.max(0,uiScales.indexOf(Number(localStorage.getItem(uiScaleKey)||1)));
 
 function load(){try{const v=JSON.parse(localStorage.getItem(saveKey));if(v?.version===1)return v;}catch{}return initialState();}
 function save(show=true){localStorage.setItem(saveKey,JSON.stringify(state));if(show)notice("Riverbend assessment saved.");}
@@ -16,6 +18,8 @@ const advisor=id=>ADVISORS.find(a=>a.id===id);
 
 function setSpeed(speed){state.speed=speed;clearInterval(timer);timer=null;if(speed&&!state.flags.completed&&!state.flags.failed)timer=setInterval(()=>{advanceDay(state);save(false);update();if(state.flags.completed||state.flags.failed)openModal("result");},1000/speed);updateTop();}
 function notice(text){const el=$("#game-notice");el.textContent=text;el.classList.remove("hidden");clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>el.classList.add("hidden"),2600);}
+function applyUiScale(){const value=uiScales[uiScaleIndex];document.documentElement.style.setProperty("--ui-scale",value);localStorage.setItem(uiScaleKey,String(value));const button=$("#ui-scale-button");button.textContent=value===1?"Aa":value===1.15?"Aa+":"Aa++";button.title=`Interface scale: ${Math.round(value*100)}%`;button.setAttribute("aria-label",button.title);}
+function cycleUiScale(){uiScaleIndex=(uiScaleIndex+1)%uiScales.length;applyUiScale();notice(`Interface scale ${Math.round(uiScales[uiScaleIndex]*100)}%.`);}
 function prompt(){if(!state.flags.testedAir||!state.flags.testedWater)return"Select the generating station and collect air and water evidence.";if(!state.flags.testedFarm)return"Inspect Northbank Cooperative and test its runoff.";if(!state.activeProjects.length&&!state.completedProjects.length)return"Compare upgrade costs, then authorize your first intervention.";if(state.stableDays)return`All targets met — hold the recovery for ${21-state.stableDays} more days.`;return"Run time and use overlays to watch Riverbend respond to your decisions.";}
 function tone(v,inverse=false){const n=inverse?100-v:v;return n>=70?"good":n>=45?"watch":"bad";}
 
@@ -24,7 +28,7 @@ function updateTop(){
   [["#pause-button",0],["#play-button",1],["#fast-button",2]].forEach(([sel,v])=>$(sel).classList.toggle("active",state.speed===v));
 }
 function metric(label,value,inverse=false){const visual=inverse?100-value:value;return`<div class="metric-mini"><span>${label}</span><div class="metric-track"><i class="${tone(value,inverse)}" style="width:${Math.max(3,Math.min(100,visual))}%"></i></div><b>${Math.round(value)}</b></div>`;}
-function portrait(id,size="normal"){const a=advisor(id),v=ADVISORS.indexOf(a);return`<span class="portrait ${size}" style="--bg:${a.color};--skin:${a.skin};--hair:${a.hair};--jacket:${a.jacket}"><i class="body"></i><i class="face"></i><i class="hair h${v}"></i><i class="eyes"></i><i class="mouth"></i></span>`;}
+function portrait(id,size="normal"){return`<span class="portrait ${size}"><img src="assets/sprites/advisors/${id}.png" alt="" draggable="false"></span>`;}
 function updateIndicators(){
   $("#metric-list").innerHTML=metric("Air",state.metrics.air)+metric("River",state.metrics.river)+metric("Nutrients",state.metrics.nutrients,true)+metric("Grid",state.metrics.reliability);
   $("#current-prompt").textContent=prompt();$("#stable-days").textContent=state.stableDays?`${state.stableDays}/21 stable days`:"";
@@ -44,7 +48,7 @@ function actionsFor(b){
   if(b.kind==="substation")return[inspect,{id:"power",label:"Grid report"}];
   if(b.kind==="treatment")return[inspect,{id:"test-water",label:state.flags.testedWater?"Water results":"Test intake"}];return[inspect];
 }
-function showRadial(){const el=$("#radial-menu"),b=building(ui.selected);if(!b||modal){el.classList.add("hidden");return;}const p=buildingPosition(b),actions=actionsFor(b);el.style.left=`${p.x/WORLD.width*100}%`;el.style.top=`${p.y/WORLD.height*100}%`;el.innerHTML=`<div class="radial-center bevel"><strong>${esc(b.name)}</strong><button data-radial="close">×</button></div>`+actions.map((a,i)=>{const angle=-Math.PI/2+Math.PI*2*i/actions.length,x=Math.cos(angle)*126,y=Math.sin(angle)*82;return`<button class="radial-action bevel" data-radial="${a.id}" style="transform:translate(calc(-50% + ${x}px),calc(-50% + ${y}px))">${a.label}</button>`;}).join("");el.classList.remove("hidden");}
+function showRadial(){const el=$("#radial-menu"),b=building(ui.selected);if(!b||modal){el.classList.add("hidden");return;}const p=buildingPosition(b),actions=actionsFor(b);el.style.left=`${p.x/WORLD.width*100}%`;el.style.top=`${p.y/WORLD.height*100}%`;el.innerHTML=`<div class="radial-center bevel"><strong>${esc(b.name)}</strong><button data-radial="close">×</button></div>`+actions.map((a,i)=>{const angle=-Math.PI/2+Math.PI*2*i/actions.length,x=Math.cos(angle)*165,y=Math.sin(angle)*112;return`<button class="radial-action bevel" data-radial="${a.id}" style="transform:translate(calc(-50% + ${x}px),calc(-50% + ${y}px))">${a.label}</button>`;}).join("");el.classList.remove("hidden");}
 function runField(kind){const key=kind==="air"?"testedAir":kind==="water"?"testedWater":"testedFarm";if(state.flags[key]){advisorSelected=kind==="farm"?"planning":"environment";state.flags.unread=false;openModal("advisors");return;}const r=runTest(state,kind);if(!r.ok)notice(r.reason);else{notice(`${kind==="farm"?"Runoff":kind==="air"?"Air":"Water"} results filed.`);update();}}
 function radialAction(id){const b=building(ui.selected);if(id==="close"){ui.selected=null;showRadial();return;}if(id==="inspect")openModal("building",b.id);else if(id==="test-air")runField("air");else if(id==="test-water")runField("water");else if(id==="test-farm")runField("farm");else if(["operations","upgrades","advisors","budget","objectives","power"].includes(id)){if(id==="advisors")state.flags.unread=false;openModal(id);}else if(id==="save")save();else if(id.startsWith("project-"))openModal("project",id.slice(8));}
 
@@ -70,7 +74,7 @@ function openModal(type,data=null){if(!modal){previousSpeed=state.speed||previou
 function closeModal(){if(!modal)return;if(modal.type==="result")return;modal=null;$("#modal-backdrop").classList.add("hidden");setSpeed(previousSpeed);showRadial();}
 function restart(){localStorage.removeItem(saveKey);state=initialState();ui={selected:null,hover:null,overlay:"none",tool:"select",buildTarget:null};modal=null;$("#modal-backdrop").classList.add("hidden");$("#intro-screen").classList.remove("hidden");clearInterval(timer);timer=null;update();notice("Scenario restarted.");}
 
-canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*WORLD.width,y=(e.clientY-r.top)/r.height*WORLD.height,b=pickBuilding(x,y);ui.hover=b?.id||null;const t=$("#map-tooltip");if(b&&!ui.selected){const p=buildingPosition(b);t.textContent=b.name;t.style.left=`${p.x/WORLD.width*100}%`;t.style.top=`${(p.y-45)/WORLD.height*100}%`;t.classList.remove("hidden");}else t.classList.add("hidden");});
+canvas.addEventListener("pointermove",e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*WORLD.width,y=(e.clientY-r.top)/r.height*WORLD.height,b=pickBuilding(x,y);ui.hover=b?.id||null;const t=$("#map-tooltip");if(b&&!ui.selected){const p=buildingPosition(b);t.textContent=b.name;t.style.left=`${p.x/WORLD.width*100}%`;t.style.top=`${(p.y-58)/WORLD.height*100}%`;t.classList.remove("hidden");}else t.classList.add("hidden");});
 canvas.addEventListener("pointerleave",()=>{ui.hover=null;$("#map-tooltip").classList.add("hidden");});
 canvas.addEventListener("pointerdown",e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*WORLD.width,y=(e.clientY-r.top)/r.height*WORLD.height,b=pickBuilding(x,y);if(ui.buildTarget){if(b?.id===PROJECTS[ui.buildTarget].target){ui.selected=b.id;openModal("project",ui.buildTarget);}else notice(ui.buildTarget==="solarFarm"?"Place this on the highlighted South Ridge parcel.":"Restore the highlighted Southbank wetland.");return;}ui.selected=b?.id||null;showRadial();});
 $("#radial-menu").addEventListener("click",e=>{const b=e.target.closest("[data-radial]");if(b)radialAction(b.dataset.radial);});
@@ -79,11 +83,11 @@ $("#project-strip").addEventListener("click",e=>{const b=e.target.closest("[data
 $$('.tool-button').forEach(b=>b.addEventListener("click",()=>{if(b.dataset.tool){ui.tool=ui.tool===b.dataset.tool&&b.dataset.tool==="build"?"select":b.dataset.tool;ui.overlay="none";if(ui.tool==="select")ui.buildTarget=null;}else if(b.dataset.overlay){ui.overlay=ui.overlay===b.dataset.overlay?"none":b.dataset.overlay;ui.tool="select";ui.buildTarget=null;}else if(b.dataset.panel){if(b.dataset.panel==="advisors")state.flags.unread=false;openModal(b.dataset.panel);}update();}));
 $("#modal-content").addEventListener("click",e=>{const b=e.target.closest("[data-action]");if(!b)return;const a=b.dataset.action;if(a==="plant-mode"){setPlantMode(state,b.dataset.mode);notice(`Plant changed to ${b.dataset.mode} output.`);renderModal();update();}else if(a==="open-project")openModal("project",b.dataset.project);else if(a==="authorize"){const r=startProject(state,b.dataset.project);if(!r.ok)notice(r.reason);else{modal=null;$("#modal-backdrop").classList.add("hidden");ui.buildTarget=null;ui.tool="select";setSpeed(previousSpeed);notice(`${PROJECTS[b.dataset.project].short} authorized.`);update();}}else if(a==="select-advisor"){advisorSelected=b.dataset.advisor;renderModal();}else if(a==="restart")restart();});
 $("#modal-close").addEventListener("click",closeModal);$("#modal-backdrop").addEventListener("pointerdown",e=>{if(e.target===e.currentTarget)closeModal();});
-$("#pause-button").addEventListener("click",()=>setSpeed(0));$("#play-button").addEventListener("click",()=>setSpeed(1));$("#fast-button").addEventListener("click",()=>setSpeed(2));$("#save-button").addEventListener("click",()=>save());$("#help-button").addEventListener("click",()=>openModal("help"));
+$("#pause-button").addEventListener("click",()=>setSpeed(0));$("#play-button").addEventListener("click",()=>setSpeed(1));$("#fast-button").addEventListener("click",()=>setSpeed(2));$("#ui-scale-button").addEventListener("click",cycleUiScale);$("#save-button").addEventListener("click",()=>save());$("#help-button").addEventListener("click",()=>openModal("help"));
 $("#advisor-toast").addEventListener("click",()=>{advisorSelected=state.messages[0].advisor;state.flags.unread=false;openModal("advisors");update();});
 $("#start-button").addEventListener("click",()=>{state.intro=true;$("#intro-screen").classList.add("hidden");setSpeed(1);save(false);});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(modal)closeModal();else{ui.selected=null;ui.buildTarget=null;ui.tool="select";showRadial();update();}}else if(e.key===" "&&!modal){e.preventDefault();setSpeed(state.speed?0:1);}else if(e.key==="1"&&!modal)setSpeed(1);else if(e.key==="2"&&!modal)setSpeed(2);});
 
 if(state.intro)$("#intro-screen").classList.add("hidden");
-update();setSpeed(state.speed);
+applyUiScale();update();setSpeed(state.speed);
 function frame(time){render(ctx,state,ui,time);requestAnimationFrame(frame);}requestAnimationFrame(frame);

@@ -1,63 +1,449 @@
 import { WORLD, BUILDINGS, terrainKind } from "./data.js";
 import { projectComplete, projectActive } from "./simulation.js";
 
-const C={
-  grass:["#75a85d","#527b45","#8abb70"],water:["#3f8dad","#2c657d","#79bfd0"],road:["#77796e","#565b54","#a4a392"],
-  farm:["#9b7b45","#725a36","#b49b5a"],wetland:["#638c61","#416a53","#86a66d"],concrete:["#8b8b83","#65665f","#b0afa2"],soil:["#8b714d","#68553e","#a78b5b"]
+const ASSET_ROOT = "./assets/sprites";
+const spriteSources = {
+  "power-dirty": `${ASSET_ROOT}/buildings/power-dirty.png`,
+  "power-clean": `${ASSET_ROOT}/buildings/power-clean.png`,
+  "town-hall": `${ASSET_ROOT}/buildings/town-hall.png`,
+  farmstead: `${ASSET_ROOT}/buildings/farmstead.png`,
+  market: `${ASSET_ROOT}/buildings/market.png`,
+  school: `${ASSET_ROOT}/buildings/school.png`,
+  homes: `${ASSET_ROOT}/buildings/homes.png`,
+  waterworks: `${ASSET_ROOT}/buildings/waterworks.png`,
+  substation: `${ASSET_ROOT}/buildings/substation.png`,
+  "solar-farm": `${ASSET_ROOT}/buildings/solar-farm.png`,
+  wetland: `${ASSET_ROOT}/buildings/wetland.png`,
+  waterfront: `${ASSET_ROOT}/buildings/waterfront.png`,
+  grass: `${ASSET_ROOT}/props/grass.png`,
+  farm: `${ASSET_ROOT}/props/farm.png`,
+  road: `${ASSET_ROOT}/props/road.png`,
+  concrete: `${ASSET_ROOT}/props/concrete.png`,
+  soil: `${ASSET_ROOT}/props/soil.png`,
+  marsh: `${ASSET_ROOT}/props/marsh.png`,
+  deciduous: `${ASSET_ROOT}/props/tree-deciduous.png`,
+  conifer: `${ASSET_ROOT}/props/tree-conifer.png`,
+  truck: `${ASSET_ROOT}/props/truck.png`,
+  car: `${ASSET_ROOT}/props/car.png`,
+  tractor: `${ASSET_ROOT}/props/tractor.png`,
+  boat: `${ASSET_ROOT}/props/boat.png`,
+  barriers: `${ASSET_ROOT}/props/barriers.png`,
+  smoke: `${ASSET_ROOT}/props/smoke.png`,
 };
 
-export const iso=(x,y,z=0)=>({x:Math.round(WORLD.originX+(x-y)*WORLD.tileW/2),y:Math.round(WORLD.originY+(x+y)*WORLD.tileH/2-z)});
-const tile=(x,y)=>{const p=iso(x,y);return[{x:p.x,y:p.y-WORLD.tileH/2},{x:p.x+WORLD.tileW/2,y:p.y},{x:p.x,y:p.y+WORLD.tileH/2},{x:p.x-WORLD.tileW/2,y:p.y}];};
-function poly(ctx,pts,fill,stroke,width=1){ctx.beginPath();ctx.moveTo(Math.round(pts[0].x),Math.round(pts[0].y));pts.slice(1).forEach(p=>ctx.lineTo(Math.round(p.x),Math.round(p.y)));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
-function block(ctx,a,w,d,h,p){const top={x:a.x,y:a.y-h},l={x:a.x-w/2,y:a.y-h+d/2},r={x:a.x+w/2,y:a.y-h+d/2},b={x:a.x,y:a.y-h+d};poly(ctx,[l,b,{x:b.x,y:b.y+h},{x:l.x,y:l.y+h}],p.left,p.outline);poly(ctx,[r,b,{x:b.x,y:b.y+h},{x:r.x,y:r.y+h}],p.right,p.outline);poly(ctx,[top,r,b,l],p.top,p.outline);}
+const sprites = Object.fromEntries(
+  Object.entries(spriteSources).map(([key, source]) => {
+    const image = new Image();
+    image.src = source;
+    return [key, image];
+  }),
+);
 
-function base(ctx){
-  const t=tile(0,0)[0],r=tile(WORLD.cols-1,0)[1],b=tile(WORLD.cols-1,WORLD.rows-1)[2],l=tile(0,WORLD.rows-1)[3];
-  poly(ctx,[{x:t.x+16,y:t.y+34},{x:r.x+16,y:r.y+34},{x:b.x+16,y:b.y+34},{x:l.x+16,y:l.y+34}],"rgba(18,28,26,.35)");
-  poly(ctx,[r,b,{x:b.x,y:b.y+24},{x:r.x,y:r.y+24}],"#5b4932");poly(ctx,[l,b,{x:b.x,y:b.y+24},{x:l.x,y:l.y+24}],"#6e5837");
-}
-function overlayColor(kind,x,y,s){
-  if(kind==="air"){const i=Math.max(0,1-Math.hypot(x-13,y-12)/12)*(s.metrics.emissions/100);return i<.08?null:`rgba(190,${Math.round(112+i*42)},54,${.12+i*.34})`;}
-  if(kind==="water"&&(x===8||x===9)){const down=y>=11,i=down?s.metrics.thermal/90:s.metrics.nutrients/130;return down?`rgba(224,95,50,${.14+i*.38})`:`rgba(180,175,46,${.1+i*.25})`;}
-  return kind==="power"?"rgba(18,35,36,.25)":null;
-}
-function terrain(ctx,x,y,kind,variant,overlay,s,time){
-  const p=tile(x,y),c=C[kind],m=iso(x,y);poly(ctx,p,c[0],c[1]);
-  if(kind==="grass"&&variant===1){ctx.fillStyle=c[2];ctx.fillRect(m.x-6,m.y-1,2,2);ctx.fillRect(m.x+7,m.y+2,2,1);}
-  if(kind==="farm"){ctx.strokeStyle=variant%2?"#74572f":"#b69a58";ctx.lineWidth=2;for(let r=-6;r<=6;r+=6){ctx.beginPath();ctx.moveTo(m.x-14,m.y+r/2);ctx.lineTo(m.x,m.y+7+r/2);ctx.stroke();}}
-  if(kind==="road"&&x%2===0){ctx.fillStyle="#d9bc61";ctx.fillRect(m.x-5,m.y-1,9,2);}
-  if(kind==="water"){const q=Math.floor(time/260+x+y)%3;ctx.fillStyle=c[2];ctx.fillRect(m.x-11+q*4,m.y-2,8,2);ctx.fillStyle="#2c718e";ctx.fillRect(m.x+4-q*2,m.y+4,7,1);}
-  if(kind==="wetland"){ctx.fillStyle="#365f4f";ctx.fillRect(m.x-8,m.y-1,2,6);ctx.fillRect(m.x+6,m.y-3,2,7);}
-  if(kind==="concrete"&&variant===2){ctx.fillStyle=c[2];ctx.fillRect(m.x-6,m.y,12,1);}
-  if(kind==="soil"){ctx.fillStyle=c[2];ctx.fillRect(m.x-5,m.y-2,3,2);ctx.fillRect(m.x+6,m.y+2,2,1);}
-  const tint=overlayColor(overlay,x,y,s);if(tint)poly(ctx,p,tint);
-}
-function tree(ctx,x,y,v=0){const b=iso(x,y);ctx.fillStyle="#4d3a25";ctx.fillRect(b.x-2,b.y-22,4,22);ctx.fillStyle=v%2?"#315c3f":"#3d6940";ctx.fillRect(b.x-10,b.y-34,20,15);ctx.fillRect(b.x-6,b.y-42,14,13);ctx.fillStyle=v%2?"#4f7b47":"#5d8b4e";ctx.fillRect(b.x-6,b.y-38,10,7);ctx.fillRect(b.x+3,b.y-30,6,5);}
-function house(ctx,b,v){block(ctx,b,30,15,24,{top:v?"#6b7563":"#84544c",left:v?"#dfc58b":"#d7a778",right:v?"#a8875b":"#a77559",outline:"#3c3a32"});ctx.fillStyle="#47718b";ctx.fillRect(b.x-11,b.y-15,5,6);ctx.fillStyle="#5e4430";ctx.fillRect(b.x+5,b.y-12,6,12);}
-function plant(ctx,b,s,time){const p=iso(b.x+.5,b.y+.6);block(ctx,{x:p.x-12,y:p.y},62,30,39,{top:"#b1aa93",left:"#817f71",right:"#696e68",outline:"#343a37"});ctx.fillStyle="#4b514e";ctx.fillRect(p.x-37,p.y-55,9,51);ctx.fillStyle="#9a5b47";ctx.fillRect(p.x-37,p.y-55,9,8);ctx.fillStyle="#d9c7a1";ctx.fillRect(p.x-35,p.y-49,5,4);ctx.fillStyle="#47718a";ctx.fillRect(p.x-26,p.y-27,9,7);ctx.fillRect(p.x-11,p.y-27,9,7);ctx.fillStyle="#2f3938";ctx.fillRect(p.x+20,p.y-22,24,4);ctx.fillRect(p.x+39,p.y-22,4,22);
-  if(s.metrics.plant>0){const clean=projectComplete(s,"scrubber"),n=clean?2:5;for(let i=0;i<n;i++){const q=(time/90+i*13)%52,sz=clean?4+i:6+i*2;ctx.fillStyle=clean?"rgba(218,225,211,.62)":`rgba(79,80,72,${.72-i*.08})`;ctx.fillRect(Math.round(p.x-35+q*.25+(i%2)*4),Math.round(p.y-60-q),sz,Math.max(3,sz-2));}}
-}
-function hall(ctx,b){const p=iso(b.x,b.y);block(ctx,p,47,24,34,{top:"#617568",left:"#c6ae7a",right:"#9c845d",outline:"#3b4039"});ctx.fillStyle="#eee0b6";for(let x=-15;x<=15;x+=10)ctx.fillRect(p.x+x,p.y-25,3,25);ctx.fillStyle="#4a6e83";ctx.fillRect(p.x-6,p.y-16,12,16);ctx.fillStyle="#ddd8be";ctx.fillRect(p.x-7,p.y-51,14,17);ctx.fillStyle="#334038";ctx.fillRect(p.x-1,p.y-47,2,5);ctx.fillRect(p.x-1,p.y-43,5,2);}
-function farm(ctx,b){const p=iso(b.x,b.y);block(ctx,{x:p.x-6,y:p.y},38,19,28,{top:"#704239",left:"#a65042",right:"#7f3b34",outline:"#3c3329"});ctx.fillStyle="#e1d3a5";ctx.fillRect(p.x-13,p.y-17,14,17);ctx.fillStyle="#57372d";ctx.fillRect(p.x-9,p.y-13,7,13);ctx.fillStyle="#a7a398";ctx.fillRect(p.x+16,p.y-32,11,31);ctx.fillStyle="#d3c8a8";ctx.fillRect(p.x+18,p.y-39,7,8);}
-function market(ctx,b){const p=iso(b.x,b.y);block(ctx,p,39,20,24,{top:"#6f694e",left:"#dcc48b",right:"#b79a68",outline:"#3b3d34"});ctx.fillStyle="#3f7458";ctx.fillRect(p.x-17,p.y-18,34,7);ctx.fillStyle="#eee0af";for(let x=-15;x<17;x+=8)ctx.fillRect(p.x+x,p.y-18,4,7);ctx.fillStyle="#36566b";ctx.fillRect(p.x-10,p.y-9,8,9);ctx.fillRect(p.x+5,p.y-9,8,9);}
-function school(ctx,b){const p=iso(b.x,b.y);block(ctx,p,45,22,29,{top:"#78624d",left:"#d1b26e",right:"#a88655",outline:"#403c31"});ctx.fillStyle="#375e77";for(let x=-15;x<=13;x+=9)ctx.fillRect(p.x+x,p.y-18,5,6);ctx.fillStyle="#694739";ctx.fillRect(p.x-4,p.y-13,8,13);ctx.fillStyle="#c6b65f";ctx.fillRect(p.x-2,p.y-39,4,10);ctx.fillRect(p.x-5,p.y-43,10,4);}
-function waterfront(ctx,b,s){const p=iso(b.x,b.y);ctx.fillStyle="#745336";ctx.fillRect(p.x-20,p.y-4,40,5);ctx.fillStyle="#48382c";for(let x=-17;x<20;x+=9)ctx.fillRect(p.x+x,p.y,3,8);block(ctx,{x:p.x-8,y:p.y-4},23,12,18,{top:"#5e7564",left:"#d3c28f",right:"#9c8c67",outline:"#3e4138"});if(s.metrics.river>=55){ctx.fillStyle="#e8bb4f";ctx.fillRect(p.x+11,p.y-7,3,7);ctx.fillStyle="#4e6d87";ctx.fillRect(p.x+8,p.y-5,3,5);}}
-function substation(ctx,b){const p=iso(b.x,b.y);ctx.strokeStyle="#424a48";ctx.lineWidth=3;[-14,14].forEach(dx=>{ctx.beginPath();ctx.moveTo(p.x+dx-7,p.y);ctx.lineTo(p.x+dx,p.y-42);ctx.lineTo(p.x+dx+7,p.y);ctx.stroke();ctx.fillStyle="#b99e52";ctx.fillRect(p.x+dx-10,p.y-31,20,3);});ctx.fillStyle="#536764";ctx.fillRect(p.x-20,p.y-5,40,5);ctx.fillStyle="#d0a74b";ctx.fillRect(p.x-4,p.y-16,8,9);}
-function solar(ctx,b,s){const p=iso(b.x+.5,b.y+.5),done=projectComplete(s,"solarFarm"),work=projectActive(s,"solarFarm");if(!done){ctx.fillStyle="#765f43";ctx.fillRect(p.x-33,p.y-9,67,10);ctx.fillStyle=work?"#d1a441":"#a28b5e";for(let x=-27;x<=27;x+=18){ctx.fillRect(p.x+x,p.y-15,3,14);ctx.fillRect(p.x+x-4,p.y-15,11,3);}}else for(let r=0;r<3;r++)for(let c=0;c<4;c++){const x=p.x-38+c*21+r*6,y=p.y-28+r*13+c*2;poly(ctx,[{x,y},{x:x+16,y:y+4},{x:x+12,y:y+11},{x:x-4,y:y+7}],"#315f78","#243c4b");ctx.fillStyle="#69a8b2";ctx.fillRect(x+3,y+3,7,2);}}
-function wetlands(ctx,b,s,time){const p=iso(b.x+.5,b.y+.5),done=projectComplete(s,"wetlandRestoration"),work=projectActive(s,"wetlandRestoration");ctx.fillStyle=done?"#3d776a":work?"#775f3d":"#66705a";ctx.fillRect(p.x-31,p.y-11,62,12);for(let i=0;i<12;i++){const x=p.x-29+(i*11)%59,h=done?10+i%4*3:6+i%3*2;ctx.fillStyle=done?(i%2?"#77964e":"#af9b4f"):"#65634a";ctx.fillRect(x,p.y-h,2,h);}if(done&&s.metrics.habitat>55){ctx.fillStyle="#eee4c7";ctx.fillRect(p.x-8,p.y-33,3,2);ctx.fillRect(p.x+(Math.floor(time/220)%2?-12:-5),p.y-35,6,2);}}
-function treatment(ctx,b){const p=iso(b.x,b.y);ctx.fillStyle="#77827d";ctx.fillRect(p.x-25,p.y-6,50,7);[-14,9].forEach(dx=>{ctx.fillStyle="#9ca19a";ctx.fillRect(p.x+dx,p.y-24,18,20);ctx.fillStyle="#c0bda7";ctx.fillRect(p.x+dx+2,p.y-28,14,6);ctx.fillStyle="#4d696b";ctx.fillRect(p.x+dx+4,p.y-19,10,3);});}
-function building(ctx,b,s,time){switch(b.kind){case"powerPlant":plant(ctx,b,s,time);break;case"townHall":hall(ctx,b);break;case"farmstead":farm(ctx,b);break;case"market":market(ctx,b);break;case"school":school(ctx,b);break;case"homes":{const p=iso(b.x,b.y);house(ctx,{x:p.x-9,y:p.y},b.id==="homes-east"?1:0);house(ctx,{x:p.x+15,y:p.y+6},b.id==="homes-east"?0:1);break;}case"waterfront":waterfront(ctx,b,s);break;case"substation":substation(ctx,b);break;case"solarSite":solar(ctx,b,s);break;case"wetlandSite":wetlands(ctx,b,s,time);break;case"treatment":treatment(ctx,b);}}
-function powerLines(ctx){const p=[iso(13,12,18),iso(15,9,22),iso(9,9,12),iso(4,10,12)];ctx.strokeStyle="rgba(245,211,76,.86)";ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);p.slice(1).forEach(q=>ctx.lineTo(q.x,q.y));ctx.stroke();ctx.setLineDash([]);}
-function activity(ctx,s,time){let t=(time/5200)%1,p=iso(1+t*15,9,3);ctx.fillStyle="#d6aa3e";ctx.fillRect(p.x-5,p.y-4,10,4);ctx.fillStyle="#2e393a";ctx.fillRect(p.x-3,p.y,3,2);ctx.fillRect(p.x+3,p.y,3,2);t=1-((time/8100+.28)%1);p=iso(2+t*13,9,2);ctx.fillStyle="#d8d4bc";ctx.fillRect(p.x-7,p.y-5,14,5);ctx.fillStyle="#56788a";ctx.fillRect(p.x+3,p.y-7,5,5);const q=iso(4,11,3),n=s.metrics.support>50?4:2;for(let i=0;i<n;i++){ctx.fillStyle=i%2?"#9d563e":"#365c78";ctx.fillRect(q.x-34+i*11,q.y+6+i%2,2,4);ctx.fillStyle=i%3?"#c98f65":"#704632";ctx.fillRect(q.x-34+i*11,q.y+3+i%2,2,2);}}
-function select(ctx,b,time){const w=b.w||1,h=b.h||1,p=iso(b.x+(w-1)/2,b.y+(h-1)/2);ctx.strokeStyle=Math.floor(time/240)%2?"#fff2a0":"#e5bd42";ctx.lineWidth=2;ctx.setLineDash([5,3]);ctx.beginPath();ctx.ellipse(p.x,p.y+2,w*WORLD.tileW*.55,h*WORLD.tileH*.6,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}
-function progress(ctx,s){for(const p of s.activeProjects){const d={scrubber:45,cooling:60,precisionFarm:30,solarFarm:75,wetlandRestoration:55}[p.kind],b=BUILDINGS.find(x=>x.id==={scrubber:"power-plant",cooling:"power-plant",precisionFarm:"north-farm",solarFarm:"solar-site",wetlandRestoration:"wetland-site"}[p.kind]),a=buildingPosition(b),v=1-p.remaining/d;ctx.fillStyle="#26312e";ctx.fillRect(a.x-27,a.y-75,54,8);ctx.fillStyle="#d9ad40";ctx.fillRect(a.x-25,a.y-73,Math.round(50*v),4);}}
+const colors = {
+  grass: ["#6fa454", "#426f43", "#93c668"],
+  water: ["#237ea7", "#185c7d", "#70c5dc"],
+  road: ["#5f6663", "#343c3a", "#aab0a3"],
+  farm: ["#93662f", "#5f4327", "#ca9850"],
+  wetland: ["#497a5d", "#285745", "#88a95f"],
+  concrete: ["#858980", "#565d58", "#bec0b2"],
+  soil: ["#8a6945", "#5b4633", "#b68a56"],
+};
 
-export function buildingPosition(b){const w=b.w||1,h=b.h||1,p=iso(b.x+(w-1)/2,b.y+(h-1)/2);return{x:p.x,y:p.y-34};}
-export function pickBuilding(x,y){return[...BUILDINGS].sort((a,b)=>b.x+b.y-(a.x+a.y)).find(b=>{const p=buildingPosition(b),big=b.kind==="powerPlant"?[95,110]:b.w?[90,65]:b.kind==="homes"?[70,65]:[62,78];return x>=p.x-big[0]/2&&x<=p.x+big[0]/2&&y>=p.y-big[1]/2&&y<=p.y+big[1]/2+34;})||null;}
+const buildingArt = {
+  townHall: { key: "town-hall", scale: 1.04, lift: 3 },
+  farmstead: { key: "farmstead", scale: 1.02, lift: 1 },
+  market: { key: "market", scale: 0.84, lift: 2 },
+  school: { key: "school", scale: 0.93, lift: 2 },
+  homes: { key: "homes", scale: 0.9, lift: 1 },
+  treatment: { key: "waterworks", scale: 0.9, lift: 1 },
+  substation: { key: "substation", scale: 0.85, lift: 0 },
+  waterfront: { key: "waterfront", scale: 0.94, lift: 1 },
+};
 
-export function render(ctx,s,ui,time){ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,WORLD.width,WORLD.height);const sky=ctx.createLinearGradient(0,0,0,WORLD.height);sky.addColorStop(0,"#b9d6c8");sky.addColorStop(.58,"#dce3bf");sky.addColorStop(1,"#879b72");ctx.fillStyle=sky;ctx.fillRect(0,0,WORLD.width,WORLD.height);ctx.fillStyle="rgba(255,255,225,.23)";for(let i=0;i<8;i++){const x=(i*151+time/130)%(WORLD.width+120)-60;ctx.fillRect(Math.round(x),42+i%3*18,62,5);ctx.fillRect(Math.round(x+14),36+i%3*18,34,6);}base(ctx);
-  const tiles=[];for(let y=0;y<WORLD.rows;y++)for(let x=0;x<WORLD.cols;x++)tiles.push({x,y,k:terrainKind(x,y),v:(x*7+y*13)%4});tiles.sort((a,b)=>a.x+a.y-(b.x+b.y)).forEach(t=>terrain(ctx,t.x,t.y,t.k,t.v,ui.overlay,s,time));
-  const trees=[[1,7],[3,7],[5,6],[6,3],[11,2],[13,3],[15,5],[16,7],[1,15],[5,15],[11,16],[16,12],[12,5],[6,16]],items=trees.map((p,i)=>({x:p[0],y:p[1],draw:()=>tree(ctx,p[0],p[1],i)}));BUILDINGS.forEach(b=>items.push({x:b.x+(b.w||1)-1,y:b.y+(b.h||1)-1,draw:()=>building(ctx,b,s,time)}));items.sort((a,b)=>a.x+a.y-(b.x+b.y)).forEach(i=>i.draw());if(ui.overlay==="power")powerLines(ctx);activity(ctx,s,time);progress(ctx,s);
-  const target=BUILDINGS.find(b=>(ui.buildTarget==="solarFarm"&&b.id==="solar-site")||(ui.buildTarget==="wetlandRestoration"&&b.id==="wetland-site")),hover=BUILDINGS.find(b=>b.id===ui.hover),chosen=BUILDINGS.find(b=>b.id===ui.selected);if(target)select(ctx,target,time);if(hover&&hover!==chosen)select(ctx,hover,time);if(chosen)select(ctx,chosen,time);
-  if(ui.overlay!=="none"){ctx.fillStyle="rgba(23,32,31,.84)";ctx.fillRect(28,92,160,28);ctx.fillStyle="#f4e8bf";ctx.font="bold 12px monospace";ctx.textBaseline="middle";ctx.fillText(ui.overlay==="air"?"AIR QUALITY LAYER":ui.overlay==="water"?"WATER IMPACT LAYER":"POWER NETWORK LAYER",40,106);}
+export const iso = (x, y, z = 0) => ({
+  x: Math.round(WORLD.originX + ((x - y) * WORLD.tileW) / 2),
+  y: Math.round(WORLD.originY + ((x + y) * WORLD.tileH) / 2 - z),
+});
+
+const tilePoints = (x, y) => {
+  const p = iso(x, y);
+  return [
+    { x: p.x, y: p.y - WORLD.tileH / 2 },
+    { x: p.x + WORLD.tileW / 2, y: p.y },
+    { x: p.x, y: p.y + WORLD.tileH / 2 },
+    { x: p.x - WORLD.tileW / 2, y: p.y },
+  ];
+};
+
+function polygon(ctx, points, fill, stroke, width = 1) {
+  ctx.beginPath();
+  ctx.moveTo(Math.round(points[0].x), Math.round(points[0].y));
+  for (const point of points.slice(1)) ctx.lineTo(Math.round(point.x), Math.round(point.y));
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+}
+
+function drawImage(ctx, key, x, baseline, scale = 1, alpha = 1, flip = false) {
+  const image = sprites[key];
+  if (!image?.complete || !image.naturalWidth) return false;
+  const width = Math.round(image.naturalWidth * scale);
+  const height = Math.round(image.naturalHeight * scale);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  if (flip) {
+    ctx.translate(Math.round(x), 0);
+    ctx.scale(-1, 1);
+    ctx.drawImage(image, Math.round(-width / 2), Math.round(baseline - height), width, height);
+  } else {
+    ctx.drawImage(image, Math.round(x - width / 2), Math.round(baseline - height), width, height);
+  }
+  ctx.restore();
+  return true;
+}
+
+function drawWorldBase(ctx) {
+  const top = tilePoints(0, 0)[0];
+  const right = tilePoints(WORLD.cols - 1, 0)[1];
+  const bottom = tilePoints(WORLD.cols - 1, WORLD.rows - 1)[2];
+  const left = tilePoints(0, WORLD.rows - 1)[3];
+  polygon(
+    ctx,
+    [
+      { x: top.x + 22, y: top.y + 45 },
+      { x: right.x + 22, y: right.y + 45 },
+      { x: bottom.x + 22, y: bottom.y + 45 },
+      { x: left.x + 22, y: left.y + 45 },
+    ],
+    "rgba(12, 21, 18, .32)",
+  );
+  polygon(ctx, [right, bottom, { x: bottom.x, y: bottom.y + 30 }, { x: right.x, y: right.y + 30 }], "#513c28", "#2b251d");
+  polygon(ctx, [left, bottom, { x: bottom.x, y: bottom.y + 30 }, { x: left.x, y: left.y + 30 }], "#6f5231", "#2b251d");
+}
+
+function overlayColor(kind, x, y, state) {
+  if (kind === "air") {
+    const intensity = Math.max(0, 1 - Math.hypot(x - 13, y - 12) / 12) * (state.metrics.emissions / 100);
+    return intensity < 0.08 ? null : `rgba(210, ${Math.round(110 + intensity * 38)}, 42, ${0.1 + intensity * 0.34})`;
+  }
+  if (kind === "water" && (x === 8 || x === 9)) {
+    const downstream = y >= 11;
+    const intensity = downstream ? state.metrics.thermal / 90 : state.metrics.nutrients / 130;
+    return downstream ? `rgba(225, 77, 45, ${0.12 + intensity * 0.4})` : `rgba(192, 169, 38, ${0.1 + intensity * 0.26})`;
+  }
+  return kind === "power" ? "rgba(15, 30, 31, .22)" : null;
+}
+
+function drawTerrainTile(ctx, x, y, kind, variant, overlay, state, time) {
+  const points = tilePoints(x, y);
+  const center = iso(x, y);
+  const palette = colors[kind];
+
+  if (kind === "water") {
+    polygon(ctx, points, palette[0], palette[1]);
+    const phase = Math.floor(time / 180 + x * 2 + y) % 5;
+    ctx.fillStyle = phase < 3 ? palette[2] : "#3ea1c2";
+    ctx.fillRect(center.x - 18 + phase * 3, center.y - 4, 14, 2);
+    ctx.fillStyle = "#1d6688";
+    ctx.fillRect(center.x + 3 - phase, center.y + 5, 12, 2);
+  } else {
+    polygon(ctx, points, palette[0], palette[1]);
+    const key = kind === "wetland" ? "grass" : kind;
+    const image = sprites[key];
+    if (image?.complete && image.naturalWidth) {
+      const width = WORLD.tileW + 6;
+      const height = Math.round((image.naturalHeight / image.naturalWidth) * width);
+      ctx.save();
+      ctx.globalAlpha = kind === "grass" ? 0.78 : 0.9;
+      ctx.drawImage(image, Math.round(center.x - width / 2), Math.round(center.y + WORLD.tileH / 2 + 4 - height), width, height);
+      ctx.restore();
+    }
+    if (kind === "wetland" && (x * 3 + y + variant) % 4 === 0) {
+      drawImage(ctx, "marsh", center.x, center.y + 12, 0.42, 0.8);
+    }
+  }
+
+  if (kind === "grass" && variant === 1) {
+    ctx.fillStyle = palette[2];
+    ctx.fillRect(center.x - 9, center.y - 2, 3, 2);
+    ctx.fillRect(center.x + 10, center.y + 3, 3, 2);
+  }
+  if (kind === "road" && x % 2 === 0) {
+    ctx.fillStyle = "#e5bd4d";
+    ctx.fillRect(center.x - 7, center.y - 1, 13, 2);
+  }
+  if ((x === 7 || x === 10) && y !== 9) {
+    ctx.strokeStyle = "rgba(232, 215, 149, .42)";
+    ctx.lineWidth = 2;
+    const edge = x === 7 ? [points[0], points[1]] : [points[3], points[0]];
+    ctx.beginPath();
+    ctx.moveTo(edge[0].x, edge[0].y);
+    ctx.lineTo(edge[1].x, edge[1].y);
+    ctx.stroke();
+  }
+
+  const tint = overlayColor(overlay, x, y, state);
+  if (tint) polygon(ctx, points, tint);
+}
+
+function fallbackBuilding(ctx, x, y, width = 64, height = 54) {
+  ctx.fillStyle = "#3b4540";
+  ctx.fillRect(Math.round(x - width / 2), Math.round(y - height), width, height);
+  ctx.fillStyle = "#c6b177";
+  ctx.fillRect(Math.round(x - width / 2 + 6), Math.round(y - height + 7), width - 12, 8);
+}
+
+function drawConstruction(ctx, building, state, time, key) {
+  const p = iso(building.x + ((building.w || 1) - 1) / 2, building.y + ((building.h || 1) - 1) / 2);
+  const active = projectActive(state, key);
+  ctx.fillStyle = active ? "#9a7142" : "#725c43";
+  polygon(ctx, [
+    { x: p.x, y: p.y - 24 },
+    { x: p.x + 54, y: p.y },
+    { x: p.x, y: p.y + 24 },
+    { x: p.x - 54, y: p.y },
+  ], active ? "#ad8549" : "#766248", "#3b423b");
+  drawImage(ctx, "barriers", p.x, p.y + 14, 0.62);
+  if (active) {
+    drawImage(ctx, "truck", p.x + 24, p.y + 2 + Math.sin(time / 450) * 2, 0.46);
+  }
+}
+
+function drawBuilding(ctx, building, state, time) {
+  const center = iso(building.x + ((building.w || 1) - 1) / 2, building.y + ((building.h || 1) - 1) / 2);
+
+  if (building.kind === "powerPlant") {
+    const upgraded = projectComplete(state, "scrubber") && projectComplete(state, "cooling");
+    if (!drawImage(ctx, upgraded ? "power-clean" : "power-dirty", center.x, center.y + 12, 1.03)) fallbackBuilding(ctx, center.x, center.y, 120, 90);
+    if (projectActive(state, "scrubber") || projectActive(state, "cooling")) drawImage(ctx, "barriers", center.x + 15, center.y + 18, 0.65);
+    if (state.metrics.plant > 0) {
+      const clean = projectComplete(state, "scrubber");
+      const count = clean ? 2 : 4;
+      for (let i = 0; i < count; i += 1) {
+        const rise = (time / 28 + i * 26) % 100;
+        const drift = Math.sin((time + i * 500) / 700) * 9 + rise * 0.16;
+        drawImage(ctx, "smoke", center.x - 42 + drift, center.y - 118 - rise, clean ? 0.27 : 0.38, clean ? 0.18 : 0.34);
+      }
+    }
+    return;
+  }
+
+  if (building.kind === "solarSite") {
+    if (!projectComplete(state, "solarFarm")) drawConstruction(ctx, building, state, time, "solarFarm");
+    else {
+      drawImage(ctx, "solar-farm", center.x, center.y + 10, 1.08);
+      if (Math.floor(time / 520) % 4 === 0) {
+        ctx.fillStyle = "rgba(255, 246, 173, .9)";
+        ctx.fillRect(center.x - 18, center.y - 67, 3, 3);
+        ctx.fillRect(center.x - 21, center.y - 64, 9, 1);
+        ctx.fillRect(center.x - 18, center.y - 67, 1, 9);
+      }
+    }
+    return;
+  }
+
+  if (building.kind === "wetlandSite") {
+    if (!projectComplete(state, "wetlandRestoration")) drawConstruction(ctx, building, state, time, "wetlandRestoration");
+    else {
+      drawImage(ctx, "wetland", center.x, center.y + 13, 1.1);
+      if (state.metrics.habitat > 55) drawBirds(ctx, center.x, center.y - 76, time);
+    }
+    return;
+  }
+
+  const art = buildingArt[building.kind];
+  if (!art || !drawImage(ctx, art.key, center.x, center.y + art.lift, art.scale)) fallbackBuilding(ctx, center.x, center.y);
+}
+
+function drawBirds(ctx, x, y, time) {
+  const flap = Math.floor(time / 160) % 2;
+  ctx.strokeStyle = "#f4edd5";
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 3; i += 1) {
+    const bx = Math.round(x + i * 17 + Math.sin(time / 900 + i) * 7);
+    const by = Math.round(y - i * 7 + Math.cos(time / 700 + i) * 4);
+    ctx.beginPath();
+    ctx.moveTo(bx - 5, by + (flap ? 2 : 0));
+    ctx.lineTo(bx, by);
+    ctx.lineTo(bx + 5, by + (flap ? 2 : 0));
+    ctx.stroke();
+  }
+}
+
+function drawPowerLines(ctx) {
+  const points = [iso(13, 12, 24), iso(15, 9, 28), iso(9, 9, 18), iso(4, 10, 18)];
+  ctx.strokeStyle = "rgba(255, 220, 75, .9)";
+  ctx.lineWidth = 3;
+  ctx.setLineDash([7, 5]);
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  for (const point of points.slice(1)) ctx.lineTo(point.x, point.y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function movingItems(time) {
+  const west = (time / 6500) % 1;
+  const east = 1 - ((time / 7800 + 0.2) % 1);
+  const farm = (time / 9200) % 1;
+  const river = (time / 11500 + 0.32) % 1;
+  return [
+    { x: 0.6 + west * 6.7, y: 9, key: "truck", scale: 0.55, flip: false },
+    { x: 10.2 + east * 6.6, y: 9, key: "car", scale: 0.58, flip: true },
+    { x: 1.2 + farm * 5.1, y: 5.4, key: "tractor", scale: 0.48, flip: false },
+    { x: 8.55, y: 2 + river * 14, key: "boat", scale: 0.5, flip: river > 0.5 },
+  ];
+}
+
+function drawSelection(ctx, building, time) {
+  const width = building.w || 1;
+  const height = building.h || 1;
+  const p = iso(building.x + (width - 1) / 2, building.y + (height - 1) / 2);
+  const pulse = 0.78 + Math.sin(time / 180) * 0.18;
+  ctx.strokeStyle = `rgba(255, 239, 126, ${pulse})`;
+  ctx.lineWidth = 3;
+  ctx.setLineDash([7, 4]);
+  ctx.beginPath();
+  ctx.ellipse(p.x, p.y + 4, width * WORLD.tileW * 0.58, height * WORLD.tileH * 0.72, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
+function drawProgress(ctx, state) {
+  const durations = { scrubber: 45, cooling: 60, precisionFarm: 30, solarFarm: 75, wetlandRestoration: 55 };
+  const targets = { scrubber: "power-plant", cooling: "power-plant", precisionFarm: "north-farm", solarFarm: "solar-site", wetlandRestoration: "wetland-site" };
+  for (const project of state.activeProjects) {
+    const building = BUILDINGS.find((item) => item.id === targets[project.kind]);
+    const position = buildingPosition(building);
+    const value = 1 - project.remaining / durations[project.kind];
+    ctx.fillStyle = "#17231f";
+    ctx.fillRect(position.x - 38, position.y - 73, 76, 12);
+    ctx.fillStyle = "#f0c34e";
+    ctx.fillRect(position.x - 35, position.y - 70, Math.round(70 * value), 6);
+    ctx.strokeStyle = "#f7ebbd";
+    ctx.strokeRect(position.x - 38, position.y - 73, 76, 12);
+  }
+}
+
+export function buildingPosition(building) {
+  const width = building.w || 1;
+  const height = building.h || 1;
+  const p = iso(building.x + (width - 1) / 2, building.y + (height - 1) / 2);
+  const lift = building.kind === "powerPlant"
+    ? 150
+    : building.kind === "market"
+      ? 130
+      : building.kind === "solarSite" || building.kind === "wetlandSite"
+        ? 75
+        : 100;
+  return { x: p.x, y: p.y - Math.min(112, lift * 0.58) };
+}
+
+export function pickBuilding(x, y) {
+  return [...BUILDINGS]
+    .sort((a, b) => b.x + b.y - (a.x + a.y))
+    .find((building) => {
+      const width = building.kind === "powerPlant" || building.w ? 170 : building.kind === "homes" ? 145 : 130;
+      const height = building.kind === "market" || building.kind === "substation" ? 180 : building.kind === "powerPlant" ? 175 : 150;
+      const center = iso(building.x + ((building.w || 1) - 1) / 2, building.y + ((building.h || 1) - 1) / 2);
+      return x >= center.x - width / 2 && x <= center.x + width / 2 && y >= center.y - height && y <= center.y + 28;
+    }) || null;
+}
+
+function drawBackdrop(ctx, time) {
+  const sky = ctx.createLinearGradient(0, 0, 0, WORLD.height);
+  sky.addColorStop(0, "#88b9ad");
+  sky.addColorStop(0.5, "#c7d8ad");
+  sky.addColorStop(1, "#879b6e");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+
+  ctx.fillStyle = "rgba(255, 246, 205, .24)";
+  for (let i = 0; i < 7; i += 1) {
+    const x = (i * 233 + time / 85) % (WORLD.width + 190) - 95;
+    const y = 46 + (i % 3) * 24;
+    ctx.fillRect(Math.round(x), y, 86, 7);
+    ctx.fillRect(Math.round(x + 18), y - 7, 48, 8);
+  }
+
+  ctx.fillStyle = "rgba(42, 80, 68, .18)";
+  for (let i = 0; i < 9; i += 1) {
+    const x = i * 170 - 60;
+    ctx.fillRect(x, 152 - (i % 3) * 14, 190, 70);
+  }
+}
+
+export function render(ctx, state, ui, time) {
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, WORLD.width, WORLD.height);
+  drawBackdrop(ctx, time);
+  drawWorldBase(ctx);
+
+  const tiles = [];
+  for (let y = 0; y < WORLD.rows; y += 1) {
+    for (let x = 0; x < WORLD.cols; x += 1) {
+      tiles.push({ x, y, kind: terrainKind(x, y), variant: (x * 7 + y * 13) % 4 });
+    }
+  }
+  tiles.sort((a, b) => a.x + a.y - (b.x + b.y));
+  for (const item of tiles) drawTerrainTile(ctx, item.x, item.y, item.kind, item.variant, ui.overlay, state, time);
+
+  const trees = [
+    [1, 7], [3, 7], [5, 6], [6, 3], [11, 2], [13, 3], [15, 5], [16, 7],
+    [1, 15], [5, 15], [11, 16], [16, 12], [12, 5], [6, 16], [14, 6], [2, 5],
+  ];
+  const items = trees.map(([x, y], index) => ({
+    x,
+    y,
+    draw: () => drawImage(ctx, index % 4 === 1 ? "conifer" : "deciduous", iso(x, y).x, iso(x, y).y + 4, index % 3 ? 0.7 : 0.78),
+  }));
+  for (const building of BUILDINGS) {
+    items.push({
+      x: building.x + (building.w || 1) - 1,
+      y: building.y + (building.h || 1) - 1,
+      draw: () => drawBuilding(ctx, building, state, time),
+    });
+  }
+  for (const mover of movingItems(time)) {
+    items.push({
+      x: mover.x,
+      y: mover.y,
+      draw: () => {
+        const p = iso(mover.x, mover.y, 3);
+        drawImage(ctx, mover.key, p.x, p.y + 8, mover.scale, 1, mover.flip);
+      },
+    });
+  }
+  items.sort((a, b) => a.x + a.y - (b.x + b.y));
+  for (const item of items) item.draw();
+
+  if (ui.overlay === "power") drawPowerLines(ctx);
+  drawProgress(ctx, state);
+
+  const target = BUILDINGS.find((building) =>
+    (ui.buildTarget === "solarFarm" && building.id === "solar-site") ||
+    (ui.buildTarget === "wetlandRestoration" && building.id === "wetland-site"),
+  );
+  const hover = BUILDINGS.find((building) => building.id === ui.hover);
+  const selected = BUILDINGS.find((building) => building.id === ui.selected);
+  if (target) drawSelection(ctx, target, time);
+  if (hover && hover !== selected) drawSelection(ctx, hover, time);
+  if (selected) drawSelection(ctx, selected, time);
+
+  if (ui.overlay !== "none") {
+    ctx.fillStyle = "rgba(24, 38, 34, .9)";
+    ctx.fillRect(34, 112, 230, 42);
+    ctx.strokeStyle = "#e8dcae";
+    ctx.strokeRect(34, 112, 230, 42);
+    ctx.fillStyle = "#f5e9bd";
+    ctx.font = "700 16px Trebuchet MS, sans-serif";
+    ctx.textBaseline = "middle";
+    const label = ui.overlay === "air" ? "AIR QUALITY" : ui.overlay === "water" ? "WATER IMPACT" : "POWER NETWORK";
+    ctx.fillText(label, 50, 133);
+  }
 }

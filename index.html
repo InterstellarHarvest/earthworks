@@ -8,6 +8,7 @@
     <meta name="description" content="An isometric environmental management game about evidence, infrastructure, and municipal tradeoffs." />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23263432'/%3E%3Cpath d='M3 18 16 10l13 8-13 8L3 18Z' fill='%2375a85d'/%3E%3Cpath d='M14 6h4v14h-4z' fill='%23e1d3a5'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles-polish.css" />
   </head>
   <body>
     <main class="game-page">
@@ -27,11 +28,11 @@
             </div>
           </div>
           <div class="funds-display"><span>Project reserve</span><strong id="funds-value">$14.80M</strong><small id="daily-balance" class="positive">+$33K/day</small></div>
-          <div class="utility-buttons"><button id="save-button" aria-label="Save game" title="Save game">▣</button><button id="help-button" aria-label="Field guide" title="Field guide">?</button></div>
+          <div class="utility-buttons"><button id="ui-scale-button" aria-label="Change interface scale" title="Interface scale: 100%">Aa</button><button id="save-button" aria-label="Save game" title="Save game">▣</button><button id="help-button" aria-label="Field guide" title="Field guide">?</button></div>
         </header>
 
         <div class="world-wrap" id="world-wrap">
-          <canvas id="game-canvas" width="960" height="600" aria-label="Isometric map of Riverbend. Select buildings to inspect and manage them."></canvas>
+          <canvas id="game-canvas" width="1280" height="720" aria-label="Isometric map of Riverbend. Select buildings to inspect and manage them."></canvas>
 
           <nav class="tool-dock bevel" aria-label="Consultant tools">
             <button class="tool-button active" data-tool="select" data-tooltip="Select and inspect" aria-label="Select and inspect">➤</button>

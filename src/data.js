@@ -1,4 +1,4 @@
-export const WORLD = { cols: 18, rows: 18, width: 960, height: 600, tileW: 42, tileH: 21, originX: 480, originY: 102 };
+export const WORLD = { cols: 18, rows: 18, width: 1280, height: 720, tileW: 56, tileH: 28, originX: 640, originY: 112 };
 
 export const BUILDINGS = [
   { id:"power-plant", kind:"powerPlant", name:"Riverbend Generating Station", x:13, y:12, w:2, h:2, description:"A 32 MW municipal gas plant. Recent complaints mention haze and unusually warm water downstream." },

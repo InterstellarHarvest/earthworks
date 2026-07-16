@@ -8,7 +8,7 @@ The first scenario, **Riverbend Power**, asks the player to serve as a newly hir
 
 The prototype includes:
 
-- A fixed-screen 18×18 isometric town rendered in code-native pixel art
+- A fixed-screen 18×18 isometric town with a production sprite library and animated pixel-art rendering
 - Text radial interaction menus for every selectable building
 - A deterministic day-by-day simulation with pause, 1×, and 2× speed
 - Air, water, nutrient, habitat, public-health, electricity, and economic systems
@@ -18,6 +18,8 @@ The prototype includes:
 - Air, water, and electricity overlays
 - Scenario objectives, failure conditions, automatic saving, and keyboard controls
 - Responsive desktop-first layout with a landscape fallback for smaller screens
+- Three interface scales, larger modern-screen typography, and layouts tuned for 720p through 4K desktops and laptops
+- Animated municipal vehicles, river traffic, farm activity, emissions, wildlife, construction, and environmental recovery states
 
 ## Run locally
 
@@ -44,8 +46,10 @@ index.html          Game shell and accessible interface structure
 styles.css          Classic beveled UI and responsive layout
 src/data.js         Scenario, buildings, advisors, projects, and starting state
 src/simulation.js   Pure daily simulation and player actions
-src/renderer.js     Isometric terrain and code-native pixel sprites
+src/renderer.js     Isometric terrain, sprite composition, animation, and visual states
 src/main.js         Input, UI panels, radial menus, saving, and game loop
+assets/sprites/     Buildings, terrain props, vehicles, effects, and advisor portraits
+styles-polish.css   Modern-screen scaling and the polished 1990s-inspired visual layer
 tests/              Deterministic simulation checks
 ```
 
