@@ -1,0 +1,1269 @@
+{
+  "assetStateOverrides": {
+    "civic-office": "vacant",
+    "cooling-cafe": "closed-vacant",
+    "cooling-shelter": "damaged",
+    "cooling-storage": "low-storage",
+    "cooling-transit": "damaged",
+    "east-flats": "neglected",
+    "east-row-shops": "closed-vacant",
+    "heat-battery": "fault",
+    "heat-clinic": "damaged",
+    "heat-fire-station": "damaged",
+    "heat-tower": "damaged",
+    "shade-grocery": "closed-vacant",
+    "shade-works": "damaged",
+    "sunstone-hotel": "damaged",
+    "sunstone-midrise": "neglected",
+    "terrace-tower": "neglected",
+    "west-duplex": "neglected"
+  },
+  "brief": {
+    "goals": [
+      {
+        "direction": "maximum",
+        "id": "heat",
+        "label": "Keep heat exposure at or below 40%",
+        "metric": "heatExposure",
+        "target": 40
+      },
+      {
+        "direction": "minimum",
+        "id": "health",
+        "label": "Reach at least 75% health care capacity",
+        "metric": "healthCapacity",
+        "target": 75
+      },
+      {
+        "direction": "minimum",
+        "id": "cooling",
+        "label": "Reach at least 78% access to cooling",
+        "metric": "coolingAccess",
+        "target": 78
+      },
+      {
+        "direction": "minimum",
+        "id": "grid",
+        "label": "Reach at least 82% grid reliability",
+        "metric": "gridReliability",
+        "target": 82
+      },
+      {
+        "direction": "minimum",
+        "id": "housing",
+        "label": "Reach at least 72% housing safety",
+        "metric": "housingSafety",
+        "target": 72
+      },
+      {
+        "direction": "minimum",
+        "id": "mobility",
+        "label": "Reach at least 70% safe mobility during extreme heat",
+        "metric": "mobilityAccess",
+        "target": 70
+      },
+      {
+        "direction": "minimum",
+        "id": "air",
+        "label": "Reach at least 70% air quality",
+        "metric": "airQuality",
+        "target": 70
+      },
+      {
+        "direction": "minimum",
+        "id": "support",
+        "label": "Reach at least 65% public support",
+        "metric": "support",
+        "target": 65
+      }
+    ],
+    "headline": "Reduce dangerous heat while expanding access to health care, cooling, safe housing, transportation, and reliable electricity.",
+    "systems": [
+      "extreme-heat",
+      "public-health",
+      "housing",
+      "transportation",
+      "water",
+      "grid",
+      "municipal-finance"
+    ]
+  },
+  "focus": "heat-health-resilience",
+  "id": "sunstone-heights",
+  "initialSimulation": {
+    "activeProjects": [],
+    "completedProjects": [],
+    "date": "2035-07-01",
+    "day": 0,
+    "flags": {
+      "completed": false,
+      "failed": false,
+      "unread": true
+    },
+    "funds": 25500000,
+    "metrics": {
+      "airQuality": 48,
+      "coolingAccess": 35,
+      "gridReliability": 58,
+      "healthCapacity": 42,
+      "heatExposure": 88,
+      "housingSafety": 40,
+      "mobilityAccess": 45,
+      "support": 50
+    },
+    "speed": 0,
+    "version": 1
+  },
+  "name": "Sunstone Heights",
+  "objects": [
+    {
+      "assetFamily": "hospital-clinic",
+      "description": "A damaged clinic is overwhelmed by heat illness, smoke, and unreliable cooling.",
+      "h": 2,
+      "id": "heat-clinic",
+      "kind": "hospital-clinic",
+      "name": "Sunstone Community Clinic",
+      "w": 2,
+      "x": 2,
+      "y": 6
+    },
+    {
+      "assetFamily": "community-shelter",
+      "description": "The damaged shelter lacks efficient cooling, backup power, and the staff to stay open longer.",
+      "h": 2,
+      "id": "cooling-shelter",
+      "kind": "community-shelter",
+      "name": "Central Cooling Shelter",
+      "w": 2,
+      "x": 5,
+      "y": 10
+    },
+    {
+      "assetFamily": "fire-station",
+      "description": "A damaged station faces rising heat emergencies and vegetation fires.",
+      "h": 2,
+      "id": "heat-fire-station",
+      "kind": "fire-station",
+      "name": "Sunstone Fire and EMS",
+      "w": 2,
+      "x": 11,
+      "y": 6
+    },
+    {
+      "assetFamily": "transit-station",
+      "description": "A damaged transit hub exposes riders to heat and limits access to cooling sites.",
+      "h": 2,
+      "id": "cooling-transit",
+      "kind": "transit-station",
+      "name": "Sunstone Cooling Transit Hub",
+      "w": 2,
+      "x": 14,
+      "y": 10
+    },
+    {
+      "assetFamily": "public-works-yard",
+      "description": "Damaged public works facilities slow tree planting, pavement upgrades, hydrant repairs, and emergency cooling.",
+      "h": 2,
+      "id": "shade-works",
+      "kind": "public-works-yard",
+      "name": "Shade and Streets Yard",
+      "w": 2,
+      "x": 17,
+      "y": 10
+    },
+    {
+      "assetFamily": "water-storage",
+      "description": "Low storage limits hydration, cooling, fire response, and emergency distribution.",
+      "h": 1,
+      "id": "cooling-storage",
+      "kind": "water-storage",
+      "name": "Emergency Cooling Water Storage",
+      "w": 1,
+      "x": 17,
+      "y": 15
+    },
+    {
+      "assetFamily": "battery-storage",
+      "description": "A faulted battery cannot sustain cooling centers when electricity demand peaks.",
+      "h": 2,
+      "id": "heat-battery",
+      "kind": "battery-storage",
+      "name": "Cooling Resilience Battery",
+      "w": 2,
+      "x": 19,
+      "y": 15
+    },
+    {
+      "assetFamily": "transmission-tower",
+      "description": "A damaged power line threatens reliable cooling and medical care during heat waves.",
+      "h": 1,
+      "id": "heat-tower",
+      "kind": "transmission-tower",
+      "name": "Sunstone Transmission Tower",
+      "w": 1,
+      "x": 21,
+      "y": 13
+    },
+    {
+      "assetFamily": "apartment-highrise",
+      "description": "A neglected high-rise traps heat and has inefficient cooling systems.",
+      "h": 2,
+      "id": "terrace-tower",
+      "kind": "apartment-highrise",
+      "name": "Terrace Tower",
+      "w": 2,
+      "x": 5,
+      "y": 5
+    },
+    {
+      "assetFamily": "apartment-midrise",
+      "description": "A neglected mid-rise leaves residents with high indoor temperatures and energy bills.",
+      "h": 2,
+      "id": "sunstone-midrise",
+      "kind": "apartment-midrise",
+      "name": "Sunstone Court",
+      "w": 2,
+      "x": 13,
+      "y": 5
+    },
+    {
+      "assetFamily": "apartment-lowrise",
+      "description": "A neglected low-rise has little tree cover and high indoor temperatures.",
+      "h": 2,
+      "id": "east-flats",
+      "kind": "apartment-lowrise",
+      "name": "East Shade Flats",
+      "w": 2,
+      "x": 14,
+      "y": 2
+    },
+    {
+      "assetFamily": "office-building",
+      "description": "A vacant office can coordinate cooling, energy assistance, and public health programs.",
+      "h": 2,
+      "id": "civic-office",
+      "kind": "office-building",
+      "name": "Heat Resilience Office",
+      "w": 2,
+      "x": 5,
+      "y": 15
+    },
+    {
+      "assetFamily": "main-street-grocery",
+      "description": "A closed grocery limits access to drinking water, food, and cooling supplies.",
+      "h": 2,
+      "id": "shade-grocery",
+      "kind": "main-street-grocery",
+      "name": "Shade Cooperative Grocery",
+      "w": 2,
+      "x": 8,
+      "y": 12
+    },
+    {
+      "assetFamily": "main-street-cafe",
+      "description": "A vacant storefront can support shaded public space and heat relief.",
+      "h": 1,
+      "id": "cooling-cafe",
+      "kind": "main-street-cafe",
+      "name": "Cooling Court Cafe",
+      "w": 2,
+      "x": 11,
+      "y": 8
+    },
+    {
+      "assetFamily": "hotel",
+      "description": "A damaged hotel could provide resilient cooling and temporary shelter.",
+      "h": 2,
+      "id": "sunstone-hotel",
+      "kind": "hotel",
+      "name": "Sunstone Hotel",
+      "w": 2,
+      "x": 11,
+      "y": 15
+    },
+    {
+      "assetFamily": "detached-home-duplex",
+      "description": "A neglected duplex represents households facing high cooling and transportation costs.",
+      "h": 1,
+      "id": "west-duplex",
+      "kind": "detached-home-duplex",
+      "name": "West Terrace Duplex",
+      "w": 1,
+      "x": 3,
+      "y": 12
+    },
+    {
+      "assetFamily": "main-street-row-shop",
+      "description": "Vacant shops could put daily services within a safe walk during extreme heat.",
+      "h": 1,
+      "id": "east-row-shops",
+      "kind": "main-street-row-shop",
+      "name": "East Shade Row",
+      "w": 2,
+      "x": 17,
+      "y": 8
+    }
+  ],
+  "placementRules": {
+    "apartment-highrise": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "apartment-lowrise": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "apartment-midrise": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "battery-storage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "community-shelter": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "detached-home-duplex": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "fire-station": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "hospital-clinic": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "hotel": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "main-street-cafe": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "main-street-grocery": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "main-street-row-shop": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "office-building": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "public-works-yard": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "transit-station": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "transmission-tower": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "water-storage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "concrete"
+      ]
+    }
+  },
+  "regions": [
+    {
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 3,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 3
+        }
+      ],
+      "description": "Sparse, heat-stressed trees provide too little shade for western neighborhoods.",
+      "id": "west-canopy",
+      "kind": "forest",
+      "name": "West Canopy Park"
+    },
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 0
+        },
+        {
+          "x": 18,
+          "y": 0
+        },
+        {
+          "x": 19,
+          "y": 0
+        },
+        {
+          "x": 20,
+          "y": 0
+        },
+        {
+          "x": 21,
+          "y": 0
+        },
+        {
+          "x": 17,
+          "y": 1
+        },
+        {
+          "x": 18,
+          "y": 1
+        },
+        {
+          "x": 19,
+          "y": 1
+        },
+        {
+          "x": 20,
+          "y": 1
+        },
+        {
+          "x": 21,
+          "y": 1
+        },
+        {
+          "x": 17,
+          "y": 2
+        },
+        {
+          "x": 18,
+          "y": 2
+        },
+        {
+          "x": 19,
+          "y": 2
+        },
+        {
+          "x": 20,
+          "y": 2
+        },
+        {
+          "x": 21,
+          "y": 2
+        },
+        {
+          "x": 17,
+          "y": 3
+        },
+        {
+          "x": 18,
+          "y": 3
+        },
+        {
+          "x": 19,
+          "y": 3
+        },
+        {
+          "x": 20,
+          "y": 3
+        },
+        {
+          "x": 21,
+          "y": 3
+        }
+      ],
+      "description": "An underplanted eastern park could become a cooler refuge with cleaner air.",
+      "id": "east-canopy",
+      "kind": "forest",
+      "name": "East Canopy Park"
+    },
+    {
+      "cells": [
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 7
+        },
+        {
+          "x": 3,
+          "y": 7
+        }
+      ],
+      "description": "The clinic plaza needs shade, water, and permeable surfaces.",
+      "id": "clinic-plaza",
+      "kind": "health",
+      "name": "Clinic Cooling Plaza"
+    },
+    {
+      "cells": [
+        {
+          "x": 5,
+          "y": 10
+        },
+        {
+          "x": 6,
+          "y": 10
+        },
+        {
+          "x": 5,
+          "y": 11
+        },
+        {
+          "x": 6,
+          "y": 11
+        }
+      ],
+      "description": "The central shelter plaza serves residents without reliable home cooling.",
+      "id": "shelter-plaza",
+      "kind": "health",
+      "name": "Central Cooling Plaza"
+    },
+    {
+      "cells": [
+        {
+          "x": 11,
+          "y": 6
+        },
+        {
+          "x": 12,
+          "y": 6
+        },
+        {
+          "x": 11,
+          "y": 7
+        },
+        {
+          "x": 12,
+          "y": 7
+        }
+      ],
+      "description": "Emergency crews need shaded staging areas and reliable hydrants.",
+      "id": "fire-plaza",
+      "kind": "response",
+      "name": "Fire and EMS Plaza"
+    },
+    {
+      "cells": [
+        {
+          "x": 14,
+          "y": 10
+        },
+        {
+          "x": 15,
+          "y": 10
+        },
+        {
+          "x": 14,
+          "y": 11
+        },
+        {
+          "x": 15,
+          "y": 11
+        }
+      ],
+      "description": "Shade and frequent transit connect residents to cooling and health services.",
+      "id": "transit-plaza",
+      "kind": "transit",
+      "name": "Cooling Transit Plaza"
+    },
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 10
+        },
+        {
+          "x": 18,
+          "y": 10
+        },
+        {
+          "x": 17,
+          "y": 11
+        },
+        {
+          "x": 18,
+          "y": 11
+        }
+      ],
+      "description": "Public works coordinates trees, cool surfaces, water, and emergency logistics.",
+      "id": "works-plaza",
+      "kind": "response",
+      "name": "Shade and Streets Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 15
+        },
+        {
+          "x": 18,
+          "y": 15
+        },
+        {
+          "x": 17,
+          "y": 16
+        },
+        {
+          "x": 18,
+          "y": 16
+        }
+      ],
+      "description": "Emergency water protects hydration, cooling, and fire response.",
+      "id": "water-campus",
+      "kind": "utility",
+      "name": "Cooling Water Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 19,
+          "y": 15
+        },
+        {
+          "x": 20,
+          "y": 15
+        },
+        {
+          "x": 19,
+          "y": 16
+        },
+        {
+          "x": 20,
+          "y": 16
+        }
+      ],
+      "description": "Battery storage protects cooling centers during peak demand and outages.",
+      "id": "energy-campus",
+      "kind": "utility",
+      "name": "Cooling Energy Campus"
+    }
+  ],
+  "schemaVersion": 1,
+  "status": "production-player-selectable-with-browser-proof",
+  "terrain": [
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "pavement",
+      "pavement",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "pavement",
+      "pavement",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "pavement",
+      "pavement",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "pavement",
+      "pavement",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ]
+  ],
+  "world": {
+    "cols": 22,
+    "height": 860,
+    "originX": 750,
+    "originY": 112,
+    "rows": 20,
+    "tileH": 31.9375,
+    "tileW": 56,
+    "width": 1500
+  }
+}

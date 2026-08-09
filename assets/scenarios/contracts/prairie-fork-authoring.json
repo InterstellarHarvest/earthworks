@@ -1,0 +1,1686 @@
+{
+  "assetStateOverrides": {
+    "farm-battery": "fault",
+    "farm-clinic": "damaged",
+    "farm-grocery": "closed-vacant",
+    "farm-storage": "low-storage",
+    "farm-tower": "damaged",
+    "fork-treatment": "polluting-overflow",
+    "irrigation-greenhouse": "damaged",
+    "legacy-pesticides": "leak-damaged",
+    "organics-coop": "poorly-managed",
+    "prairie-cottage": "neglected",
+    "prairie-grain": "damaged",
+    "prairie-wind": "offline",
+    "river-ranch": "neglected",
+    "watershed-office": "vacant",
+    "watershed-works": "damaged"
+  },
+  "brief": {
+    "goals": [
+      {
+        "direction": "maximum",
+        "id": "nutrients",
+        "label": "Keep nutrient pollution at or below 35%",
+        "metric": "nutrientPollution",
+        "target": 35
+      },
+      {
+        "direction": "minimum",
+        "id": "quality",
+        "label": "Reach at least 72% water quality",
+        "metric": "waterQuality",
+        "target": 72
+      },
+      {
+        "direction": "minimum",
+        "id": "soil",
+        "label": "Reach at least 72% soil health",
+        "metric": "soilHealth",
+        "target": 72
+      },
+      {
+        "direction": "minimum",
+        "id": "farms",
+        "label": "Reach at least 70% farm viability",
+        "metric": "farmViability",
+        "target": 70
+      },
+      {
+        "direction": "minimum",
+        "id": "security",
+        "label": "Reach at least 72% water security",
+        "metric": "waterSecurity",
+        "target": 72
+      },
+      {
+        "direction": "minimum",
+        "id": "habitat",
+        "label": "Reach at least 70% habitat health",
+        "metric": "habitat",
+        "target": 70
+      },
+      {
+        "direction": "minimum",
+        "id": "grid",
+        "label": "Reach at least 82% grid reliability",
+        "metric": "gridReliability",
+        "target": 82
+      },
+      {
+        "direction": "minimum",
+        "id": "support",
+        "label": "Reach at least 65% public support",
+        "metric": "support",
+        "target": 65
+      }
+    ],
+    "headline": "Reduce nutrient pollution while restoring soil, farms, water, habitat, and rural services.",
+    "systems": [
+      "nutrients",
+      "water-quality",
+      "soil",
+      "agriculture",
+      "habitat",
+      "grid",
+      "public-health",
+      "municipal-finance"
+    ]
+  },
+  "focus": "agricultural-watershed",
+  "id": "prairie-fork",
+  "initialSimulation": {
+    "activeProjects": [],
+    "completedProjects": [],
+    "date": "2036-03-15",
+    "day": 0,
+    "flags": {
+      "completed": false,
+      "failed": false,
+      "unread": true
+    },
+    "funds": 27000000,
+    "metrics": {
+      "farmViability": 45,
+      "gridReliability": 58,
+      "habitat": 40,
+      "nutrientPollution": 84,
+      "soilHealth": 36,
+      "support": 50,
+      "waterQuality": 38,
+      "waterSecurity": 42
+    },
+    "speed": 0,
+    "version": 1
+  },
+  "name": "Prairie Fork",
+  "objects": [
+    {
+      "assetFamily": "grain-elevator",
+      "description": "Damaged grain handling creates dust and fire risks and threatens nearby farms and markets.",
+      "h": 2,
+      "id": "prairie-grain",
+      "kind": "grain-elevator",
+      "name": "Prairie Fork Grain Elevator",
+      "w": 2,
+      "x": 2,
+      "y": 6
+    },
+    {
+      "assetFamily": "greenhouse",
+      "description": "A damaged greenhouse needs efficient irrigation and clean power.",
+      "h": 2,
+      "id": "irrigation-greenhouse",
+      "kind": "greenhouse",
+      "name": "Prairie Fork Greenhouse",
+      "w": 2,
+      "x": 5,
+      "y": 6
+    },
+    {
+      "assetFamily": "compost-facility",
+      "description": "Poorly managed food and farm waste creates odors and runoff instead of useful compost.",
+      "h": 2,
+      "id": "organics-coop",
+      "kind": "compost-facility",
+      "name": "Agricultural Compost Cooperative",
+      "w": 2,
+      "x": 2,
+      "y": 17
+    },
+    {
+      "assetFamily": "water-storage",
+      "description": "Low storage limits irrigation, livestock, firefighting, and reliable drinking water.",
+      "h": 1,
+      "id": "farm-storage",
+      "kind": "water-storage",
+      "name": "Farm and Emergency Water Storage",
+      "w": 1,
+      "x": 5,
+      "y": 17
+    },
+    {
+      "assetFamily": "wastewater-treatment",
+      "description": "Nutrient-rich overflow feeds algae and worsens downstream water quality.",
+      "h": 2,
+      "id": "fork-treatment",
+      "kind": "wastewater-treatment",
+      "name": "Prairie Fork Water Recovery Plant",
+      "w": 2,
+      "x": 14,
+      "y": 1
+    },
+    {
+      "assetFamily": "battery-storage",
+      "description": "A battery system fault prevents it from supporting pumps, cooling, grain storage, or critical services.",
+      "h": 2,
+      "id": "farm-battery",
+      "kind": "battery-storage",
+      "name": "Agricultural Resilience Battery",
+      "w": 2,
+      "x": 17,
+      "y": 12
+    },
+    {
+      "assetFamily": "wind-turbine",
+      "description": "An offline turbine could support irrigation and agricultural processing.",
+      "h": 1,
+      "id": "prairie-wind",
+      "kind": "wind-turbine",
+      "name": "Prairie Wind Turbine",
+      "w": 1,
+      "x": 20,
+      "y": 3
+    },
+    {
+      "assetFamily": "transmission-tower",
+      "description": "A damaged feeder threatens farms, water systems, and food storage.",
+      "h": 1,
+      "id": "farm-tower",
+      "kind": "transmission-tower",
+      "name": "Prairie Fork Transmission Tower",
+      "w": 1,
+      "x": 20,
+      "y": 10
+    },
+    {
+      "assetFamily": "hazardous-waste-facility",
+      "description": "Damaged containment threatens soil, groundwater, river, and farmworker health.",
+      "h": 2,
+      "id": "legacy-pesticides",
+      "kind": "hazardous-waste-facility",
+      "name": "Legacy Pesticide Site",
+      "w": 2,
+      "x": 18,
+      "y": 1
+    },
+    {
+      "assetFamily": "hospital-clinic",
+      "description": "A damaged clinic serves farmworkers and residents across a wide rural area.",
+      "h": 2,
+      "id": "farm-clinic",
+      "kind": "hospital-clinic",
+      "name": "Prairie Fork Rural Clinic",
+      "w": 2,
+      "x": 13,
+      "y": 6
+    },
+    {
+      "assetFamily": "public-works-yard",
+      "description": "Damaged public works facilities slow drainage, culvert, road, and spill response.",
+      "h": 2,
+      "id": "watershed-works",
+      "kind": "public-works-yard",
+      "name": "Prairie Fork Watershed Yard",
+      "w": 2,
+      "x": 17,
+      "y": 6
+    },
+    {
+      "assetFamily": "detached-home-ranch",
+      "description": "A neglected farmhouse represents rising water, energy, and transportation costs.",
+      "h": 1,
+      "id": "river-ranch",
+      "kind": "detached-home-ranch",
+      "name": "River Road Farmhouse",
+      "w": 1,
+      "x": 13,
+      "y": 10
+    },
+    {
+      "assetFamily": "detached-home-cottage",
+      "description": "A neglected cottage represents smaller farms and households living on fixed incomes.",
+      "h": 1,
+      "id": "prairie-cottage",
+      "kind": "detached-home-cottage",
+      "name": "Prairie Cottage",
+      "w": 1,
+      "x": 15,
+      "y": 10
+    },
+    {
+      "assetFamily": "main-street-grocery",
+      "description": "A closed grocery weakens local food markets and emergency distribution.",
+      "h": 2,
+      "id": "farm-grocery",
+      "kind": "main-street-grocery",
+      "name": "Prairie Cooperative Grocery",
+      "w": 2,
+      "x": 17,
+      "y": 9
+    },
+    {
+      "assetFamily": "office-building",
+      "description": "A vacant office can coordinate farms, utilities, conservation, and public health.",
+      "h": 2,
+      "id": "watershed-office",
+      "kind": "office-building",
+      "name": "Agricultural Watershed Office",
+      "w": 2,
+      "x": 19,
+      "y": 6
+    }
+  ],
+  "placementRules": {
+    "battery-storage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "compost-facility": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "field"
+      ]
+    },
+    "detached-home-cottage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "detached-home-ranch": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "grain-elevator": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "field"
+      ]
+    },
+    "greenhouse": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "field"
+      ]
+    },
+    "hazardous-waste-facility": {
+      "near": [
+        {
+          "distance": 3,
+          "terrain": "road"
+        }
+      ],
+      "on": [
+        "soil"
+      ]
+    },
+    "hospital-clinic": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "main-street-grocery": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "office-building": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "public-works-yard": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "transmission-tower": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "wastewater-treatment": {
+      "beside": [
+        "road"
+      ],
+      "near": [
+        {
+          "distance": 4,
+          "terrain": "water"
+        }
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "water-storage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "wind-turbine": {
+      "near": [
+        {
+          "distance": 3,
+          "terrain": "road"
+        }
+      ],
+      "on": [
+        "field"
+      ]
+    }
+  },
+  "regions": [
+    {
+      "cells": [
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 11,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 1
+        },
+        {
+          "x": 11,
+          "y": 1
+        },
+        {
+          "x": 10,
+          "y": 2
+        },
+        {
+          "x": 11,
+          "y": 2
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 11,
+          "y": 3
+        },
+        {
+          "x": 10,
+          "y": 4
+        },
+        {
+          "x": 11,
+          "y": 4
+        },
+        {
+          "x": 10,
+          "y": 5
+        },
+        {
+          "x": 11,
+          "y": 5
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 11,
+          "y": 6
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 11,
+          "y": 7
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 11,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 11,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 11,
+          "y": 10
+        },
+        {
+          "x": 10,
+          "y": 11
+        },
+        {
+          "x": 11,
+          "y": 11
+        },
+        {
+          "x": 10,
+          "y": 12
+        },
+        {
+          "x": 11,
+          "y": 12
+        },
+        {
+          "x": 10,
+          "y": 13
+        },
+        {
+          "x": 11,
+          "y": 13
+        },
+        {
+          "x": 10,
+          "y": 14
+        },
+        {
+          "x": 11,
+          "y": 14
+        },
+        {
+          "x": 10,
+          "y": 15
+        },
+        {
+          "x": 11,
+          "y": 15
+        },
+        {
+          "x": 10,
+          "y": 16
+        },
+        {
+          "x": 11,
+          "y": 16
+        },
+        {
+          "x": 10,
+          "y": 17
+        },
+        {
+          "x": 11,
+          "y": 17
+        },
+        {
+          "x": 10,
+          "y": 18
+        },
+        {
+          "x": 11,
+          "y": 18
+        },
+        {
+          "x": 10,
+          "y": 19
+        },
+        {
+          "x": 11,
+          "y": 19
+        }
+      ],
+      "description": "Nutrient runoff and overflow drive algae and drinking-water concerns.",
+      "id": "prairie-river",
+      "kind": "river",
+      "name": "Prairie Fork River"
+    },
+    {
+      "cells": [
+        {
+          "x": 9,
+          "y": 0
+        },
+        {
+          "x": 9,
+          "y": 1
+        },
+        {
+          "x": 9,
+          "y": 2
+        },
+        {
+          "x": 9,
+          "y": 3
+        },
+        {
+          "x": 9,
+          "y": 4
+        },
+        {
+          "x": 9,
+          "y": 5
+        },
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 9,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 8
+        },
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 10
+        },
+        {
+          "x": 9,
+          "y": 11
+        },
+        {
+          "x": 9,
+          "y": 12
+        },
+        {
+          "x": 9,
+          "y": 13
+        },
+        {
+          "x": 9,
+          "y": 14
+        },
+        {
+          "x": 9,
+          "y": 15
+        },
+        {
+          "x": 9,
+          "y": 16
+        },
+        {
+          "x": 9,
+          "y": 17
+        },
+        {
+          "x": 9,
+          "y": 18
+        },
+        {
+          "x": 9,
+          "y": 19
+        }
+      ],
+      "description": "A thin riparian edge provides little filtration or habitat.",
+      "id": "west-riparian-bank",
+      "kind": "shore",
+      "name": "West Riparian Bank"
+    },
+    {
+      "cells": [
+        {
+          "x": 12,
+          "y": 0
+        },
+        {
+          "x": 12,
+          "y": 1
+        },
+        {
+          "x": 12,
+          "y": 2
+        },
+        {
+          "x": 12,
+          "y": 3
+        },
+        {
+          "x": 12,
+          "y": 4
+        },
+        {
+          "x": 12,
+          "y": 5
+        },
+        {
+          "x": 12,
+          "y": 6
+        },
+        {
+          "x": 12,
+          "y": 7
+        },
+        {
+          "x": 12,
+          "y": 8
+        },
+        {
+          "x": 12,
+          "y": 9
+        },
+        {
+          "x": 12,
+          "y": 10
+        },
+        {
+          "x": 12,
+          "y": 11
+        },
+        {
+          "x": 12,
+          "y": 12
+        },
+        {
+          "x": 12,
+          "y": 13
+        },
+        {
+          "x": 12,
+          "y": 14
+        },
+        {
+          "x": 12,
+          "y": 15
+        },
+        {
+          "x": 12,
+          "y": 16
+        },
+        {
+          "x": 12,
+          "y": 17
+        },
+        {
+          "x": 12,
+          "y": 18
+        },
+        {
+          "x": 12,
+          "y": 19
+        }
+      ],
+      "description": "Cropland reaches the river edge with limited buffer protection.",
+      "id": "east-riparian-bank",
+      "kind": "shore",
+      "name": "East Riparian Bank"
+    },
+    {
+      "cells": [
+        {
+          "x": 7,
+          "y": 14
+        },
+        {
+          "x": 8,
+          "y": 14
+        },
+        {
+          "x": 7,
+          "y": 15
+        },
+        {
+          "x": 8,
+          "y": 15
+        },
+        {
+          "x": 7,
+          "y": 16
+        },
+        {
+          "x": 8,
+          "y": 16
+        },
+        {
+          "x": 7,
+          "y": 17
+        },
+        {
+          "x": 8,
+          "y": 17
+        },
+        {
+          "x": 7,
+          "y": 18
+        },
+        {
+          "x": 8,
+          "y": 18
+        },
+        {
+          "x": 7,
+          "y": 19
+        },
+        {
+          "x": 8,
+          "y": 19
+        }
+      ],
+      "description": "Disconnected wetland storage can filter nutrients and reduce flooding.",
+      "id": "west-floodplain",
+      "kind": "wetland",
+      "name": "West Floodplain Wetland"
+    },
+    {
+      "cells": [
+        {
+          "x": 13,
+          "y": 14
+        },
+        {
+          "x": 14,
+          "y": 14
+        },
+        {
+          "x": 13,
+          "y": 15
+        },
+        {
+          "x": 14,
+          "y": 15
+        },
+        {
+          "x": 13,
+          "y": 16
+        },
+        {
+          "x": 14,
+          "y": 16
+        },
+        {
+          "x": 13,
+          "y": 17
+        },
+        {
+          "x": 14,
+          "y": 17
+        },
+        {
+          "x": 13,
+          "y": 18
+        },
+        {
+          "x": 14,
+          "y": 18
+        },
+        {
+          "x": 13,
+          "y": 19
+        },
+        {
+          "x": 14,
+          "y": 19
+        }
+      ],
+      "description": "The eastern wetland supports habitat, water quality, and farm resilience.",
+      "id": "east-floodplain",
+      "kind": "wetland",
+      "name": "East Floodplain Wetland"
+    },
+    {
+      "cells": [
+        {
+          "x": 0,
+          "y": 12
+        },
+        {
+          "x": 1,
+          "y": 12
+        },
+        {
+          "x": 2,
+          "y": 12
+        },
+        {
+          "x": 3,
+          "y": 12
+        },
+        {
+          "x": 0,
+          "y": 13
+        },
+        {
+          "x": 1,
+          "y": 13
+        },
+        {
+          "x": 2,
+          "y": 13
+        },
+        {
+          "x": 3,
+          "y": 13
+        },
+        {
+          "x": 0,
+          "y": 14
+        },
+        {
+          "x": 1,
+          "y": 14
+        },
+        {
+          "x": 2,
+          "y": 14
+        },
+        {
+          "x": 3,
+          "y": 14
+        },
+        {
+          "x": 0,
+          "y": 15
+        },
+        {
+          "x": 1,
+          "y": 15
+        },
+        {
+          "x": 2,
+          "y": 15
+        },
+        {
+          "x": 3,
+          "y": 15
+        }
+      ],
+      "description": "Bare, eroding soil carries sediment and nutrients into the river.",
+      "id": "eroding-fields",
+      "kind": "soil",
+      "name": "Eroding West Fields"
+    },
+    {
+      "cells": [
+        {
+          "x": 18,
+          "y": 1
+        },
+        {
+          "x": 19,
+          "y": 1
+        },
+        {
+          "x": 18,
+          "y": 2
+        },
+        {
+          "x": 19,
+          "y": 2
+        }
+      ],
+      "description": "Damaged pesticide containment threatens soil and groundwater.",
+      "id": "pesticide-site",
+      "kind": "soil",
+      "name": "Legacy Pesticide Site"
+    },
+    {
+      "cells": [
+        {
+          "x": 13,
+          "y": 1
+        },
+        {
+          "x": 14,
+          "y": 1
+        },
+        {
+          "x": 15,
+          "y": 1
+        },
+        {
+          "x": 13,
+          "y": 2
+        },
+        {
+          "x": 14,
+          "y": 2
+        },
+        {
+          "x": 15,
+          "y": 2
+        },
+        {
+          "x": 13,
+          "y": 3
+        },
+        {
+          "x": 14,
+          "y": 3
+        },
+        {
+          "x": 15,
+          "y": 3
+        }
+      ],
+      "description": "Treatment upgrades can reduce nutrient pollution and recover water for reuse.",
+      "id": "treatment-campus",
+      "kind": "utility",
+      "name": "Water Recovery Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 12
+        },
+        {
+          "x": 18,
+          "y": 12
+        },
+        {
+          "x": 17,
+          "y": 13
+        },
+        {
+          "x": 18,
+          "y": 13
+        }
+      ],
+      "description": "Battery storage supports pumps, cooling, grain, and critical services.",
+      "id": "energy-campus",
+      "kind": "utility",
+      "name": "Agricultural Energy Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 5,
+          "y": 17
+        },
+        {
+          "x": 6,
+          "y": 17
+        },
+        {
+          "x": 5,
+          "y": 18
+        },
+        {
+          "x": 6,
+          "y": 18
+        }
+      ],
+      "description": "Stored water supports farms, households, and drought response.",
+      "id": "storage-campus",
+      "kind": "utility",
+      "name": "Farm Water Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 13,
+          "y": 6
+        },
+        {
+          "x": 14,
+          "y": 6
+        },
+        {
+          "x": 13,
+          "y": 7
+        },
+        {
+          "x": 14,
+          "y": 7
+        }
+      ],
+      "description": "The rural clinic connects farmworker health, water, and emergency access.",
+      "id": "clinic-campus",
+      "kind": "health",
+      "name": "Rural Clinic Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 6
+        },
+        {
+          "x": 18,
+          "y": 6
+        },
+        {
+          "x": 17,
+          "y": 7
+        },
+        {
+          "x": 18,
+          "y": 7
+        }
+      ],
+      "description": "Public works coordinates roads, drainage, culverts, and spills.",
+      "id": "works-campus",
+      "kind": "response",
+      "name": "Watershed Works Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 7
+        },
+        {
+          "x": 3,
+          "y": 7
+        }
+      ],
+      "description": "Grain systems connect farm viability, dust, fire, and water stewardship.",
+      "id": "grain-fields",
+      "kind": "field",
+      "name": "Grain Cooperative Fields"
+    },
+    {
+      "cells": [
+        {
+          "x": 5,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 6
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "description": "Efficient irrigation can stabilize food production under drought.",
+      "id": "greenhouse-fields",
+      "kind": "field",
+      "name": "Efficient Growing Fields"
+    },
+    {
+      "cells": [
+        {
+          "x": 2,
+          "y": 17
+        },
+        {
+          "x": 3,
+          "y": 17
+        },
+        {
+          "x": 2,
+          "y": 18
+        },
+        {
+          "x": 3,
+          "y": 18
+        },
+        {
+          "x": 2,
+          "y": 19
+        },
+        {
+          "x": 3,
+          "y": 19
+        }
+      ],
+      "description": "Controlled composting can return nutrients and carbon to farm soils.",
+      "id": "organics-fields",
+      "kind": "field",
+      "name": "Organics Cooperative Fields"
+    }
+  ],
+  "schemaVersion": 1,
+  "status": "production-player-selectable-with-browser-proof",
+  "terrain": [
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field"
+    ],
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "concrete",
+      "concrete",
+      "concrete",
+      "road",
+      "field",
+      "soil",
+      "soil",
+      "field",
+      "field"
+    ],
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "concrete",
+      "concrete",
+      "concrete",
+      "road",
+      "field",
+      "soil",
+      "soil",
+      "field",
+      "field"
+    ],
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "concrete",
+      "concrete",
+      "concrete",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field"
+    ],
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "pavement",
+      "pavement",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "pavement",
+      "pavement",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "soil",
+      "soil",
+      "soil",
+      "soil",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "field",
+      "field",
+      "field",
+      "road",
+      "concrete",
+      "concrete",
+      "field",
+      "field",
+      "field"
+    ],
+    [
+      "soil",
+      "soil",
+      "soil",
+      "soil",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "field",
+      "field",
+      "field",
+      "road",
+      "concrete",
+      "concrete",
+      "field",
+      "field",
+      "field"
+    ],
+    [
+      "soil",
+      "soil",
+      "soil",
+      "soil",
+      "road",
+      "field",
+      "field",
+      "wetland",
+      "wetland",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field"
+    ],
+    [
+      "soil",
+      "soil",
+      "soil",
+      "soil",
+      "road",
+      "field",
+      "field",
+      "wetland",
+      "wetland",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "wetland",
+      "wetland",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "concrete",
+      "concrete",
+      "wetland",
+      "wetland",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field"
+    ],
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "concrete",
+      "concrete",
+      "wetland",
+      "wetland",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field"
+    ],
+    [
+      "field",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "wetland",
+      "wetland",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "field",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field"
+    ]
+  ],
+  "world": {
+    "cols": 22,
+    "height": 860,
+    "originX": 750,
+    "originY": 112,
+    "rows": 20,
+    "tileH": 31.9375,
+    "tileW": 56,
+    "width": 1500
+  }
+}

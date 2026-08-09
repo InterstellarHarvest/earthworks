@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <base href="../../">
+  <title>Earthworks municipal contract player</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;padding:22px;background:#0c1b17;color:#f3e9c8;font-family:Arial,sans-serif}.page-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.page-nav a{padding:7px 10px;border:1px solid #557565;color:#d9e9df;text-decoration:none;background:#172b24}.page-nav a:hover{border-color:#d7be63;color:#fff2c8}h1{margin:0 0 7px;font:700 26px Georgia,serif}.notice{max-width:1100px;margin:0 0 14px;color:#bfd1c5;line-height:1.45}.controls{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}.controls button,.controls select,.session button,.save-dialog button{padding:8px 12px;border:1px solid #d7be63;background:#2d493d;color:#fff2c8;cursor:pointer}.controls button.active,.session-actions button.active{background:#a9792d}.controls button:disabled,.session button:disabled{opacity:.46;cursor:not-allowed}.controls label{display:flex;flex:1 1 300px;align-items:center;gap:7px;min-width:0;max-width:100%;color:#c6d7cd}.controls select{flex:1;min-width:0;max-width:100%}.controls output{margin-left:8px;color:#abd0b5}.map-help{max-width:1500px;margin:-4px 0 8px;color:#96afa1;font-size:11px}.map-shell{position:relative;width:min(1500px,100%)}canvas{display:block;width:100%;height:auto;border:1px solid #557565;background:#89a17f;image-rendering:pixelated;cursor:pointer}canvas:focus-visible,.advisor-tab:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffe071;outline-offset:3px}.inspection{position:absolute;right:12px;top:12px;width:min(310px,calc(100% - 24px));padding:12px 13px;border:1px solid #d7be63;background:#10231feb;box-shadow:0 8px 24px #06100bd9;pointer-events:none}.inspection h2{margin:0 0 5px;font:700 17px Georgia,serif;color:#fff0b5}.inspection p{margin:5px 0;color:#c7d8ce;font-size:12px;line-height:1.4}.inspection dl{display:grid;grid-template-columns:auto 1fr;gap:4px 9px;margin:9px 0 0;font-size:11px}.inspection dt{color:#8faaa0}.inspection dd{margin:0;color:#fff0b5}.inspection-hint{color:#91aa9d!important}.session{max-width:1500px;margin-top:14px;padding:14px;border:1px solid #48695a;background:#12261f}.session h2{margin:0 0 6px;font:700 19px Georgia,serif}.session h3{margin:0 0 8px;color:#ffe89b;font-size:14px}.session-summary{margin:0 0 10px;color:#bdd1c5}.session-warning{margin:8px 0;padding:9px 11px;border:1px solid #bc7064;color:#ffd1ca;background:#3a211e}.session-warning[hidden]{display:none}.session-actions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:7px;margin:10px 0 13px}.metric{display:grid;grid-template-columns:1fr auto;gap:7px;padding:8px 9px;border:1px solid #385448;background:#172c25;color:#bdd1c5;font-size:11px}.metric strong{color:#ffe89b}.metric div{grid-column:1/-1;height:5px;background:#2e473d}.metric i{display:block;height:100%;background:#6fae7a}.outcome{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin:10px 0;padding:12px;border:1px solid #6aa477;background:#193a2a}.outcome.failed{border-color:#bc7064;background:#3a211e}.outcome strong{display:block;margin-bottom:3px;color:#b8efc3}.outcome.failed strong{color:#ffb7ad}.outcome p{margin:0;color:#d1dfd5}.outcome[hidden]{display:none}.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}.project{padding:10px;border:1px solid #3e5d50;background:#1a3028}.project strong{display:block;color:#ffe89b}.project span{display:block;margin:4px 0 8px;color:#a9c1b5;font-size:12px;line-height:1.35}.project button{width:100%}.project button:disabled{opacity:.46;cursor:not-allowed}.goals{margin:12px 0;padding-left:20px;color:#bcd0c4}.goals .met{color:#8ee3a5}.telemetry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.telemetry section{min-width:0;padding:11px;border:1px solid #385448;background:#172c25}.active-project,.ledger-row{display:grid;grid-template-columns:1fr auto;gap:5px;margin-top:7px;color:#bdd1c5;font-size:12px}.active-project div{grid-column:1/-1;height:5px;background:#2e473d}.active-project i{display:block;height:100%;background:#dfbd55}.activity{margin:0;padding-left:19px;color:#bdd1c5;font-size:12px;line-height:1.55}.empty{color:#849d90;font-size:12px}.save-dialog{width:min(680px,calc(100% - 30px));padding:18px;border:1px solid #d7be63;background:#12261f;color:#f3e9c8}.save-dialog::backdrop{background:#07100dcc}.save-dialog h2{margin:0 0 6px;font:700 20px Georgia,serif}.save-dialog p{color:#bdd1c5}.save-dialog textarea{display:block;width:100%;min-height:190px;margin:10px 0;padding:10px;border:1px solid #557565;background:#0a1713;color:#e8f0eb;font:12px/1.45 monospace;resize:vertical}.save-dialog menu{display:flex;justify-content:flex-end;gap:8px;margin:10px 0 0;padding:0}.import-error{min-height:1.3em;color:#ffaaa0}@media(max-width:850px){.telemetry{grid-template-columns:1fr}.outcome{grid-template-columns:1fr}.inspection{position:relative;right:auto;top:auto;width:100%;box-shadow:none;pointer-events:auto}}
+  </style>
+  <style>
+    .advisor-panel{max-width:1500px;display:grid;grid-template-columns:minmax(250px,340px) 1fr;gap:12px;margin-top:14px;padding:12px;border:1px solid #6d775e;background:#c8c0a1;color:#27372f;box-shadow:inset 1px 1px #f6edcd,inset -1px -1px #4b554b}
+    .advisor-panel h2{margin:0 0 4px;font:700 18px Georgia,serif}.advisor-intro{margin:0 0 9px;color:#596258;font-size:11px;line-height:1.4}.advisor-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.advisor-tab{display:grid;grid-template-columns:38px 1fr;align-items:center;gap:7px;min-width:0;padding:5px;border:1px solid #817f6c;background:#b4ae94;color:#27372f;text-align:left;cursor:pointer}.advisor-tab:hover,.advisor-tab.active{background:#eee0ae;border-color:#4f6c57}.advisor-tab img{width:38px;height:44px;object-fit:cover;object-position:top center;background:#33443d;image-rendering:pixelated}.advisor-tab span{min-width:0}.advisor-tab strong,.advisor-tab small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.advisor-tab strong{font-size:9px}.advisor-tab small{margin-top:3px;color:#5e655c;font-size:7px}.advisor-report{display:grid;grid-template-columns:74px 1fr;gap:12px;min-width:0;padding:12px;border:1px solid #8e8b77;background:#dad2b2}.advisor-report>img{width:74px;height:92px;object-fit:cover;object-position:top center;border:3px solid #30423a;background:#30423a;image-rendering:pixelated}.advisor-report-copy{min-width:0}.advisor-report-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.advisor-report-heading h3{margin:0;font:700 17px Georgia,serif}.advisor-report-heading p{margin:3px 0 0;color:#667067;font-size:9px;text-transform:uppercase;letter-spacing:.1em}.advisor-priority{padding:3px 6px;border:1px solid #5d765e;background:#a9c39e;color:#28452d;font-size:8px;text-transform:uppercase}.advisor-priority.secondary{border-color:#8f8264;background:#c8b88b;color:#554a31}.advisor-quote{margin:10px 0 8px;padding:9px 11px;border-left:4px solid #56765b;background:#c4bea1;color:#3f4a43;font-size:12px;line-height:1.45}.advisor-recommendation{margin:0;color:#4c574f;font-size:10px;line-height:1.45}.advisor-context{margin:8px 0 0;color:#697168;font-size:9px}.advisor-report-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.advisor-report-actions button{padding:6px 8px;border:1px solid #6b705f;background:#8d907b;color:#f8edcb;font-size:9px;cursor:pointer}.advisor-report-actions button:hover{background:#60765f}.project.advisor-focus{outline:3px solid #ffe071;outline-offset:2px;animation:advisor-focus 1.2s steps(2) 2}@keyframes advisor-focus{50%{outline-color:#7c5d22}}@media(max-width:850px){.advisor-panel{grid-template-columns:1fr}.advisor-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.advisor-report{grid-template-columns:60px 1fr}.advisor-report>img{width:60px;height:76px}}@media(max-width:560px){.advisor-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .project-effects{color:#d5e4da!important;font-size:10px!important}.project-prerequisites{color:#c9b776!important;font-size:10px!important}.project-blocker{display:block;margin:5px 0 8px;color:#ffb4aa;font-size:10px;line-height:1.35}.briefing-dialog{width:min(820px,calc(100% - 30px));max-height:90vh;padding:0;border:2px solid #d7be63;background:#d8d0af;color:#283830;box-shadow:8px 10px #07100d99}.briefing-dialog::backdrop{background:#07100dde}.briefing-header{padding:20px 22px 16px;background:#314c40;color:#fff0c2}.briefing-header p{margin:5px 0 0;color:#c8dbce;font-size:11px;text-transform:uppercase;letter-spacing:.12em}.briefing-header h2{margin:6px 0 0;font:700 25px Georgia,serif}.briefing-body{padding:18px 22px}.briefing-headline{margin:0 0 12px;font:700 17px/1.4 Georgia,serif}.briefing-systems{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px}.briefing-systems span{padding:4px 6px;border:1px solid #8c8975;background:#c4bda0;font-size:9px;text-transform:uppercase}.briefing-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:15px}.briefing-facts div{padding:9px;border:1px solid #99947e;background:#c9c1a2}.briefing-facts span,.briefing-facts strong{display:block}.briefing-facts span{color:#626a61;font-size:8px;text-transform:uppercase}.briefing-facts strong{margin-top:4px;font-size:14px}.briefing-goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}.briefing-goals li{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px;border:1px solid #918e79;background:#c4bda0;font-size:10px}.briefing-goals li.met{border-color:#64805f;background:#b9c59f}.briefing-advisor{margin:14px 0 0;padding:10px 12px;border-left:4px solid #55765b;background:#c1b99c;font-size:11px;line-height:1.45}.briefing-failure{margin:8px 0 0;color:#725047;font-size:9px;line-height:1.4}.briefing-actions{display:flex;justify-content:flex-end;gap:7px;padding:0 22px 20px}.briefing-actions button,.briefing-actions a{padding:9px 12px;border:1px solid #425c4e;background:#4d7553;color:#fff0c7;text-decoration:none;cursor:pointer}@media(max-width:650px){.briefing-facts,.briefing-goals{grid-template-columns:1fr}}
+    .runtime-failure{max-width:860px;margin:18px 0;padding:18px;border:2px solid #bc7064;background:#3a211e;color:#ffd8d1}.runtime-failure[hidden]{display:none}.runtime-failure h2{margin:0 0 7px;font:700 20px Georgia,serif}.runtime-failure p{margin:0 0 12px;line-height:1.45}.runtime-failure div{display:flex;gap:8px;flex-wrap:wrap}.runtime-failure button,.runtime-failure a{padding:9px 12px;border:1px solid #e2a095;background:#693a34;color:#fff2df;text-decoration:none;cursor:pointer}
+    .skip-link{position:fixed;z-index:1000;left:12px;top:8px;padding:9px 12px;border:2px solid #ffe071;background:#172b24;color:#fff2c8;transform:translateY(-150%)}.skip-link:focus{transform:translateY(0)}
+    @media(prefers-reduced-motion:reduce){.project.advisor-focus{animation:none}*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contract-main">Skip to contract</a>
+  <nav class="page-nav" aria-label="Earthworks navigation">
+    <a href="scenarios/">Scenario library</a>
+    <a href="./">Play Riverbend</a>
+  </nav>
+  <main id="contract-main" tabindex="-1">
+  <h1 id="title">Municipal contract player</h1>
+  <p class="notice">The seven additional Earthworks contracts share this production player, including their document loader, simulation, state adapter, asset registry, ecological compositor, operational overlays, advisors, saves, and renderer.</p>
+  <div class="controls">
+    <label>Scenario <select id="scenario"></select></label>
+    <button id="previous-scenario" type="button">Previous scenario</button>
+    <button id="next-scenario" type="button">Next scenario</button>
+    <button data-state="initial">Initial conditions</button>
+    <button data-state="recovered">Recovered plan</button>
+    <button id="open-briefing" type="button">Contract brief</button>
+    <output id="status">Loading shared scenario runtime…</output>
+  </div>
+  <section class="runtime-failure" id="runtime-failure" role="alert" hidden>
+    <h2>Contract could not load</h2>
+    <p id="runtime-failure-copy">The scenario data or production asset catalogs are unavailable.</p>
+    <div><button id="retry-runtime" type="button">Retry contract</button><a href="scenarios/">Return to scenario library</a></div>
+  </section>
+  <p class="map-help" id="map-help">Map keyboard: focus the map, use the arrow keys to inspect nearby sites, and press Escape to clear the selection.</p>
+  <div class="map-shell">
+    <canvas id="map" width="1500" height="860" tabindex="0" role="group" aria-label="Selected authored scenario runtime" aria-describedby="map-help inspection"></canvas>
+    <aside class="inspection" id="inspection" aria-live="polite"></aside>
+  </div>
+  <section class="advisor-panel" id="advisor-panel" aria-label="Department advisors"></section>
+  <section class="session" aria-label="Interactive scenario session">
+    <h2>Interactive initial-state session</h2>
+    <aside class="outcome" id="outcome" role="status" hidden>
+      <div><strong id="outcome-title"></strong><p id="outcome-copy"></p></div>
+      <button id="outcome-next" type="button">Open next scenario</button>
+    </aside>
+    <p class="session-warning" id="session-warning" role="alert" hidden></p>
+    <p class="session-summary" id="session-summary">Loading project controls…</p>
+    <div class="metric-grid" id="metrics" aria-label="Live scenario metrics"></div>
+    <div class="session-actions">
+      <button id="pause-session" data-speed="0" type="button" title="Pause [Space]">Pause</button>
+      <button id="play-session" data-speed="1" type="button" title="Play at 1× [1]">Play 1×</button>
+      <button id="fast-session" data-speed="2" type="button" title="Play at 2× [2]">Play 2×</button>
+      <button id="advance-day" type="button">Advance one day</button>
+      <button id="advance-week" type="button">Advance seven days</button>
+      <button id="copy-save" type="button">Copy save</button>
+      <button id="import-save" type="button">Import save</button>
+      <button id="reset-session" type="button">Reset session</button>
+    </div>
+    <div class="projects" id="projects"></div>
+    <ul class="goals" id="goals"></ul>
+    <div class="telemetry">
+      <section><h3>Active construction</h3><div id="active-projects"></div></section>
+      <section><h3>Activity</h3><ol class="activity" id="activity"></ol></section>
+      <section><h3>Daily ledger</h3><div id="ledger"></div></section>
+    </div>
+  </section>
+  </main>
+  <dialog class="briefing-dialog" id="briefing-dialog" aria-labelledby="briefing-title">
+    <div id="briefing-content"></div>
+    <div class="briefing-actions">
+      <a href="scenarios/">Scenario library</a>
+      <button id="begin-contract" type="button">Begin contract</button>
+    </div>
+  </dialog>
+  <dialog class="save-dialog" id="import-dialog" aria-labelledby="import-title">
+    <h2 id="import-title">Import scenario save</h2>
+    <p>Paste a copied Earthworks save for this scenario. Its version, scenario identity, and simulation state will be validated before replacement.</p>
+    <textarea id="import-source" spellcheck="false" aria-label="Copied scenario save"></textarea>
+    <div class="import-error" id="import-error" role="alert"></div>
+    <menu><button id="import-cancel" type="button">Cancel</button><button id="import-apply" type="button">Validate and restore</button></menu>
+  </dialog>
+  <dialog class="save-dialog" id="export-dialog" aria-labelledby="export-title">
+    <h2 id="export-title">Copy scenario save</h2>
+    <p>Automatic clipboard access is unavailable. Copy the complete save text below and store it somewhere safe.</p>
+    <textarea id="export-source" readonly aria-label="Scenario save text"></textarea>
+    <menu><button id="export-close" type="button">Close</button></menu>
+  </dialog>
+  <script type="module">
+    import {
+      AUTHORED_SCENARIO_RUNTIME_IDS,
+      authoredScenarioRuntimeDefinition,
+    } from "./src/authored-scenario-runtime-catalog.js";
+    import { mountAuthoredScenarioRuntimePage } from "./src/authored-scenario-runtime-page.js";
+    import { authoredObjectInDirection } from "./src/authored-scenario-keyboard.js";
+    import {
+      authoredObjectInspection,
+      authoredScenarioGuidance,
+    } from "./src/authored-scenario-inspection.js";
+    import {
+      authoredAdvisorForObject,
+      authoredScenarioAdvisorView,
+    } from "./src/authored-scenario-advisors.js";
+    import {
+      authoredProjectEffects,
+      authoredProjectPrerequisites,
+      authoredScenarioBriefing,
+    } from "./src/authored-scenario-briefing.js";
+    import { createAuthoredScenarioPlayer } from "./src/authored-scenario-player.js";
+    import {
+      clearAuthoredScenarioSession,
+      inspectAuthoredScenarioSession,
+      parseAuthoredScenarioSession,
+      saveAuthoredScenarioSession,
+      serializeAuthoredScenarioSession,
+    } from "./src/authored-scenario-session.js";
+    import { acquireLocalStorage } from "./src/browser-storage.js";
+    const requested=new URL(location.href).searchParams.get("scenario");
+    const selected=AUTHORED_SCENARIO_RUNTIME_IDS.includes(requested)?requested:AUTHORED_SCENARIO_RUNTIME_IDS[0];
+    document.querySelector(".skip-link").href=`${location.pathname}${location.search}#contract-main`;
+    const selectedIndex=AUTHORED_SCENARIO_RUNTIME_IDS.indexOf(selected);
+    function openScenario(index){
+      const url=new URL(location.href);
+      url.searchParams.set("scenario",AUTHORED_SCENARIO_RUNTIME_IDS[(index+AUTHORED_SCENARIO_RUNTIME_IDS.length)%AUTHORED_SCENARIO_RUNTIME_IDS.length]);
+      url.searchParams.set("state","initial");
+      location.href=url;
+    }
+    const selector=document.querySelector("#scenario");
+    selector.replaceChildren(...AUTHORED_SCENARIO_RUNTIME_IDS.map(id=>{
+      const option=document.createElement("option");
+      option.value=id;
+      const definition=authoredScenarioRuntimeDefinition(id);
+      option.textContent=`${definition.name} — ${definition.focus}`;
+      return option;
+    }));
+    selector.value=selected;
+    selector.addEventListener("change",event=>{
+      const url=new URL(location.href);
+      url.searchParams.set("scenario",event.target.value);
+      location.href=url;
+    });
+    document.querySelector("#previous-scenario").addEventListener("click",()=>openScenario(selectedIndex-1));
+    document.querySelector("#next-scenario").addEventListener("click",()=>openScenario(selectedIndex+1));
+    document.querySelector("#outcome-next").addEventListener("click",()=>openScenario(selectedIndex+1));
+    const definition=authoredScenarioRuntimeDefinition(selected);
+    document.querySelector("#title").textContent=`${definition.name} runtime`;
+    document.querySelector("#map").setAttribute("aria-label",`${definition.name} authored scenario runtime`);
+    document.querySelector("#retry-runtime").addEventListener("click",()=>location.reload());
+    let runtime=null;
+    try{
+      runtime=await mountAuthoredScenarioRuntimePage(selected);
+    }catch(error){
+      document.querySelector("#status").textContent="Contract unavailable";
+      document.querySelector("#runtime-failure-copy").textContent=`${error.message} Check the local server or connection, then retry.`;
+      document.querySelector("#runtime-failure").hidden=false;
+      document.querySelector(".map-shell").hidden=true;
+      document.querySelector("#advisor-panel").hidden=true;
+      document.querySelector(".session").hidden=true;
+      document.querySelectorAll("[data-state],#open-briefing").forEach(control=>control.disabled=true);
+    }
+    if(runtime){
+    const sessionWarning=document.querySelector("#session-warning");
+    function showSessionWarning(message){
+      sessionWarning.hidden=false;
+      sessionWarning.textContent=message;
+    }
+    const storageAccess=acquireLocalStorage(window);
+    const localStore=storageAccess.storage;
+    const storageWarning=()=>`Local storage is unavailable (${storageAccess.error||"access denied"}). Progress will remain in this tab; use Copy save to preserve it.`;
+    function readLocalStorage(key){
+      if(!localStore){
+        showSessionWarning(storageWarning());
+        return null;
+      }
+      try{return localStore.getItem(key)}
+      catch(error){
+        showSessionWarning(`Local storage is unavailable (${error.message}). Progress will remain in this tab; use Copy save to preserve it.`);
+        return null;
+      }
+    }
+    const restoration=localStore
+      ?inspectAuthoredScenarioSession(localStore,selected)
+      :{status:"unavailable",state:null,error:storageAccess.error};
+    if(restoration.state)runtime.states.initial=restoration.state;
+    if(restoration.status==="invalid"){
+      showSessionWarning(`Saved session could not be restored (${restoration.error}). A clean initial state is running; use Copy save to preserve progress from this tab.`);
+    }else if(restoration.status==="unavailable"){
+      showSessionWarning(`Local storage is unavailable (${restoration.error}). Progress will remain in this tab; use Copy save to preserve it.`);
+    }
+    const formatMoney=value=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(value);
+    let playTimer=null;
+    const player=createAuthoredScenarioPlayer(runtime.definition,runtime.states.initial,{
+      persist:state=>{
+        if(!localStore){
+          showSessionWarning(storageWarning());
+          return;
+        }
+        try{saveAuthoredScenarioSession(localStore,selected,state)}
+        catch(error){showSessionWarning(`Progress could not be saved locally (${error.message}). It remains active in this tab; use Copy save to preserve it.`)}
+      },
+      onChange:()=>updateSession(),
+    });
+    const map=document.querySelector("#map");
+    const briefingDialog=document.querySelector("#briefing-dialog");
+    const briefingSeenKey=`earthworks-contract-briefing-v1:${selected}`;
+    let briefingOpener=null;
+    function renderBriefing(){
+      const briefing=authoredScenarioBriefing(runtime.document,runtime.definition,player.state);
+      const priority=authoredScenarioAdvisorView(runtime.document,runtime.definition,player.state);
+      document.querySelector("#briefing-content").innerHTML=`<header class="briefing-header"><p>${briefing.focus}</p><h2 id="briefing-title">${briefing.name} contract</h2></header><div class="briefing-body"><p class="briefing-headline">${briefing.headline}</p><div class="briefing-systems">${briefing.systems.map(system=>`<span>${system}</span>`).join("")}</div><div class="briefing-facts"><div><span>Initial reserve</span><strong>${formatMoney(briefing.funds)}</strong></div><div><span>Contract goals</span><strong>${briefing.goals.length}</strong></div><div><span>Available interventions</span><strong>${briefing.projectCount}</strong></div></div><ul class="briefing-goals">${briefing.goals.map(goal=>`<li class="${goal.met?"met":""}"><span>${goal.label}</span><strong>${goal.progress}${goal.met?" ✓":""}</strong></li>`).join("")}</ul><p class="briefing-advisor"><strong>${priority.advisor.name}:</strong> ${priority.message}</p><p class="briefing-failure">${briefing.failureNotice}</p></div>`;
+    }
+    function openBriefing(opener=null){
+      briefingOpener=opener;
+      renderBriefing();
+      briefingDialog.showModal();
+      document.querySelector("#begin-contract").focus();
+    }
+    document.querySelector("#open-briefing").addEventListener("click",event=>openBriefing(event.currentTarget));
+    document.querySelector("#begin-contract").addEventListener("click",()=>briefingDialog.close());
+    briefingDialog.addEventListener("close",()=>{
+      try{localStore?.setItem(briefingSeenKey,"seen")}
+      catch{}
+      (briefingOpener||map).focus();
+      briefingOpener=null;
+    });
+    const inspectionRoot=document.querySelector("#inspection");
+    const advisorRoot=document.querySelector("#advisor-panel");
+    let selectedAdvisorId=null;
+    function renderAdvisors(){
+      const view=authoredScenarioAdvisorView(runtime.document,runtime.definition,player.state,selectedAdvisorId);
+      advisorRoot.innerHTML=`<div><h2>Department advisors</h2><p class="advisor-intro">Select a department, inspect a site, or follow the current priority advisor.</p><div class="advisor-tabs" role="tablist" aria-label="Advisor departments">${view.advisors.map(advisor=>`<button id="advisor-tab-${advisor.id}" class="advisor-tab ${advisor.id===view.advisorId?"active":""}" data-advisor="${advisor.id}" role="tab" aria-selected="${advisor.id===view.advisorId}" aria-controls="advisor-report" tabindex="${advisor.id===view.advisorId?0:-1}"><img src="${advisor.portrait}" alt=""><span><strong>${advisor.name}</strong><small>${advisor.role}</small></span></button>`).join("")}</div></div><article class="advisor-report" id="advisor-report" role="tabpanel" aria-labelledby="advisor-tab-${view.advisorId}"><img src="${view.advisor.portrait}" alt="${view.advisor.name}"><div class="advisor-report-copy"><div class="advisor-report-heading"><div><h3>${view.advisor.name}</h3><p>${view.advisor.role}</p></div><span class="advisor-priority ${view.isPriorityAdvisor?"":"secondary"}">${view.isPriorityAdvisor?"Priority advisor":"Department view"}</span></div><blockquote class="advisor-quote" id="advisor-message">${view.message}</blockquote><p class="advisor-recommendation" id="advisor-recommendation"><strong>Recommendation:</strong> ${view.recommendation}</p><p class="advisor-context">Latest field record: ${view.recentActivity}</p><div class="advisor-report-actions"><button type="button" data-advisor-priority>Show priority advisor</button>${view.projectId?`<button type="button" data-advisor-project="${view.projectId}">Find relevant project</button>`:""}</div></div></article>`;
+    }
+    advisorRoot.addEventListener("click",event=>{
+      const advisorButton=event.target.closest("[data-advisor]");
+      if(advisorButton){selectedAdvisorId=advisorButton.dataset.advisor;renderAdvisors();return}
+      if(event.target.closest("[data-advisor-priority]")){selectedAdvisorId=null;renderAdvisors();return}
+      const projectButton=event.target.closest("[data-advisor-project]");
+      if(projectButton){
+        const project=document.querySelector(`.project[data-project-id="${projectButton.dataset.advisorProject}"]`);
+        if(!project)return;
+        document.querySelectorAll(".project.advisor-focus").forEach(card=>card.classList.remove("advisor-focus"));
+        project.classList.add("advisor-focus");
+        project.scrollIntoView({behavior:map.dataset.reducedMotion==="true"?"auto":"smooth",block:"center"});
+        project.focus({preventScroll:true});
+      }
+    });
+    advisorRoot.addEventListener("keydown",event=>{
+      const tab=event.target.closest("[data-advisor]");
+      if(!tab)return;
+      const keys=["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End"];
+      if(!keys.includes(event.key))return;
+      event.preventDefault();
+      const tabs=[...advisorRoot.querySelectorAll("[data-advisor]")];
+      const index=tabs.indexOf(tab);
+      const step=event.key==="ArrowLeft"||event.key==="ArrowUp"?-1:1;
+      const nextIndex=event.key==="Home"?0:event.key==="End"?tabs.length-1:(index+step+tabs.length)%tabs.length;
+      selectedAdvisorId=tabs[nextIndex].dataset.advisor;
+      renderAdvisors();
+      advisorRoot.querySelector(`[data-advisor="${selectedAdvisorId}"]`).focus();
+    });
+    function renderInspection(){
+      const activeState=runtime.selected==="initial"?player.state:runtime.states.recovered;
+      const object=runtime.document.objects.find(candidate=>candidate.id===runtime.selectedObjectId);
+      const inspection=authoredObjectInspection(runtime.document,activeState,runtime.adapter,object);
+      if(inspection){
+        inspectionRoot.dataset.objectId=inspection.id;
+        map.setAttribute("aria-label",`${definition.name} map, ${inspection.name} selected`);
+        inspectionRoot.innerHTML=`<h2>${inspection.name}</h2><p>${inspection.description}</p><dl><dt>Family</dt><dd>${inspection.family}</dd><dt>Visible state</dt><dd>${inspection.structuralState}</dd><dt>Footprint</dt><dd>${inspection.footprint}</dd><dt>Map cell</dt><dd>${inspection.coordinates}</dd></dl><p class="inspection-hint">Press Escape to return to field guidance.</p>`;
+        return;
+      }
+      delete inspectionRoot.dataset.objectId;
+      map.setAttribute("aria-label",`${definition.name} authored scenario runtime`);
+      const guidance=authoredScenarioGuidance(runtime.document,runtime.definition,player.state);
+      inspectionRoot.innerHTML=`<h2>Field guidance</h2><p>${guidance.headline}</p><dl><dt>Priority</dt><dd>${guidance.priority}</dd><dt>Goals met</dt><dd>${guidance.goalsMet} / ${guidance.goalCount}</dd><dt>Recent</dt><dd>${guidance.recentActivity}</dd></dl><p class="inspection-hint">Select a building on the map to inspect its role and current structural state.</p>`;
+    }
+    function selectMapObject(object){
+      runtime.setSelectedObject(object?.id||null);
+      const objectAdvisor=authoredAdvisorForObject(object);
+      if(objectAdvisor)selectedAdvisorId=objectAdvisor;
+      renderInspection();
+      renderAdvisors();
+    }
+    map.addEventListener("click",event=>{
+      const rect=map.getBoundingClientRect();
+      const canvasX=(event.clientX-rect.left)*map.width/rect.width;
+      const canvasY=(event.clientY-rect.top)*map.height/rect.height;
+      const activeState=runtime.selected==="initial"?player.state:runtime.states.recovered;
+      const object=runtime.objectAt(canvasX,canvasY,activeState);
+      selectMapObject(object);
+    });
+    map.addEventListener("keydown",event=>{
+      if(!event.key.startsWith("Arrow"))return;
+      event.preventDefault();
+      const object=authoredObjectInDirection(
+        runtime.document,
+        runtime.document.objects,
+        runtime.selectedObjectId,
+        event.key,
+      );
+      if(object)selectMapObject(object);
+    });
+    document.querySelector(".controls").addEventListener("click",event=>{
+      if(event.target.closest("[data-state]"))requestAnimationFrame(renderInspection);
+    });
+    function selectInteractiveState(){
+      document.querySelector('[data-state="initial"]').click();
+    }
+    function updateSession(){
+      const state=player.state;
+      const view=player.view();
+      const terminal=view.outcome!=="active";
+      if(terminal&&playTimer!==null){clearInterval(playTimer);playTimer=null}
+      document.querySelector("#session-summary").textContent=`Day ${state.day+1} · ${formatMoney(state.funds)} available · ${state.activeProjects.length} active · ${state.completedProjects.length} completed${state.flags.completed?" · scenario completed":state.flags.failed?" · scenario failed":""}`;
+      document.querySelector("#metrics").innerHTML=view.metrics.map(metric=>`<div class="metric"><span>${metric.label}</span><strong>${Math.round(metric.value)}</strong><div><i style="width:${Math.max(0,Math.min(100,metric.value))}%"></i></div></div>`).join("");
+      document.querySelectorAll("[data-speed]").forEach(button=>{
+        const active=Number(button.dataset.speed)===player.speed;
+        button.classList.toggle("active",active);
+        button.setAttribute("aria-pressed",String(active));
+        button.disabled=terminal&&Number(button.dataset.speed)!==0;
+      });
+      const outcome=document.querySelector("#outcome");
+      outcome.hidden=!terminal;
+      outcome.classList.toggle("failed",view.outcome==="failed");
+      document.querySelector("#outcome-title").textContent=view.outcome==="completed"?"Consultancy completed":"Consultancy ended";
+      document.querySelector("#outcome-copy").textContent=view.outcome==="completed"
+        ?`${definition.name} held every recovery target. The completed session has been saved.`
+        :`${definition.name} reached a contract failure condition. Reset the session to try another recovery plan.`;
+      document.querySelector("#advance-day").disabled=terminal;
+      document.querySelector("#advance-week").disabled=terminal;
+      document.querySelector("#projects").replaceChildren(...Object.entries(runtime.definition.projects).map(([projectId,project])=>{
+        const card=document.createElement("article");
+        card.className="project";
+        card.dataset.projectId=projectId;
+        card.tabIndex=-1;
+        card.setAttribute("aria-labelledby",`project-title-${projectId}`);
+        const title=document.createElement("strong");
+        title.id=`project-title-${projectId}`;
+        title.textContent=project.name;
+        const detail=document.createElement("span");
+        detail.textContent=`${formatMoney(project.cost)} · ${project.days} days · ${project.dailyCost?`${formatMoney(project.dailyCost)}/day`:"no ongoing cost"}`;
+        const effects=document.createElement("span");
+        effects.className="project-effects";
+        effects.textContent=`Modeled effects: ${authoredProjectEffects(project).map(effect=>effect.summary).join(" · ")}`;
+        const prerequisites=authoredProjectPrerequisites(project,runtime.definition.projects);
+        const requirement=document.createElement("span");
+        requirement.className="project-prerequisites";
+        requirement.textContent=prerequisites.length?`Requires: ${prerequisites.map(item=>item.name).join(" and ")}`:"No project prerequisite";
+        const button=document.createElement("button");
+        button.type="button";
+        const availability=terminal?{ok:false,reason:"Scenario ended"}:runtime.definition.canStartProject(state,projectId);
+        button.disabled=!availability.ok;
+        button.title=availability.ok?"Authorize this project":availability.reason;
+        button.textContent=state.completedProjects.includes(projectId)?"Completed":state.activeProjects.some(active=>active.id===projectId)?"In progress":availability.ok?"Authorize project":availability.reason;
+        button.addEventListener("click",()=>{
+          selectInteractiveState();
+          player.startProject(projectId);
+        });
+        card.append(title,detail,effects,requirement);
+        if(!availability.ok&&!state.completedProjects.includes(projectId)&&!state.activeProjects.some(active=>active.id===projectId)){
+          const blocker=document.createElement("em");
+          blocker.className="project-blocker";
+          blocker.textContent=availability.reason;
+          card.append(blocker);
+        }
+        card.append(button);
+        return card;
+      }));
+      document.querySelector("#goals").replaceChildren(...runtime.definition.goals(state).map(goal=>{
+        const item=document.createElement("li");
+        item.classList.toggle("met",goal.met);
+        item.textContent=`${goal.id.replaceAll("-"," ")}: ${Math.round(goal.value)} / ${goal.target}${goal.met?" ✓":""}`;
+        return item;
+      }));
+      const activeRoot=document.querySelector("#active-projects");
+      activeRoot.innerHTML=view.activeProjects.length?view.activeProjects.map(project=>`<div class="active-project"><strong>${project.name}</strong><span>${project.remaining} days</span><div><i style="width:${project.progress}%"></i></div></div>`).join(""):'<p class="empty">No construction underway.</p>';
+      const activityRoot=document.querySelector("#activity");
+      activityRoot.innerHTML=view.activity.length?view.activity.map(message=>`<li>${message}</li>`).join(""):'<li class="empty">No activity recorded.</li>';
+      const ledgerRoot=document.querySelector("#ledger");
+      ledgerRoot.innerHTML=view.ledger.length?view.ledger.map(row=>`<div class="ledger-row"><span>${row.label}</span><strong>${row.value>=0?"":"−"}${formatMoney(Math.abs(row.value))}</strong></div>`).join(""):'<p class="empty">No ledger available.</p>';
+      renderInspection();
+      renderAdvisors();
+    }
+    function advance(days){
+      selectInteractiveState();
+      player.advance(days);
+    }
+    function setSessionSpeed(speed){
+      selectInteractiveState();
+      player.setSpeed(speed);
+      if(playTimer!==null){clearInterval(playTimer);playTimer=null}
+      if(player.speed)playTimer=setInterval(()=>player.tick(),1000/player.speed);
+    }
+    document.querySelectorAll("[data-speed]").forEach(button=>button.addEventListener("click",()=>setSessionSpeed(Number(button.dataset.speed))));
+    document.querySelector("#advance-day").addEventListener("click",()=>advance(1));
+    document.querySelector("#advance-week").addEventListener("click",()=>advance(7));
+    document.addEventListener("keydown",event=>{
+      if(event.target.closest?.("button,a,input,select,textarea,[contenteditable=true]")||importDialog?.open||briefingDialog.open)return;
+      if(event.code==="Space"){event.preventDefault();setSessionSpeed(player.speed?0:1)}
+      else if(event.key==="1")setSessionSpeed(1);
+      else if(event.key==="2")setSessionSpeed(2);
+      else if(event.key==="Escape"){runtime.setSelectedObject(null);renderInspection()}
+    });
+    document.querySelector("#copy-save").addEventListener("click",async event=>{
+      const serialized=serializeAuthoredScenarioSession(selected,player.state);
+      try{
+        if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
+        await navigator.clipboard.writeText(serialized);
+        const old=event.currentTarget.textContent;
+        event.currentTarget.textContent="Save copied";
+        setTimeout(()=>event.currentTarget.textContent=old,700);
+      }catch{
+        const source=document.querySelector("#export-source");
+        source.value=serialized;
+        document.querySelector("#export-dialog").showModal();
+        source.focus();
+        source.select();
+      }
+    });
+    const importDialog=document.querySelector("#import-dialog");
+    document.querySelector("#import-save").addEventListener("click",()=>{
+      document.querySelector("#import-source").value="";
+      document.querySelector("#import-error").textContent="";
+      importDialog.showModal();
+      document.querySelector("#import-source").focus();
+    });
+    document.querySelector("#import-cancel").addEventListener("click",()=>importDialog.close());
+    document.querySelector("#export-close").addEventListener("click",()=>document.querySelector("#export-dialog").close());
+    document.querySelector("#import-apply").addEventListener("click",()=>{
+      try{
+        const imported=parseAuthoredScenarioSession(document.querySelector("#import-source").value,selected);
+        if(!localStore)throw new Error("Local storage is unavailable. Keep playing in this tab or copy the save for restoration in a browser that allows local storage.");
+        saveAuthoredScenarioSession(localStore,selected,imported);
+        importDialog.close();
+        location.reload();
+      }catch(error){
+        document.querySelector("#import-error").textContent=error.message;
+      }
+    });
+    document.querySelector("#reset-session").addEventListener("click",()=>{
+      try{
+        if(localStore){
+          clearAuthoredScenarioSession(localStore,selected);
+          localStore.removeItem(briefingSeenKey);
+        }
+        location.reload();
+      }catch(error){
+        showSessionWarning(`The saved session could not be cleared (${error.message}). You can continue in this tab or import a portable save.`);
+      }
+    });
+    renderBriefing();
+    updateSession();
+    if(runtime.selected==="initial"&&["empty","unavailable"].includes(restoration.status)&&!readLocalStorage(briefingSeenKey))openBriefing();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1591 @@
+{
+  "assetStateOverrides": {},
+  "id": "riverbend",
+  "initialSimulation": {
+    "activeProjects": [],
+    "activity": [
+      "Consultant appointed by Riverbend Town Council.",
+      "Initial project reserve: $14.8 million."
+    ],
+    "completedProjects": [],
+    "date": "2032-03-01",
+    "day": 0,
+    "flags": {
+      "completed": false,
+      "failed": false,
+      "seen": [
+        "welcome",
+        "first-tests"
+      ],
+      "testedAir": false,
+      "testedFarm": false,
+      "testedWater": false,
+      "unread": true
+    },
+    "funds": 14800000,
+    "intro": false,
+    "ledger": {
+      "agriculture": 18000,
+      "civic": 72000,
+      "electricity": 56640,
+      "imports": 0,
+      "net": 33456,
+      "plant": 29184,
+      "taxes": 55000,
+      "tourism": 5000
+    },
+    "lowReliabilityDays": 0,
+    "messages": [
+      {
+        "advisor": "community",
+        "day": 0,
+        "id": "welcome",
+        "text": "Welcome to Riverbend. Fish are dying near the old mill, haze complaints are rising, and the council wants evidence before funding repairs."
+      },
+      {
+        "advisor": "environment",
+        "day": 0,
+        "id": "first-tests",
+        "text": "Start with measurements. Test the generating station's air emissions and cooling-water discharge, then compare upstream farm runoff."
+      }
+    ],
+    "metrics": {
+      "air": 47,
+      "demand": 24,
+      "emissions": 74,
+      "exports": 8,
+      "habitat": 42,
+      "health": 76,
+      "imports": 0,
+      "local": 32,
+      "nutrients": 57,
+      "plant": 32,
+      "reliability": 100,
+      "river": 38,
+      "solar": 0,
+      "support": 61,
+      "thermal": 64
+    },
+    "plantMode": "full",
+    "speed": 0,
+    "stableDays": 0,
+    "version": 1
+  },
+  "name": "Riverbend",
+  "objects": [
+    {
+      "description": "A 32 MW municipal gas plant on a hardened utility campus. A buried cooling-water line connects it to the river; recent complaints mention haze and unusually warm discharge.",
+      "h": 2,
+      "id": "power-plant",
+      "kind": "powerPlant",
+      "name": "Riverbend Generating Station",
+      "w": 2,
+      "x": 12,
+      "y": 15
+    },
+    {
+      "description": "The consultant office, department advisors, town budget, and scenario objectives are managed here.",
+      "h": 2,
+      "id": "town-hall",
+      "kind": "townHall",
+      "name": "Riverbend Town Hall",
+      "w": 2,
+      "x": 3,
+      "y": 14
+    },
+    {
+      "description": "A productive cooperative growing corn and vegetables along the upper river valley.",
+      "h": 2,
+      "id": "north-farm",
+      "kind": "farmstead",
+      "name": "Northbank Cooperative",
+      "w": 2,
+      "x": 3,
+      "y": 3
+    },
+    {
+      "description": "Local produce, shops, and weekend stalls generate tax and agricultural income from a dry civic plaza.",
+      "h": 2,
+      "id": "market",
+      "kind": "market",
+      "name": "Riverside Market",
+      "w": 2,
+      "x": 17,
+      "y": 4
+    },
+    {
+      "description": "A sensitive population center. The health department closely watches local air quality.",
+      "h": 2,
+      "id": "school",
+      "kind": "school",
+      "name": "Riverbend Middle School",
+      "w": 2,
+      "x": 0,
+      "y": 17
+    },
+    {
+      "description": "A compact neighborhood downwind of the generating station during prevailing summer winds.",
+      "h": 2,
+      "id": "homes-west",
+      "kind": "homes",
+      "name": "Willow Street Homes",
+      "w": 2,
+      "x": 0,
+      "y": 11
+    },
+    {
+      "description": "Homes near the riverfront. Water quality and tourism strongly affect this neighborhood.",
+      "h": 2,
+      "id": "homes-east",
+      "kind": "homes",
+      "name": "Millbank Homes",
+      "w": 2,
+      "x": 7,
+      "y": 15
+    },
+    {
+      "description": "A small public promenade whose visitors and businesses depend on a healthy river.",
+      "h": 2,
+      "id": "waterfront",
+      "kind": "waterfront",
+      "name": "Old Mill Waterfront",
+      "w": 2,
+      "x": 7,
+      "y": 11
+    },
+    {
+      "description": "Imports electricity during shortages and exports up to 12 MW when Riverbend has a surplus.",
+      "h": 2,
+      "id": "substation",
+      "kind": "substation",
+      "name": "Regional Grid Intertie",
+      "w": 2,
+      "x": 17,
+      "y": 8
+    },
+    {
+      "description": "A cleared brownfield with a completed grid study—suitable for a 10 MW solar farm.",
+      "h": 2,
+      "id": "solar-site",
+      "kind": "solarSite",
+      "name": "South Ridge Municipal Parcel",
+      "w": 2,
+      "x": 17,
+      "y": 16
+    },
+    {
+      "description": "A degraded floodplain wetland that once filtered runoff and supported river habitat.",
+      "h": 2,
+      "id": "wetland-site",
+      "kind": "wetlandSite",
+      "name": "Southbank Wetland",
+      "w": 2,
+      "x": 7,
+      "y": 18
+    },
+    {
+      "description": "Treats drinking water for Riverbend from a two-tile land facility beside the intake. Intake sensors provide a second view of river conditions.",
+      "h": 2,
+      "id": "treatment",
+      "kind": "treatment",
+      "name": "Municipal Water Works",
+      "w": 2,
+      "x": 11,
+      "y": 5
+    }
+  ],
+  "placementRules": {
+    "farmstead": {
+      "on": [
+        "farm"
+      ]
+    },
+    "homes": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "market": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "powerPlant": {
+      "beside": [
+        "road"
+      ],
+      "clearance": 1,
+      "near": [
+        {
+          "distance": 4,
+          "terrain": "water"
+        }
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "school": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "solarSite": {
+      "clearance": 1,
+      "on": [
+        "concrete"
+      ]
+    },
+    "substation": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass",
+        "concrete"
+      ]
+    },
+    "townHall": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "treatment": {
+      "beside": [
+        "water",
+        "road"
+      ],
+      "on": [
+        "grass",
+        "concrete"
+      ]
+    },
+    "waterfront": {
+      "beside": [
+        "water",
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "waterwheel": {
+      "on": [
+        "water"
+      ]
+    },
+    "wetlandSite": {
+      "beside": [
+        "water"
+      ],
+      "on": [
+        "wetland"
+      ]
+    }
+  },
+  "regions": [
+    {
+      "cells": [
+        {
+          "x": 9,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 9,
+          "y": 1
+        },
+        {
+          "x": 10,
+          "y": 1
+        },
+        {
+          "x": 9,
+          "y": 2
+        },
+        {
+          "x": 10,
+          "y": 2
+        },
+        {
+          "x": 9,
+          "y": 3
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 9,
+          "y": 4
+        },
+        {
+          "x": 10,
+          "y": 4
+        },
+        {
+          "x": 9,
+          "y": 5
+        },
+        {
+          "x": 10,
+          "y": 5
+        },
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 9,
+          "y": 7
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 10
+        },
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 9,
+          "y": 11
+        },
+        {
+          "x": 10,
+          "y": 11
+        },
+        {
+          "x": 9,
+          "y": 12
+        },
+        {
+          "x": 10,
+          "y": 12
+        },
+        {
+          "x": 9,
+          "y": 13
+        },
+        {
+          "x": 10,
+          "y": 13
+        },
+        {
+          "x": 9,
+          "y": 14
+        },
+        {
+          "x": 10,
+          "y": 14
+        },
+        {
+          "x": 9,
+          "y": 15
+        },
+        {
+          "x": 10,
+          "y": 15
+        },
+        {
+          "x": 9,
+          "y": 16
+        },
+        {
+          "x": 10,
+          "y": 16
+        },
+        {
+          "x": 9,
+          "y": 17
+        },
+        {
+          "x": 10,
+          "y": 17
+        },
+        {
+          "x": 9,
+          "y": 18
+        },
+        {
+          "x": 10,
+          "y": 18
+        },
+        {
+          "x": 9,
+          "y": 19
+        },
+        {
+          "x": 10,
+          "y": 19
+        }
+      ],
+      "description": "The river links drinking-water intake, plant cooling, habitat, recreation, and downstream communities. Its condition reflects several sources rather than one isolated site.",
+      "id": "river-corridor",
+      "kind": "river",
+      "name": "Riverbend River Corridor"
+    },
+    {
+      "cells": [
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 7,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 2
+        },
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 7,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 6
+        },
+        {
+          "x": 5,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 6
+        },
+        {
+          "x": 7,
+          "y": 6
+        },
+        {
+          "x": 1,
+          "y": 7
+        },
+        {
+          "x": 2,
+          "y": 7
+        },
+        {
+          "x": 3,
+          "y": 7
+        },
+        {
+          "x": 4,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 7,
+          "y": 7
+        }
+      ],
+      "description": "A continuous agricultural landscape whose soil, fertilizer timing, crop cover, and stream buffers influence both farm income and nutrient runoff.",
+      "id": "northbank-fields",
+      "kind": "fields",
+      "name": "Northbank Fields"
+    },
+    {
+      "cells": [
+        {
+          "x": 11,
+          "y": 1
+        },
+        {
+          "x": 12,
+          "y": 1
+        },
+        {
+          "x": 13,
+          "y": 1
+        },
+        {
+          "x": 14,
+          "y": 1
+        },
+        {
+          "x": 15,
+          "y": 1
+        },
+        {
+          "x": 17,
+          "y": 1
+        },
+        {
+          "x": 18,
+          "y": 1
+        },
+        {
+          "x": 19,
+          "y": 1
+        },
+        {
+          "x": 11,
+          "y": 2
+        },
+        {
+          "x": 12,
+          "y": 2
+        },
+        {
+          "x": 13,
+          "y": 2
+        },
+        {
+          "x": 14,
+          "y": 2
+        },
+        {
+          "x": 15,
+          "y": 2
+        },
+        {
+          "x": 17,
+          "y": 2
+        },
+        {
+          "x": 18,
+          "y": 2
+        },
+        {
+          "x": 19,
+          "y": 2
+        },
+        {
+          "x": 11,
+          "y": 3
+        },
+        {
+          "x": 12,
+          "y": 3
+        },
+        {
+          "x": 13,
+          "y": 3
+        },
+        {
+          "x": 14,
+          "y": 3
+        },
+        {
+          "x": 15,
+          "y": 3
+        },
+        {
+          "x": 17,
+          "y": 3
+        },
+        {
+          "x": 18,
+          "y": 3
+        },
+        {
+          "x": 19,
+          "y": 3
+        },
+        {
+          "x": 11,
+          "y": 4
+        },
+        {
+          "x": 12,
+          "y": 4
+        },
+        {
+          "x": 13,
+          "y": 4
+        },
+        {
+          "x": 14,
+          "y": 4
+        },
+        {
+          "x": 15,
+          "y": 4
+        },
+        {
+          "x": 17,
+          "y": 4
+        },
+        {
+          "x": 18,
+          "y": 4
+        },
+        {
+          "x": 19,
+          "y": 4
+        },
+        {
+          "x": 11,
+          "y": 5
+        },
+        {
+          "x": 12,
+          "y": 5
+        },
+        {
+          "x": 13,
+          "y": 5
+        },
+        {
+          "x": 14,
+          "y": 5
+        },
+        {
+          "x": 15,
+          "y": 5
+        },
+        {
+          "x": 17,
+          "y": 5
+        },
+        {
+          "x": 18,
+          "y": 5
+        },
+        {
+          "x": 19,
+          "y": 5
+        },
+        {
+          "x": 11,
+          "y": 6
+        },
+        {
+          "x": 12,
+          "y": 6
+        },
+        {
+          "x": 13,
+          "y": 6
+        },
+        {
+          "x": 14,
+          "y": 6
+        },
+        {
+          "x": 15,
+          "y": 6
+        },
+        {
+          "x": 17,
+          "y": 6
+        },
+        {
+          "x": 18,
+          "y": 6
+        },
+        {
+          "x": 19,
+          "y": 6
+        },
+        {
+          "x": 11,
+          "y": 7
+        },
+        {
+          "x": 13,
+          "y": 7
+        },
+        {
+          "x": 14,
+          "y": 7
+        },
+        {
+          "x": 15,
+          "y": 7
+        },
+        {
+          "x": 17,
+          "y": 7
+        },
+        {
+          "x": 18,
+          "y": 7
+        },
+        {
+          "x": 19,
+          "y": 7
+        },
+        {
+          "x": 11,
+          "y": 8
+        },
+        {
+          "x": 13,
+          "y": 8
+        },
+        {
+          "x": 14,
+          "y": 8
+        },
+        {
+          "x": 15,
+          "y": 8
+        },
+        {
+          "x": 17,
+          "y": 8
+        },
+        {
+          "x": 18,
+          "y": 8
+        },
+        {
+          "x": 19,
+          "y": 8
+        },
+        {
+          "x": 11,
+          "y": 9
+        },
+        {
+          "x": 13,
+          "y": 9
+        },
+        {
+          "x": 14,
+          "y": 9
+        },
+        {
+          "x": 15,
+          "y": 9
+        },
+        {
+          "x": 17,
+          "y": 9
+        },
+        {
+          "x": 18,
+          "y": 9
+        },
+        {
+          "x": 19,
+          "y": 9
+        }
+      ],
+      "description": "Open municipal meadow and scattered woodland provide cooling shade, stormwater infiltration, habitat, and room for carefully planned public uses.",
+      "id": "east-meadow",
+      "kind": "meadow",
+      "name": "East Meadow"
+    },
+    {
+      "cells": [
+        {
+          "x": 11,
+          "y": 14
+        },
+        {
+          "x": 12,
+          "y": 14
+        },
+        {
+          "x": 13,
+          "y": 14
+        },
+        {
+          "x": 15,
+          "y": 14
+        },
+        {
+          "x": 11,
+          "y": 15
+        },
+        {
+          "x": 12,
+          "y": 15
+        },
+        {
+          "x": 13,
+          "y": 15
+        },
+        {
+          "x": 15,
+          "y": 15
+        },
+        {
+          "x": 11,
+          "y": 16
+        },
+        {
+          "x": 12,
+          "y": 16
+        },
+        {
+          "x": 13,
+          "y": 16
+        },
+        {
+          "x": 15,
+          "y": 16
+        },
+        {
+          "x": 11,
+          "y": 17
+        },
+        {
+          "x": 12,
+          "y": 17
+        },
+        {
+          "x": 13,
+          "y": 17
+        },
+        {
+          "x": 11,
+          "y": 18
+        },
+        {
+          "x": 12,
+          "y": 18
+        },
+        {
+          "x": 13,
+          "y": 18
+        },
+        {
+          "x": 14,
+          "y": 18
+        },
+        {
+          "x": 15,
+          "y": 18
+        }
+      ],
+      "description": "A hardened utility district with space reserved around heavy infrastructure for access, safety, drainage, and future pollution-control equipment.",
+      "id": "energy-campus",
+      "kind": "industrial",
+      "name": "Municipal Energy Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 15
+        },
+        {
+          "x": 18,
+          "y": 15
+        },
+        {
+          "x": 19,
+          "y": 15
+        },
+        {
+          "x": 17,
+          "y": 16
+        },
+        {
+          "x": 18,
+          "y": 16
+        },
+        {
+          "x": 19,
+          "y": 16
+        },
+        {
+          "x": 17,
+          "y": 17
+        },
+        {
+          "x": 18,
+          "y": 17
+        },
+        {
+          "x": 19,
+          "y": 17
+        },
+        {
+          "x": 17,
+          "y": 18
+        },
+        {
+          "x": 18,
+          "y": 18
+        },
+        {
+          "x": 19,
+          "y": 18
+        },
+        {
+          "x": 17,
+          "y": 19
+        },
+        {
+          "x": 18,
+          "y": 19
+        },
+        {
+          "x": 19,
+          "y": 19
+        }
+      ],
+      "description": "A remediated brownfield set aside for clean-energy development. Reusing it avoids consuming productive farmland or intact habitat.",
+      "id": "south-ridge",
+      "kind": "development",
+      "name": "South Ridge Energy Parcel"
+    },
+    {
+      "cells": [
+        {
+          "x": 7,
+          "y": 18
+        },
+        {
+          "x": 8,
+          "y": 18
+        },
+        {
+          "x": 7,
+          "y": 19
+        },
+        {
+          "x": 8,
+          "y": 19
+        }
+      ],
+      "description": "A connected floodplain wetland that can slow stormwater, trap nutrients, reduce flood peaks, and provide habitat when restored.",
+      "id": "southbank-wetland",
+      "kind": "wetland",
+      "name": "Southbank Wetland"
+    }
+  ],
+  "schemaVersion": 1,
+  "source": "src/data.js",
+  "status": "authoring-snapshot-not-runtime",
+  "terrain": [
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "farm",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "water",
+      "water",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "concrete",
+      "concrete",
+      "concrete",
+      "road",
+      "concrete",
+      "road",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "concrete",
+      "concrete",
+      "concrete",
+      "road",
+      "concrete",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete"
+    ],
+    [
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "concrete",
+      "concrete",
+      "concrete",
+      "road",
+      "concrete",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete"
+    ],
+    [
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "concrete",
+      "concrete",
+      "concrete",
+      "road",
+      "road",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete"
+    ],
+    [
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wetland",
+      "wetland",
+      "water",
+      "water",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "wetland",
+      "wetland",
+      "water",
+      "water",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete"
+    ]
+  ],
+  "world": {
+    "cols": 20,
+    "height": 800,
+    "originX": 640,
+    "originY": 90,
+    "rows": 20,
+    "tileH": 31.9375,
+    "tileW": 56,
+    "width": 1280
+  }
+}

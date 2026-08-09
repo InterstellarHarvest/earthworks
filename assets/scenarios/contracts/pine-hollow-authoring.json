@@ -1,0 +1,2214 @@
+{
+  "assetStateOverrides": {
+    "drought-greenhouse": "damaged",
+    "emergency-storage": "damaged",
+    "farm-ranch": "neglected",
+    "forest-cottage": "neglected",
+    "hollow-grocery": "closed-vacant",
+    "north-grain": "damaged",
+    "response-yard": "damaged",
+    "ridge-fire-station": "damaged",
+    "ridge-shelter": "damaged",
+    "ridge-tower": "damaged",
+    "watershed-battery": "fault",
+    "watershed-clinic": "damaged",
+    "watershed-office": "vacant"
+  },
+  "brief": {
+    "goals": [
+      {
+        "direction": "maximum",
+        "id": "fire",
+        "label": "Keep wildfire risk at or below 38%",
+        "metric": "wildfireRisk",
+        "target": 38
+      },
+      {
+        "direction": "minimum",
+        "id": "quality",
+        "label": "Reach at least 72% water quality",
+        "metric": "waterQuality",
+        "target": 72
+      },
+      {
+        "direction": "minimum",
+        "id": "watershed",
+        "label": "Reach at least 72% watershed health",
+        "metric": "watershedHealth",
+        "target": 72
+      },
+      {
+        "direction": "minimum",
+        "id": "habitat",
+        "label": "Reach at least 70% habitat health",
+        "metric": "habitat",
+        "target": 70
+      },
+      {
+        "direction": "minimum",
+        "id": "farms",
+        "label": "Reach at least 70% farm resilience",
+        "metric": "farmResilience",
+        "target": 70
+      },
+      {
+        "direction": "minimum",
+        "id": "readiness",
+        "label": "Reach at least 75% emergency readiness",
+        "metric": "emergencyReadiness",
+        "target": 75
+      },
+      {
+        "direction": "minimum",
+        "id": "grid",
+        "label": "Reach at least 82% grid reliability",
+        "metric": "gridReliability",
+        "target": 82
+      },
+      {
+        "direction": "minimum",
+        "id": "support",
+        "label": "Reach at least 65% public support",
+        "metric": "support",
+        "target": 65
+      }
+    ],
+    "headline": "Reduce wildfire risk while restoring water, habitat, farms, and emergency readiness.",
+    "systems": [
+      "wildfire",
+      "water-quality",
+      "habitat",
+      "agriculture",
+      "emergency-response",
+      "grid",
+      "municipal-finance"
+    ]
+  },
+  "focus": "forest-watershed-resilience",
+  "id": "pine-hollow",
+  "initialSimulation": {
+    "activeProjects": [],
+    "completedProjects": [],
+    "date": "2035-08-15",
+    "day": 0,
+    "flags": {
+      "completed": false,
+      "failed": false,
+      "unread": true
+    },
+    "funds": 24500000,
+    "metrics": {
+      "emergencyReadiness": 40,
+      "farmResilience": 44,
+      "gridReliability": 60,
+      "habitat": 38,
+      "support": 49,
+      "waterQuality": 42,
+      "watershedHealth": 35,
+      "wildfireRisk": 86
+    },
+    "speed": 0,
+    "version": 1
+  },
+  "name": "Pine Hollow",
+  "objects": [
+    {
+      "assetFamily": "hydro-powerhouse",
+      "description": "The aging powerhouse blocks fish movement and needs controls that protect downstream water quality.",
+      "h": 2,
+      "id": "hollow-powerhouse",
+      "kind": "hydro-powerhouse",
+      "name": "Pine Hollow Powerhouse",
+      "w": 2,
+      "x": 13,
+      "y": 6
+    },
+    {
+      "assetFamily": "fire-station",
+      "description": "A damaged station cannot meet growing wildfire and smoke response demands.",
+      "h": 2,
+      "id": "ridge-fire-station",
+      "kind": "fire-station",
+      "name": "Ridge Fire Station",
+      "w": 2,
+      "x": 17,
+      "y": 6
+    },
+    {
+      "assetFamily": "hospital-clinic",
+      "description": "The clinic faces smoke, heat, and outage risks during wildfire emergencies.",
+      "h": 2,
+      "id": "watershed-clinic",
+      "kind": "hospital-clinic",
+      "name": "Pine Hollow Clinic",
+      "w": 2,
+      "x": 14,
+      "y": 12
+    },
+    {
+      "assetFamily": "water-storage",
+      "description": "Damaged storage limits firefighting water and drought resilience.",
+      "h": 1,
+      "id": "emergency-storage",
+      "kind": "water-storage",
+      "name": "Watershed Emergency Storage",
+      "w": 1,
+      "x": 17,
+      "y": 12
+    },
+    {
+      "assetFamily": "public-works-yard",
+      "description": "Damaged public works facilities slow repairs to roads, slopes, and culverts and delay debris removal.",
+      "h": 2,
+      "id": "response-yard",
+      "kind": "public-works-yard",
+      "name": "Watershed Response Yard",
+      "w": 2,
+      "x": 17,
+      "y": 17
+    },
+    {
+      "assetFamily": "community-shelter",
+      "description": "The damaged shelter lacks clean air, reliable water, and backup power.",
+      "h": 2,
+      "id": "ridge-shelter",
+      "kind": "community-shelter",
+      "name": "Ridge Community Shelter",
+      "w": 2,
+      "x": 20,
+      "y": 12
+    },
+    {
+      "assetFamily": "battery-storage",
+      "description": "A faulted battery cannot support emergency services during shutoffs.",
+      "h": 2,
+      "id": "watershed-battery",
+      "kind": "battery-storage",
+      "name": "Watershed Resilience Battery",
+      "w": 2,
+      "x": 14,
+      "y": 17
+    },
+    {
+      "assetFamily": "transmission-tower",
+      "description": "A damaged feeder increases outage and ignition risk.",
+      "h": 1,
+      "id": "ridge-tower",
+      "kind": "transmission-tower",
+      "name": "Ridge Transmission Tower",
+      "w": 1,
+      "x": 18,
+      "y": 15
+    },
+    {
+      "assetFamily": "grain-elevator",
+      "description": "Damaged grain handling increases dust and fire risks and threatens the local farm economy.",
+      "h": 2,
+      "id": "north-grain",
+      "kind": "grain-elevator",
+      "name": "North Hollow Grain Elevator",
+      "w": 2,
+      "x": 17,
+      "y": 2
+    },
+    {
+      "assetFamily": "greenhouse",
+      "description": "A damaged greenhouse needs efficient water and energy systems.",
+      "h": 2,
+      "id": "drought-greenhouse",
+      "kind": "greenhouse",
+      "name": "Pine Hollow Greenhouse",
+      "w": 2,
+      "x": 20,
+      "y": 6
+    },
+    {
+      "assetFamily": "detached-home-cottage",
+      "description": "A neglected home represents smoke, insurance, and evacuation burdens.",
+      "h": 1,
+      "id": "forest-cottage",
+      "kind": "detached-home-cottage",
+      "name": "Forest Edge Cottage",
+      "w": 1,
+      "x": 14,
+      "y": 10
+    },
+    {
+      "assetFamily": "detached-home-ranch",
+      "description": "A neglected farmhouse depends on healthy soil, reliable water, safe roads, and dependable electricity.",
+      "h": 1,
+      "id": "farm-ranch",
+      "kind": "detached-home-ranch",
+      "name": "Hollow Farmhouse",
+      "w": 1,
+      "x": 17,
+      "y": 10
+    },
+    {
+      "assetFamily": "main-street-grocery",
+      "description": "A closed grocery weakens food access and emergency distribution.",
+      "h": 2,
+      "id": "hollow-grocery",
+      "kind": "main-street-grocery",
+      "name": "Pine Hollow Grocery",
+      "w": 2,
+      "x": 20,
+      "y": 9
+    },
+    {
+      "assetFamily": "office-building",
+      "description": "A vacant office can coordinate landowners, utilities, farms, and emergency agencies.",
+      "h": 2,
+      "id": "watershed-office",
+      "kind": "office-building",
+      "name": "Watershed Partnership Office",
+      "w": 2,
+      "x": 20,
+      "y": 17
+    }
+  ],
+  "placementRules": {
+    "battery-storage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "community-shelter": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "detached-home-cottage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "detached-home-ranch": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "fire-station": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "grain-elevator": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "field"
+      ]
+    },
+    "greenhouse": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "field"
+      ]
+    },
+    "hospital-clinic": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "hydro-powerhouse": {
+      "beside": [
+        "road"
+      ],
+      "near": [
+        {
+          "distance": 3,
+          "terrain": "water"
+        }
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "main-street-grocery": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "office-building": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "field"
+      ]
+    },
+    "public-works-yard": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "transmission-tower": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "water-storage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "concrete"
+      ]
+    }
+  },
+  "regions": [
+    {
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 3,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 0,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "x": 1,
+          "y": 7
+        },
+        {
+          "x": 2,
+          "y": 7
+        },
+        {
+          "x": 3,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 1,
+          "y": 8
+        },
+        {
+          "x": 2,
+          "y": 8
+        },
+        {
+          "x": 3,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 1,
+          "y": 9
+        },
+        {
+          "x": 2,
+          "y": 9
+        },
+        {
+          "x": 3,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 10
+        },
+        {
+          "x": 1,
+          "y": 10
+        },
+        {
+          "x": 2,
+          "y": 10
+        },
+        {
+          "x": 3,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 11
+        },
+        {
+          "x": 1,
+          "y": 11
+        },
+        {
+          "x": 2,
+          "y": 11
+        },
+        {
+          "x": 3,
+          "y": 11
+        },
+        {
+          "x": 0,
+          "y": 12
+        },
+        {
+          "x": 1,
+          "y": 12
+        },
+        {
+          "x": 2,
+          "y": 12
+        },
+        {
+          "x": 3,
+          "y": 12
+        },
+        {
+          "x": 0,
+          "y": 13
+        },
+        {
+          "x": 1,
+          "y": 13
+        },
+        {
+          "x": 2,
+          "y": 13
+        },
+        {
+          "x": 3,
+          "y": 13
+        },
+        {
+          "x": 0,
+          "y": 14
+        },
+        {
+          "x": 1,
+          "y": 14
+        },
+        {
+          "x": 2,
+          "y": 14
+        },
+        {
+          "x": 3,
+          "y": 14
+        },
+        {
+          "x": 0,
+          "y": 15
+        },
+        {
+          "x": 1,
+          "y": 15
+        },
+        {
+          "x": 2,
+          "y": 15
+        },
+        {
+          "x": 3,
+          "y": 15
+        },
+        {
+          "x": 0,
+          "y": 16
+        },
+        {
+          "x": 1,
+          "y": 16
+        },
+        {
+          "x": 2,
+          "y": 16
+        },
+        {
+          "x": 3,
+          "y": 16
+        },
+        {
+          "x": 0,
+          "y": 17
+        },
+        {
+          "x": 1,
+          "y": 17
+        },
+        {
+          "x": 2,
+          "y": 17
+        },
+        {
+          "x": 3,
+          "y": 17
+        },
+        {
+          "x": 0,
+          "y": 18
+        },
+        {
+          "x": 1,
+          "y": 18
+        },
+        {
+          "x": 2,
+          "y": 18
+        },
+        {
+          "x": 3,
+          "y": 18
+        },
+        {
+          "x": 0,
+          "y": 19
+        },
+        {
+          "x": 1,
+          "y": 19
+        },
+        {
+          "x": 2,
+          "y": 19
+        },
+        {
+          "x": 3,
+          "y": 19
+        }
+      ],
+      "description": "A recent fire left dense, hazardous fuels that threaten water, habitat, and nearby residents.",
+      "id": "burned-headwaters",
+      "kind": "forest",
+      "name": "Burned Headwater Forest"
+    },
+    {
+      "cells": [
+        {
+          "x": 4,
+          "y": 0
+        },
+        {
+          "x": 5,
+          "y": 0
+        },
+        {
+          "x": 6,
+          "y": 0
+        },
+        {
+          "x": 7,
+          "y": 0
+        },
+        {
+          "x": 8,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 7,
+          "y": 1
+        },
+        {
+          "x": 8,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 2
+        },
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "x": 8,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 3
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 4
+        },
+        {
+          "x": 8,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 7,
+          "y": 5
+        },
+        {
+          "x": 8,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 6
+        },
+        {
+          "x": 5,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 6
+        },
+        {
+          "x": 7,
+          "y": 6
+        },
+        {
+          "x": 8,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 7,
+          "y": 7
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 4,
+          "y": 8
+        },
+        {
+          "x": 5,
+          "y": 8
+        },
+        {
+          "x": 6,
+          "y": 8
+        },
+        {
+          "x": 7,
+          "y": 8
+        },
+        {
+          "x": 8,
+          "y": 8
+        },
+        {
+          "x": 4,
+          "y": 9
+        },
+        {
+          "x": 5,
+          "y": 9
+        },
+        {
+          "x": 6,
+          "y": 9
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 8,
+          "y": 9
+        },
+        {
+          "x": 4,
+          "y": 10
+        },
+        {
+          "x": 5,
+          "y": 10
+        },
+        {
+          "x": 6,
+          "y": 10
+        },
+        {
+          "x": 7,
+          "y": 10
+        },
+        {
+          "x": 8,
+          "y": 10
+        },
+        {
+          "x": 4,
+          "y": 11
+        },
+        {
+          "x": 5,
+          "y": 11
+        },
+        {
+          "x": 6,
+          "y": 11
+        },
+        {
+          "x": 7,
+          "y": 11
+        },
+        {
+          "x": 8,
+          "y": 11
+        },
+        {
+          "x": 4,
+          "y": 12
+        },
+        {
+          "x": 5,
+          "y": 12
+        },
+        {
+          "x": 6,
+          "y": 12
+        },
+        {
+          "x": 7,
+          "y": 12
+        },
+        {
+          "x": 8,
+          "y": 12
+        },
+        {
+          "x": 4,
+          "y": 13
+        },
+        {
+          "x": 5,
+          "y": 13
+        },
+        {
+          "x": 6,
+          "y": 13
+        },
+        {
+          "x": 7,
+          "y": 13
+        },
+        {
+          "x": 8,
+          "y": 13
+        },
+        {
+          "x": 4,
+          "y": 14
+        },
+        {
+          "x": 5,
+          "y": 14
+        },
+        {
+          "x": 6,
+          "y": 14
+        },
+        {
+          "x": 7,
+          "y": 14
+        },
+        {
+          "x": 8,
+          "y": 14
+        },
+        {
+          "x": 4,
+          "y": 15
+        },
+        {
+          "x": 5,
+          "y": 15
+        },
+        {
+          "x": 4,
+          "y": 16
+        },
+        {
+          "x": 5,
+          "y": 16
+        },
+        {
+          "x": 4,
+          "y": 17
+        },
+        {
+          "x": 5,
+          "y": 17
+        },
+        {
+          "x": 4,
+          "y": 18
+        },
+        {
+          "x": 5,
+          "y": 18
+        },
+        {
+          "x": 4,
+          "y": 19
+        },
+        {
+          "x": 5,
+          "y": 19
+        }
+      ],
+      "description": "Logging roads, pests, and drought have weakened the upper watershed.",
+      "id": "damaged-headwaters",
+      "kind": "forest",
+      "name": "Damaged Headwater Forest"
+    },
+    {
+      "cells": [
+        {
+          "x": 6,
+          "y": 15
+        },
+        {
+          "x": 7,
+          "y": 15
+        },
+        {
+          "x": 8,
+          "y": 15
+        },
+        {
+          "x": 6,
+          "y": 16
+        },
+        {
+          "x": 7,
+          "y": 16
+        },
+        {
+          "x": 8,
+          "y": 16
+        },
+        {
+          "x": 6,
+          "y": 17
+        },
+        {
+          "x": 7,
+          "y": 17
+        },
+        {
+          "x": 8,
+          "y": 17
+        },
+        {
+          "x": 6,
+          "y": 18
+        },
+        {
+          "x": 7,
+          "y": 18
+        },
+        {
+          "x": 8,
+          "y": 18
+        },
+        {
+          "x": 6,
+          "y": 19
+        },
+        {
+          "x": 7,
+          "y": 19
+        },
+        {
+          "x": 8,
+          "y": 19
+        }
+      ],
+      "description": "Bare unstable soil delivers sediment into the river and downstream farms.",
+      "id": "erosion-slope",
+      "kind": "soil",
+      "name": "Eroding South Slope"
+    },
+    {
+      "cells": [
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 11,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 1
+        },
+        {
+          "x": 11,
+          "y": 1
+        },
+        {
+          "x": 10,
+          "y": 2
+        },
+        {
+          "x": 11,
+          "y": 2
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 11,
+          "y": 3
+        },
+        {
+          "x": 10,
+          "y": 4
+        },
+        {
+          "x": 11,
+          "y": 4
+        },
+        {
+          "x": 10,
+          "y": 5
+        },
+        {
+          "x": 11,
+          "y": 5
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 11,
+          "y": 6
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 11,
+          "y": 7
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 11,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 11,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 11,
+          "y": 10
+        },
+        {
+          "x": 10,
+          "y": 11
+        },
+        {
+          "x": 11,
+          "y": 11
+        },
+        {
+          "x": 10,
+          "y": 12
+        },
+        {
+          "x": 11,
+          "y": 12
+        },
+        {
+          "x": 10,
+          "y": 13
+        },
+        {
+          "x": 11,
+          "y": 13
+        },
+        {
+          "x": 10,
+          "y": 14
+        },
+        {
+          "x": 11,
+          "y": 14
+        },
+        {
+          "x": 10,
+          "y": 15
+        },
+        {
+          "x": 11,
+          "y": 15
+        },
+        {
+          "x": 10,
+          "y": 16
+        },
+        {
+          "x": 11,
+          "y": 16
+        },
+        {
+          "x": 10,
+          "y": 17
+        },
+        {
+          "x": 11,
+          "y": 17
+        },
+        {
+          "x": 10,
+          "y": 18
+        },
+        {
+          "x": 11,
+          "y": 18
+        },
+        {
+          "x": 10,
+          "y": 19
+        },
+        {
+          "x": 11,
+          "y": 19
+        }
+      ],
+      "description": "Warm, sediment-laden water and blocked fish passage reduce watershed health.",
+      "id": "pine-river",
+      "kind": "river",
+      "name": "Pine Hollow River"
+    },
+    {
+      "cells": [
+        {
+          "x": 9,
+          "y": 0
+        },
+        {
+          "x": 9,
+          "y": 1
+        },
+        {
+          "x": 9,
+          "y": 2
+        },
+        {
+          "x": 9,
+          "y": 3
+        },
+        {
+          "x": 9,
+          "y": 4
+        },
+        {
+          "x": 9,
+          "y": 5
+        },
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 9,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 8
+        },
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 10
+        },
+        {
+          "x": 9,
+          "y": 11
+        },
+        {
+          "x": 9,
+          "y": 12
+        },
+        {
+          "x": 9,
+          "y": 13
+        },
+        {
+          "x": 9,
+          "y": 14
+        },
+        {
+          "x": 9,
+          "y": 15
+        },
+        {
+          "x": 9,
+          "y": 16
+        },
+        {
+          "x": 9,
+          "y": 17
+        },
+        {
+          "x": 9,
+          "y": 18
+        },
+        {
+          "x": 9,
+          "y": 19
+        }
+      ],
+      "description": "The forested bank needs riparian cover and slope stabilization.",
+      "id": "west-riverbank",
+      "kind": "shore",
+      "name": "West Riverbank"
+    },
+    {
+      "cells": [
+        {
+          "x": 12,
+          "y": 0
+        },
+        {
+          "x": 12,
+          "y": 1
+        },
+        {
+          "x": 12,
+          "y": 2
+        },
+        {
+          "x": 12,
+          "y": 3
+        },
+        {
+          "x": 12,
+          "y": 4
+        },
+        {
+          "x": 12,
+          "y": 5
+        },
+        {
+          "x": 12,
+          "y": 6
+        },
+        {
+          "x": 12,
+          "y": 7
+        },
+        {
+          "x": 12,
+          "y": 8
+        },
+        {
+          "x": 12,
+          "y": 9
+        },
+        {
+          "x": 12,
+          "y": 10
+        },
+        {
+          "x": 12,
+          "y": 11
+        },
+        {
+          "x": 12,
+          "y": 12
+        },
+        {
+          "x": 12,
+          "y": 13
+        },
+        {
+          "x": 12,
+          "y": 14
+        },
+        {
+          "x": 12,
+          "y": 15
+        },
+        {
+          "x": 12,
+          "y": 16
+        },
+        {
+          "x": 12,
+          "y": 17
+        },
+        {
+          "x": 12,
+          "y": 18
+        },
+        {
+          "x": 12,
+          "y": 19
+        }
+      ],
+      "description": "The agricultural bank receives runoff and lacks continuous buffers.",
+      "id": "east-riverbank",
+      "kind": "shore",
+      "name": "East Riverbank"
+    },
+    {
+      "cells": [
+        {
+          "x": 13,
+          "y": 6
+        },
+        {
+          "x": 14,
+          "y": 6
+        },
+        {
+          "x": 15,
+          "y": 6
+        },
+        {
+          "x": 13,
+          "y": 7
+        },
+        {
+          "x": 14,
+          "y": 7
+        },
+        {
+          "x": 15,
+          "y": 7
+        }
+      ],
+      "description": "Hydropower operations connect fish passage, water quality, and grid reliability.",
+      "id": "powerhouse-campus",
+      "kind": "utility",
+      "name": "Powerhouse Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 12
+        },
+        {
+          "x": 18,
+          "y": 12
+        },
+        {
+          "x": 17,
+          "y": 13
+        },
+        {
+          "x": 18,
+          "y": 13
+        }
+      ],
+      "description": "Stored water supports firefighting, farms, and emergency services.",
+      "id": "storage-campus",
+      "kind": "utility",
+      "name": "Emergency Water Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 14,
+          "y": 17
+        },
+        {
+          "x": 15,
+          "y": 17
+        },
+        {
+          "x": 14,
+          "y": 18
+        },
+        {
+          "x": 15,
+          "y": 18
+        }
+      ],
+      "description": "Battery storage can support safe shutoffs and critical services.",
+      "id": "energy-campus",
+      "kind": "utility",
+      "name": "Watershed Energy Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 6
+        },
+        {
+          "x": 18,
+          "y": 6
+        },
+        {
+          "x": 17,
+          "y": 7
+        },
+        {
+          "x": 18,
+          "y": 7
+        }
+      ],
+      "description": "The fire station is the first line of response to wildfires and hazardous smoke.",
+      "id": "fire-campus",
+      "kind": "response",
+      "name": "Ridge Fire Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 14,
+          "y": 12
+        },
+        {
+          "x": 15,
+          "y": 12
+        },
+        {
+          "x": 14,
+          "y": 13
+        },
+        {
+          "x": 15,
+          "y": 13
+        }
+      ],
+      "description": "The clinic needs clean air, water, access, and backup power.",
+      "id": "clinic-campus",
+      "kind": "health",
+      "name": "Watershed Clinic Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 17
+        },
+        {
+          "x": 18,
+          "y": 17
+        },
+        {
+          "x": 17,
+          "y": 18
+        },
+        {
+          "x": 18,
+          "y": 18
+        }
+      ],
+      "description": "Public works coordinates slope, road, culvert, and debris recovery.",
+      "id": "response-campus",
+      "kind": "response",
+      "name": "Watershed Response Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 20,
+          "y": 12
+        },
+        {
+          "x": 21,
+          "y": 12
+        },
+        {
+          "x": 20,
+          "y": 13
+        },
+        {
+          "x": 21,
+          "y": 13
+        }
+      ],
+      "description": "The shelter serves residents displaced by fire, smoke, and outages.",
+      "id": "shelter-campus",
+      "kind": "response",
+      "name": "Ridge Shelter Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 0
+        },
+        {
+          "x": 18,
+          "y": 0
+        },
+        {
+          "x": 17,
+          "y": 1
+        },
+        {
+          "x": 18,
+          "y": 1
+        },
+        {
+          "x": 17,
+          "y": 2
+        },
+        {
+          "x": 18,
+          "y": 2
+        },
+        {
+          "x": 17,
+          "y": 3
+        },
+        {
+          "x": 18,
+          "y": 3
+        }
+      ],
+      "description": "Soil conservation and dust controls protect farms and watershed health.",
+      "id": "north-grain-fields",
+      "kind": "field",
+      "name": "North Grain Fields"
+    },
+    {
+      "cells": [
+        {
+          "x": 20,
+          "y": 6
+        },
+        {
+          "x": 21,
+          "y": 6
+        },
+        {
+          "x": 20,
+          "y": 7
+        },
+        {
+          "x": 21,
+          "y": 7
+        }
+      ],
+      "description": "An efficient greenhouse can stabilize local food production and farm income.",
+      "id": "greenhouse-fields",
+      "kind": "field",
+      "name": "Drought Greenhouse Fields"
+    }
+  ],
+  "schemaVersion": 1,
+  "status": "production-player-selectable-with-browser-proof",
+  "terrain": [
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "concrete",
+      "concrete",
+      "concrete",
+      "road",
+      "pavement",
+      "pavement",
+      "road",
+      "field",
+      "field"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "concrete",
+      "concrete",
+      "concrete",
+      "road",
+      "pavement",
+      "pavement",
+      "road",
+      "field",
+      "field"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "grass",
+      "pavement",
+      "pavement",
+      "road",
+      "concrete",
+      "concrete",
+      "road",
+      "pavement",
+      "pavement"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "grass",
+      "pavement",
+      "pavement",
+      "road",
+      "concrete",
+      "concrete",
+      "road",
+      "pavement",
+      "pavement"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "soil",
+      "soil",
+      "soil",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "soil",
+      "soil",
+      "soil",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "soil",
+      "soil",
+      "soil",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "field",
+      "concrete",
+      "concrete",
+      "road",
+      "pavement",
+      "pavement",
+      "road",
+      "field",
+      "field"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "soil",
+      "soil",
+      "soil",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "field",
+      "concrete",
+      "concrete",
+      "road",
+      "pavement",
+      "pavement",
+      "road",
+      "field",
+      "field"
+    ],
+    [
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "forest",
+      "soil",
+      "soil",
+      "soil",
+      "shore",
+      "water",
+      "water",
+      "shore",
+      "field",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field",
+      "road",
+      "field",
+      "field"
+    ]
+  ],
+  "world": {
+    "cols": 22,
+    "height": 860,
+    "originX": 750,
+    "originY": 112,
+    "rows": 20,
+    "tileH": 31.9375,
+    "tileW": 56,
+    "width": 1500
+  }
+}

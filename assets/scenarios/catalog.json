@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "id": "riverbend",
+      "name": "Riverbend",
+      "focus": "power-water-agriculture",
+      "status": "playable-runtime-with-authoring-snapshot",
+      "authoringDocument": "assets/scenarios/contracts/riverbend-authoring.json",
+      "runtimeSource": "src/data.js"
+    },
+    {
+      "id": "harbor-loop",
+      "name": "Harbor Loop",
+      "focus": "circular-economy",
+      "status": "production-player-selectable-with-browser-proof",
+      "authoringDocument": "assets/scenarios/contracts/harbor-loop-authoring.json",
+      "runtimeSource": "src/authored-scenario-runtime-catalog.js",
+      "runtimeProof": "review/harbor-loop-runtime/index.html",
+      "productionPlayer": "scenarios/play/index.html?scenario=harbor-loop"
+    },
+    {
+      "id": "delta-reach",
+      "name": "Delta Reach",
+      "focus": "floodplain-resilience",
+      "status": "production-player-selectable-with-browser-proof",
+      "authoringDocument": "assets/scenarios/contracts/delta-reach-authoring.json",
+      "runtimeSource": "src/authored-scenario-runtime-catalog.js",
+      "runtimeProof": "review/delta-reach-runtime/index.html",
+      "productionPlayer": "scenarios/play/index.html?scenario=delta-reach"
+    },
+    {
+      "id": "cedar-junction",
+      "name": "Cedar Junction",
+      "focus": "clean-transportation",
+      "status": "production-player-selectable-with-browser-proof",
+      "authoringDocument": "assets/scenarios/contracts/cedar-junction-authoring.json",
+      "runtimeSource": "src/authored-scenario-runtime-catalog.js",
+      "runtimeProof": "review/cedar-junction-runtime/index.html",
+      "productionPlayer": "scenarios/play/index.html?scenario=cedar-junction"
+    },
+    {
+      "id": "tidewater-bay",
+      "name": "Tidewater Bay",
+      "focus": "coastal-water-security",
+      "status": "production-player-selectable-with-browser-proof",
+      "authoringDocument": "assets/scenarios/contracts/tidewater-bay-authoring.json",
+      "runtimeSource": "src/authored-scenario-runtime-catalog.js",
+      "runtimeProof": "review/tidewater-bay-runtime/index.html",
+      "productionPlayer": "scenarios/play/index.html?scenario=tidewater-bay"
+    },
+    {
+      "id": "pine-hollow",
+      "name": "Pine Hollow",
+      "focus": "forest-watershed-resilience",
+      "status": "production-player-selectable-with-browser-proof",
+      "authoringDocument": "assets/scenarios/contracts/pine-hollow-authoring.json",
+      "runtimeSource": "src/authored-scenario-runtime-catalog.js",
+      "runtimeProof": "review/pine-hollow-runtime/index.html",
+      "productionPlayer": "scenarios/play/index.html?scenario=pine-hollow"
+    },
+    {
+      "id": "sunstone-heights",
+      "name": "Sunstone Heights",
+      "focus": "heat-health-resilience",
+      "status": "production-player-selectable-with-browser-proof",
+      "authoringDocument": "assets/scenarios/contracts/sunstone-heights-authoring.json",
+      "runtimeSource": "src/authored-scenario-runtime-catalog.js",
+      "runtimeProof": "review/sunstone-heights-runtime/index.html",
+      "productionPlayer": "scenarios/play/index.html?scenario=sunstone-heights"
+    },
+    {
+      "id": "prairie-fork",
+      "name": "Prairie Fork",
+      "focus": "agricultural-watershed",
+      "status": "production-player-selectable-with-browser-proof",
+      "authoringDocument": "assets/scenarios/contracts/prairie-fork-authoring.json",
+      "runtimeSource": "src/authored-scenario-runtime-catalog.js",
+      "runtimeProof": "review/prairie-fork-runtime/index.html",
+      "productionPlayer": "scenarios/play/index.html?scenario=prairie-fork"
+    }
+  ]
+}

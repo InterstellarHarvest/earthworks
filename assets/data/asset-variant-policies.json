@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "status": "owner-review-policy",
+  "defaults": {
+    "mode": "single",
+    "targetActiveVariantsPerState": 1,
+    "maximumActiveVariantsPerState": 1,
+    "selectionRule": "owner-selects-canonical-source"
+  },
+  "families": {
+    "structure.apartment-lowrise": {
+      "mode": "single",
+      "poolStates": [],
+      "targetActiveVariantsPerState": 1,
+      "maximumActiveVariantsPerState": 1,
+      "selectionRule": "owner-selected canonical green low-rise",
+      "generatedVariantPolicy": "all condition states derive from the canonical green baseline"
+    },
+    "structure.apartment-midrise": {
+      "mode": "single",
+      "poolStates": [],
+      "targetActiveVariantsPerState": 1,
+      "maximumActiveVariantsPerState": 1,
+      "selectionRule": "owner-selected canonical blue mid-rise",
+      "generatedVariantPolicy": "all condition states derive from the canonical blue baseline"
+    },
+    "structure.apartment-highrise": {
+      "mode": "single",
+      "poolStates": [],
+      "targetActiveVariantsPerState": 1,
+      "maximumActiveVariantsPerState": 1,
+      "selectionRule": "owner-selected canonical grey high-rise",
+      "generatedVariantPolicy": "all condition states derive from the canonical grey baseline"
+    },
+    "element.conifer-tree": {
+      "mode": "lifecycle-with-random-pools",
+      "poolStates": [
+        "mature"
+      ],
+      "targetActiveVariantsPerState": 3,
+      "maximumActiveVariantsPerState": 4,
+      "licensedStageAssignments": {
+        "Pine": "mature"
+      },
+      "requiredGeneratedStates": [
+        "sapling",
+        "young",
+        "mature-storm-damaged"
+      ],
+      "selectionRule": "choose only a small representative subset of pack pines for mature; generate coherent missing lifecycle stages from retained visual bases"
+    },
+    "element.deciduous-tree": {
+      "mode": "lifecycle-with-random-pools",
+      "poolStates": [
+        "mature"
+      ],
+      "targetActiveVariantsPerState": 3,
+      "maximumActiveVariantsPerState": 4,
+      "licensedStageAssignments": {
+        "Tree": "mature",
+        "BareTree": "mature-storm-damaged"
+      },
+      "requiredGeneratedStates": [
+        "sapling",
+        "young"
+      ],
+      "selectionRule": "choose a small representative subset for each populated state; generate missing lifecycle stages"
+    },
+    "element.passenger-car": {
+      "mode": "directional-variant-pool",
+      "poolStates": [
+        "baseline"
+      ],
+      "targetActiveVariantsPerState": 3,
+      "maximumActiveVariantsPerState": 5,
+      "selectionRule": "each visualVariantId is one car color/style; a complete variant requires every required drawn direction (front and back)",
+      "instanceRule": "runtime selection order: family, state, visualVariantId, direction; a vehicle instance keeps its visualVariantId while moving \u2014 direction changes switch only the directional drawing, never the color"
+    }
+  }
+}

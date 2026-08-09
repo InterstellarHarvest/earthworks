@@ -11,8 +11,9 @@
     <link rel="stylesheet" href="styles-polish.css" />
   </head>
   <body>
+    <a class="skip-link" href="#game-canvas">Skip to Riverbend map</a>
     <main class="game-page">
-      <section class="game-frame" aria-label="Earthworks game prototype">
+      <section class="game-frame" aria-label="Earthworks Riverbend environmental management game">
         <header class="top-hud bevel">
           <div class="brand-lockup">
             <div class="brand-mark" aria-hidden="true"></div>
@@ -21,18 +22,20 @@
           <div class="scenario-name"><span>Scenario 01</span><strong>Riverbend Power</strong></div>
           <div class="time-cluster">
             <div class="date-display"><span class="icon calendar">▦</span><span><small id="day-number">Day 1</small><strong id="current-date">Mar 1, 2032</strong></span></div>
-            <div class="time-controls" aria-label="Simulation speed">
+            <div class="time-controls" role="group" aria-label="Simulation speed">
               <button id="pause-button" class="active" aria-label="Pause" title="Pause [Space]"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zm7 0h3v14h-3z" /></svg></button>
               <button id="play-button" aria-label="Play at normal speed" title="Play at 1× speed"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" /></svg></button>
               <button id="fast-button" aria-label="Play at double speed" title="Play at 2× speed"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 8 6-8 6zm8 0 8 6-8 6z" /></svg><em>2×</em></button>
             </div>
           </div>
           <div class="funds-display"><span>Project reserve</span><strong id="funds-value">$14.80M</strong><small id="daily-balance" class="positive">+$33K/day</small></div>
-          <div class="utility-buttons"><button id="ui-scale-button" aria-label="Change interface scale" title="Interface scale: 100%">Aa</button><button id="save-button" aria-label="Save game" title="Save game"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12l2 2v14H5zm3 1v5h8V5zm0 9v4h8v-4z" /></svg></button><button id="help-button" aria-label="Field guide" title="Field guide"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 3c3 0 5 1.7 5 4.2 0 2.1-1.3 3.2-3.1 4.1v1.2h-3v-2.9c2-.5 3.2-1.1 3.2-2.3 0-.9-.8-1.5-2.2-1.5-1.2 0-2.2.5-3 1.2L7.2 8C8.4 6.8 10 6 12 6m-1.5 11h3v3h-3z" /></svg></button></div>
+          <div class="utility-buttons"><button id="scenarios-button" aria-label="Choose scenario" title="Choose scenario">≡</button><button id="ui-scale-button" aria-label="Change interface scale" title="Interface scale: 100%">Aa</button><button id="save-button" aria-label="Save game" title="Save game"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12l2 2v14H5zm3 1v5h8V5zm0 9v4h8v-4z" /></svg></button><button id="help-button" aria-label="Field guide" title="Field guide"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 3c3 0 5 1.7 5 4.2 0 2.1-1.3 3.2-3.1 4.1v1.2h-3v-2.9c2-.5 3.2-1.1 3.2-2.3 0-.9-.8-1.5-2.2-1.5-1.2 0-2.2.5-3 1.2L7.2 8C8.4 6.8 10 6 12 6m-1.5 11h3v3h-3z" /></svg></button></div>
         </header>
 
         <div class="world-wrap" id="world-wrap">
-          <canvas id="game-canvas" width="1280" height="720" aria-label="Isometric map of Riverbend. Select buildings to inspect and manage them."></canvas>
+          <canvas id="game-canvas" width="1280" height="800" tabindex="0" role="application" aria-label="Interactive isometric map of Riverbend" aria-describedby="map-keyboard-help map-selection-status"></canvas>
+          <p id="map-keyboard-help" class="sr-only">Use the arrow keys to move between buildings. Press Enter or Space to open actions for the selected building. Press Escape to clear the selection.</p>
+          <p id="map-selection-status" class="sr-only" role="status" aria-live="polite"></p>
 
           <nav class="tool-dock bevel" aria-label="Consultant tools">
             <button class="tool-button active" data-tool="select" data-tooltip="Select and inspect" aria-label="Select and inspect"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 19 14l-6 1 3 6-3 1-3-6-5 4z" /></svg></button>
@@ -46,8 +49,8 @@
           </nav>
 
           <aside id="build-drawer" class="build-drawer bevel hidden" aria-label="Construction projects"></aside>
-          <div id="map-tooltip" class="map-tooltip bevel hidden"></div>
-          <div id="radial-menu" class="radial-menu hidden" aria-live="polite"></div>
+          <div id="map-tooltip" class="map-tooltip bevel hidden" role="tooltip"></div>
+          <div id="radial-menu" class="radial-menu hidden" role="menu" aria-label="Selected site actions"></div>
 
           <div class="objective-ribbon bevel"><span>Consultant brief</span><strong id="current-prompt">Select the generating station and collect air and water evidence.</strong><i id="stable-days"></i></div>
 
@@ -58,15 +61,15 @@
 
           <button id="advisor-toast" class="advisor-toast bevel" aria-label="Open latest department advice"></button>
           <div id="project-strip" class="project-strip bevel hidden"></div>
-          <div id="game-notice" class="game-notice bevel hidden"></div>
+          <div id="game-notice" class="game-notice bevel hidden" role="status" aria-live="polite" aria-atomic="true"></div>
         </div>
 
         <div id="intro-screen" class="modal-backdrop intro-backdrop">
-          <section class="intro-card bevel" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+          <section class="intro-card bevel" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-description" tabindex="-1">
             <div class="intro-seal" aria-hidden="true"></div>
             <p class="eyebrow">New municipal contract</p>
             <h2 id="intro-title">Riverbend Power</h2>
-            <p class="intro-lead">Fish are dying near the old mill, haze complaints are rising, and the town council needs evidence—not guesses.</p>
+            <p id="intro-description" class="intro-lead">Fish are dying near the old mill, haze complaints are rising, and the town council needs evidence—not guesses.</p>
             <div class="intro-grid">
               <article><span>01</span><strong>Investigate</strong><p>Select buildings and collect air, water, and runoff evidence.</p></article>
               <article><span>02</span><strong>Intervene</strong><p>Repair, upgrade, construct, and manage operations.</p></article>
@@ -74,12 +77,13 @@
             </div>
             <div class="contract-row"><span><small>Project reserve</small><strong>$14.8 million</strong></span><span><small>Starting date</small><strong>March 1, 2032</strong></span><span><small>Target play time</small><strong>12–18 minutes</strong></span></div>
             <button id="start-button" class="primary-button">Accept consultancy</button>
+            <button id="intro-scenarios-button" class="secondary-button">Choose another contract</button>
             <small class="intro-note">The clock begins at 1× speed. Pause whenever you need to inspect reports.</small>
           </section>
         </div>
 
         <div id="modal-backdrop" class="modal-backdrop hidden">
-          <section id="game-modal" class="game-modal bevel" role="dialog" aria-modal="true">
+          <section id="game-modal" class="game-modal bevel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
             <button id="modal-close" class="modal-close" aria-label="Close report">×</button>
             <div id="modal-content"></div>
           </section>
