@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "kind": "earthworks-portrait-registry",
+  "status": "non-map-visual-registry",
+  "notes": "Advisor portraits are UI visuals requested directly by the runtime (src/authored-scenario-advisors.js). They are deliberately NOT structure/element/terrain slots — they live in this separate registry so every runtime visual request maps to either a canonical slot or an explicit non-slot registry.",
+  "portraits": [
+    { "id": "advisor-environment", "path": "assets/sprites/advisors/environment.png", "usedBy": "src/authored-scenario-advisors.js" },
+    { "id": "advisor-utilities", "path": "assets/sprites/advisors/utilities.png", "usedBy": "src/authored-scenario-advisors.js" },
+    { "id": "advisor-budget", "path": "assets/sprites/advisors/budget.png", "usedBy": "src/authored-scenario-advisors.js" },
+    { "id": "advisor-health", "path": "assets/sprites/advisors/health.png", "usedBy": "src/authored-scenario-advisors.js" },
+    { "id": "advisor-planning", "path": "assets/sprites/advisors/planning.png", "usedBy": "src/authored-scenario-advisors.js" },
+    { "id": "advisor-community", "path": "assets/sprites/advisors/community.png", "usedBy": "src/authored-scenario-advisors.js" }
+  ]
+}

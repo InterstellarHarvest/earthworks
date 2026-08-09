@@ -15,6 +15,7 @@ function nextDate(date){const d=new Date(`${date}T12:00:00Z`);d.setUTCDate(d.get
 
 export function canStart(s,kind){
   const p=PROJECTS[kind];
+  if(!p) return {ok:false,reason:`Unknown Riverbend project: ${kind}.`};
   if(complete(s,kind)) return {ok:false,reason:"Already completed"};
   if(active(s,kind)) return {ok:false,reason:"Work is already underway"};
   if(s.funds<p.cost) return {ok:false,reason:"Insufficient project funds"};
@@ -83,7 +84,7 @@ export function advanceDay(s){
   if(river>=55&&(complete(s,"cooling")||complete(s,"wetlandRestoration")))message(s,"river-recovery","community","Residents have noticed clearer water and returning shorebirds. Waterfront visits are beginning to recover.");
   if(s.stableDays===1)message(s,"stability","planning","All targets are met. Hold them for 21 days to demonstrate a durable recovery.");
   if(s.stableDays>=21){s.flags.completed=true;s.speed=0;activity(s,"Recovery targets held for 21 consecutive days.");}
-  else if(s.funds<-1000000||health<30||s.lowReliabilityDays>=14){s.flags.failed=true;s.speed=0;activity(s,"The council ended the consultancy after a critical failure.");}
+  else if(s.funds<-1000000||health<30||s.lowReliabilityDays>=14||s.day>=365){s.flags.failed=true;s.speed=0;activity(s,"The council ended the consultancy after a critical failure or an expired contract term.");}
 }
 
 export const projectComplete=complete;

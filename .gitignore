@@ -2,3 +2,34 @@
 node_modules/
 coverage/
 *.log
+__pycache__/
+
+# Local visual workbenches, contact sheets, and source-scale review evidence.
+# Runtime pages and production code must never depend on this tree.
+review/
+**/screenshots/
+**/captures/
+**/sources/
+**/source-masters/
+**/source-archive/
+**/source-originals/
+**/*-screenshot.png
+**/*-contact-sheet.png
+
+# Local authoring sources now have production copies under assets/scenarios/contracts.
+assets/scenarios/staging/
+
+# All staging material is local-only. Production code and catalogs may refer
+# only to stable category roots under assets/sprites/.
+assets/sprites/staging/*
+
+# Untouched licensed vendor source library. Earthworks may publish only the
+# selected, renamed production copies allowed by the vendor license.
+assets/giant city builder - tileset/
+
+# Earthworks has no project-level public license at this checkpoint. Preserve
+# third-party notices in their asset directories, including Nunito's OFL.
+/LICENSE
+/LICENSE.*
+/COPYING
+/COPYING.*

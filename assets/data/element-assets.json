@@ -1,0 +1,276 @@
+{
+  "version": 2,
+  "status": "licensed-pack-source-selection-pending",
+  "families": [
+    {
+      "id": "passenger-car",
+      "category": "vehicle",
+      "directions": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "directionPathTemplate": "assets/sprites/vehicles/passenger-car/{state}/{direction}.png",
+      "defaultState": "baseline",
+      "assets": {
+        "baseline": "assets/sprites/vehicles/passenger-car/baseline.png",
+        "blue": "assets/sprites/vehicles/passenger-car/blue.png",
+        "electric": "assets/sprites/vehicles/passenger-car/electric.png",
+        "red": "assets/sprites/vehicles/passenger-car/red.png",
+        "white": "assets/sprites/vehicles/passenger-car/white.png",
+        "yellow": "assets/sprites/vehicles/passenger-car/yellow.png"
+      },
+      "artworkStatus": {
+        "baseline": "pending",
+        "blue": "pending",
+        "electric": "pending",
+        "red": "pending",
+        "white": "pending",
+        "yellow": "pending"
+      }
+    },
+    {
+      "id": "municipal-truck",
+      "category": "vehicle",
+      "directions": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "directionPathTemplate": "assets/sprites/vehicles/municipal-truck/{state}/{direction}.png",
+      "defaultState": "baseline",
+      "assets": {
+        "baseline": "assets/sprites/vehicles/municipal-truck/baseline.png",
+        "dump": "assets/sprites/vehicles/municipal-truck/dump.png",
+        "garbage": "assets/sprites/vehicles/municipal-truck/garbage.png",
+        "recycling": "assets/sprites/vehicles/municipal-truck/recycling.png",
+        "tanker": "assets/sprites/vehicles/municipal-truck/tanker.png",
+        "utility": "assets/sprites/vehicles/municipal-truck/utility.png"
+      },
+      "artworkStatus": {
+        "baseline": "pending",
+        "dump": "pending",
+        "garbage": "pending",
+        "recycling": "pending",
+        "tanker": "pending",
+        "utility": "pending"
+      }
+    },
+    {
+      "id": "river-boat",
+      "category": "boat",
+      "directions": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "directionPathTemplate": "assets/sprites/vehicles/river-boat/{state}/{direction}.png",
+      "defaultState": "baseline",
+      "assets": {
+        "baseline": "assets/sprites/vehicles/river-boat/baseline.png",
+        "ferry": "assets/sprites/vehicles/river-boat/ferry.png",
+        "fishing": "assets/sprites/vehicles/river-boat/fishing.png",
+        "recreational": "assets/sprites/vehicles/river-boat/recreational.png",
+        "rescue": "assets/sprites/vehicles/river-boat/rescue.png",
+        "workboat": "assets/sprites/vehicles/river-boat/workboat.png"
+      },
+      "artworkStatus": {
+        "baseline": "pending",
+        "ferry": "pending",
+        "fishing": "pending",
+        "recreational": "pending",
+        "rescue": "pending",
+        "workboat": "pending"
+      }
+    },
+    {
+      "id": "tractor",
+      "category": "vehicle",
+      "directions": [
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "drawnDirections": [
+        "front",
+        "back"
+      ],
+      "travelDirectionMap": {
+        "north": {
+          "drawnDirection": "back",
+          "flipX": false
+        },
+        "east": {
+          "drawnDirection": "front",
+          "flipX": true
+        },
+        "south": {
+          "drawnDirection": "front",
+          "flipX": false
+        },
+        "west": {
+          "drawnDirection": "back",
+          "flipX": true
+        }
+      },
+      "directionPathTemplate": "assets/sprites/vehicles/tractor/{state}/{direction}.png",
+      "defaultState": "baseline",
+      "assets": {
+        "baseline": "assets/sprites/vehicles/tractor/vehicle_tractor_baseline.png",
+        "precision-upgraded": "assets/sprites/vehicles/tractor/precision-upgraded.png"
+      },
+      "artworkStatus": {
+        "baseline": "pending",
+        "precision-upgraded": "pending"
+      }
+    },
+    {
+      "id": "deciduous-tree",
+      "category": "vegetation",
+      "defaultState": "grown",
+      "assets": {
+        "sapling": "assets/sprites/vegetation/deciduous-tree/sapling.png",
+        "young": "assets/sprites/vegetation/deciduous-tree/young.png",
+        "grown": "assets/sprites/vegetation/deciduous-tree/grown.png",
+        "mature": "assets/sprites/vegetation/deciduous-tree/mature.png",
+        "mature-storm-damaged": "assets/sprites/vegetation/deciduous-tree/mature-storm-damaged.png"
+      },
+      "artworkStatus": {
+        "sapling": "pending",
+        "young": "pending",
+        "grown": "pending",
+        "mature": "pending",
+        "mature-storm-damaged": "pending"
+      },
+      "footprints": {
+        "sapling": [
+          1,
+          1
+        ],
+        "young": [
+          1,
+          1
+        ],
+        "grown": [
+          1,
+          1
+        ],
+        "mature": [
+          2,
+          2
+        ],
+        "mature-storm-damaged": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "conifer-tree",
+      "category": "vegetation",
+      "defaultState": "grown",
+      "assets": {
+        "sapling": "assets/sprites/vegetation/conifer-tree/sapling.png",
+        "young": "assets/sprites/vegetation/conifer-tree/young.png",
+        "grown": "assets/sprites/vegetation/conifer-tree/grown.png",
+        "mature": "assets/sprites/vegetation/conifer-tree/mature.png",
+        "mature-storm-damaged": "assets/sprites/vegetation/conifer-tree/mature-storm-damaged.png"
+      },
+      "artworkStatus": {
+        "sapling": "pending",
+        "young": "pending",
+        "grown": "pending",
+        "mature": "pending",
+        "mature-storm-damaged": "pending"
+      },
+      "footprints": {
+        "sapling": [
+          1,
+          1
+        ],
+        "young": [
+          1,
+          1
+        ],
+        "grown": [
+          1,
+          1
+        ],
+        "mature": [
+          2,
+          2
+        ],
+        "mature-storm-damaged": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "construction-barriers",
+      "category": "construction",
+      "defaultState": "baseline",
+      "assets": {
+        "baseline": "assets/sprites/props/construction-barriers/baseline.png",
+        "cones-barriers": "assets/sprites/props/construction-barriers/cones-barriers.png",
+        "materials": "assets/sprites/props/construction-barriers/materials.png",
+        "sandbags": "assets/sprites/props/construction-barriers/sandbags.png",
+        "temporary-fence": "assets/sprites/props/construction-barriers/temporary-fence.png"
+      },
+      "artworkStatus": {
+        "baseline": "pending",
+        "cones-barriers": "pending",
+        "materials": "pending",
+        "sandbags": "pending",
+        "temporary-fence": "pending"
+      }
+    },
+    {
+      "id": "construction-equipment",
+      "category": "construction",
+      "defaultState": "baseline",
+      "assets": {
+        "baseline": "assets/sprites/props/construction-equipment/baseline.png",
+        "cones": "assets/sprites/props/construction-equipment/cones.png",
+        "dump-truck": "assets/sprites/props/construction-equipment/dump-truck.png",
+        "excavator": "assets/sprites/props/construction-equipment/excavator.png",
+        "loader": "assets/sprites/props/construction-equipment/loader.png",
+        "materials": "assets/sprites/props/construction-equipment/materials.png",
+        "pump": "assets/sprites/props/construction-equipment/pump.png",
+        "sandbags": "assets/sprites/props/construction-equipment/sandbags.png",
+        "temporary-fence": "assets/sprites/props/construction-equipment/temporary-fence.png"
+      },
+      "artworkStatus": {
+        "baseline": "pending",
+        "cones": "pending",
+        "dump-truck": "pending",
+        "excavator": "pending",
+        "loader": "pending",
+        "materials": "pending",
+        "pump": "pending",
+        "sandbags": "pending",
+        "temporary-fence": "pending"
+      }
+    }
+  ],
+  "maintainedBy": "docs/licensed-asset-pack-adoption.md",
+  "nativeContract": {
+    "projection": "penzilla-512x292",
+    "sourceTile": [
+      512,
+      292
+    ],
+    "defaultCameraScale": 0.125,
+    "defaultDisplayedTile": [
+      64,
+      36.5
+    ],
+    "correctiveTransformsAllowed": false,
+    "familyAnchorReviewRequired": true,
+    "pendingArtworkFallback": "procedural-footprint-placeholder"
+  }
+}

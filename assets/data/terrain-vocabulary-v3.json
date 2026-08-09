@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "status": "authoritative-explicit-resolutions-only",
+  "canonicalTaxonomy": "docs/visual-system-v3-canonical-catalog-scaffold.json",
+  "policy": {
+    "exactCanonicalStateIdsAutoResolve": true,
+    "inferredAliasesAllowed": false,
+    "firstStateFallbackAllowed": false,
+    "floodingUsesSeparatedOverlay": true,
+    "unlistedSourceConditionsRemainUnresolved": true
+  },
+  "resolutions": {
+    "terrain-surface.concrete": {
+      "baseline": {
+        "mode": "rename",
+        "canonicalState": "clean",
+        "reason": "Legacy baseline concrete is the canonical clean paved surface."
+      },
+      "flooded": {
+        "mode": "compose",
+        "canonicalState": "clean",
+        "overlays": [
+          {
+            "catalogIdentity": "effect:flood-water",
+            "state": "baseline",
+            "renderAfter": "road-markings"
+          }
+        ],
+        "reason": "Flood water is a separate layer above the clean concrete base."
+      }
+    },
+    "terrain-surface.grass": {
+      "baseline": {
+        "mode": "rename",
+        "canonicalState": "healthy",
+        "reason": "Legacy baseline grass is the canonical healthy grass state."
+      }
+    },
+    "terrain-surface.road": {
+      "flooded": {
+        "mode": "compose",
+        "canonicalState": "baseline",
+        "overlays": [
+          {
+            "catalogIdentity": "effect:flood-water",
+            "state": "baseline",
+            "renderAfter": "road-markings"
+          }
+        ],
+        "reason": "Road markings remain procedural beneath the separate flood-water layer."
+      },
+      "permeable": {
+        "mode": "rename",
+        "canonicalState": "green-street",
+        "reason": "The legacy permeable road is the canonical green-street surface treatment."
+      }
+    },
+    "terrain-surface.water": {
+      "baseline": {
+        "mode": "rename",
+        "canonicalState": "clean",
+        "reason": "Legacy baseline water is the canonical clean water state."
+      },
+      "flooded": {
+        "mode": "compose",
+        "canonicalState": "clean",
+        "overlays": [
+          {
+            "catalogIdentity": "effect:flood-water",
+            "state": "fast-current",
+            "renderAfter": "base-water"
+          }
+        ],
+        "reason": "Flooded water reuses clean base water with a readable fast-current overlay."
+      }
+    },
+    "terrain-surface.wetland": {
+      "flooded": {
+        "mode": "compose",
+        "canonicalState": "restored",
+        "overlays": [
+          {
+            "catalogIdentity": "effect:flood-water",
+            "state": "baseline",
+            "renderAfter": "wetland-details"
+          }
+        ],
+        "reason": "Flooding is separated from the wetland base and decorative detail layers."
+      }
+    },
+    "terrain-transition.shoreline": {
+      "beach": {
+        "mode": "rename",
+        "canonicalState": "sandy",
+        "reason": "Beach is the legacy name for the canonical sandy shoreline treatment."
+      },
+      "living-shore-restored": {
+        "mode": "rename",
+        "canonicalState": "living-shore",
+        "reason": "The canonical family already expresses restoration through the living-shore state."
+      }
+    }
+  }
+}

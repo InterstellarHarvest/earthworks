@@ -1087,6 +1087,11 @@ body {
   transform: translateY(-1px);
 }
 
+.intro-card .secondary-button {
+  max-width: 340px;
+  margin: 8px auto 0;
+}
+
 .science-note,
 .failure-note,
 .advisor-detail blockquote {
@@ -1107,5 +1112,91 @@ body {
   button,
   .advisor-toast {
     transition: none !important;
+  }
+}
+
+/* Riverbend keyboard and focus accessibility */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  left: 16px;
+  top: 12px;
+  padding: 10px 14px;
+  color: #142c29;
+  background: #fff1a3;
+  border: 3px solid #142c29;
+  border-radius: 6px;
+  font: 800 14px var(--ui);
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:where(
+  button,
+  a,
+  [tabindex]:not([tabindex="-1"]),
+  [role="menuitem"],
+  [role="tab"]
+):focus-visible {
+  outline: 4px solid #fff1a3;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #173c3b;
+}
+
+#game-canvas:focus-visible {
+  outline: 5px solid #fff1a3;
+  outline-offset: -7px;
+  box-shadow: inset 0 0 0 10px #173c3bcc;
+}
+
+.radial-action:focus-visible,
+.radial-center button:focus-visible {
+  z-index: 3;
+}
+
+.game-modal:focus-visible,
+.intro-card:focus-visible,
+.modal-heading h2:focus-visible {
+  outline: 4px solid #2b6e62;
+  outline-offset: 4px;
+}
+
+[inert] {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  html[data-reduced-motion="true"] * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  .skip-link,
+  .advisor-toast,
+  .primary-button {
+    transform: none;
+  }
+
+  .skip-link:not(:focus) {
+    top: -100px;
   }
 }

@@ -1,0 +1,1455 @@
+{
+  "assetStateOverrides": {
+    "hazmat-depot": "leak-damaged",
+    "legacy-landfill": "over-capacity",
+    "materials-recovery": "overloaded",
+    "north-reservoir": "low-storage",
+    "organics-yard": "poorly-managed",
+    "sewage-works": "polluting-overflow"
+  },
+  "brief": {
+    "goals": [
+      {
+        "direction": "minimum",
+        "id": "diversion",
+        "label": "Reach at least 70% material diversion",
+        "metric": "wasteDiversion",
+        "target": 70
+      },
+      {
+        "direction": "minimum",
+        "id": "canal",
+        "label": "Reach at least 72% canal health",
+        "metric": "canalHealth",
+        "target": 72
+      },
+      {
+        "direction": "maximum",
+        "id": "landfill",
+        "label": "Keep landfill pressure at or below 45%",
+        "metric": "landfillPressure",
+        "target": 45
+      },
+      {
+        "direction": "minimum",
+        "id": "equity",
+        "label": "Reach at least 65% neighborhood support",
+        "metric": "support",
+        "target": 65
+      }
+    ],
+    "headline": "Keep materials in use while protecting the canal and neighborhoods facing the greatest impacts.",
+    "systems": [
+      "waste",
+      "water",
+      "flooding",
+      "housing",
+      "agriculture",
+      "municipal-finance"
+    ]
+  },
+  "focus": "circular-economy",
+  "id": "harbor-loop",
+  "initialSimulation": {
+    "activeProjects": [],
+    "completedProjects": [],
+    "date": "2033-04-01",
+    "day": 0,
+    "flags": {
+      "completed": false,
+      "failed": false,
+      "unread": true
+    },
+    "funds": 18500000,
+    "metrics": {
+      "canalHealth": 39,
+      "floodReadiness": 46,
+      "jobs": 63,
+      "landfillPressure": 84,
+      "support": 51,
+      "wasteDiversion": 28
+    },
+    "speed": 0,
+    "version": 1
+  },
+  "name": "Harbor Loop",
+  "objects": [
+    {
+      "assetFamily": "wastewater-treatment",
+      "description": "An overloaded treatment plant discharges nutrient-rich overflow during heavy rain.",
+      "h": 2,
+      "id": "sewage-works",
+      "kind": "wastewater-treatment",
+      "name": "Harbor Loop Water Reclamation Plant",
+      "w": 2,
+      "x": 12,
+      "y": 11
+    },
+    {
+      "assetFamily": "stormwater-pump-station",
+      "description": "A low-lying pump station protects the central canal district from tidal and rainfall flooding.",
+      "h": 2,
+      "id": "canal-pumps",
+      "kind": "stormwater-pump-station",
+      "name": "Canal Stormwater Pumps",
+      "w": 2,
+      "x": 7,
+      "y": 11
+    },
+    {
+      "assetFamily": "water-storage",
+      "description": "Municipal storage helps during drought and peak demand but begins with little emergency capacity.",
+      "h": 1,
+      "id": "north-reservoir",
+      "kind": "water-storage",
+      "name": "North Harbor Storage",
+      "w": 1,
+      "x": 12,
+      "y": 15
+    },
+    {
+      "assetFamily": "landfill",
+      "description": "The landfill is nearing capacity while methane and leachate controls lag behind.",
+      "h": 2,
+      "id": "legacy-landfill",
+      "kind": "landfill",
+      "name": "Legacy Materials Landfill",
+      "w": 2,
+      "x": 4,
+      "y": 15
+    },
+    {
+      "assetFamily": "recycling-center",
+      "description": "The center sorts municipal paper, metal, glass, and plastics but handles more material than it was designed for.",
+      "h": 2,
+      "id": "materials-recovery",
+      "kind": "recycling-center",
+      "name": "Harbor Materials Recovery Center",
+      "w": 2,
+      "x": 15,
+      "y": 11
+    },
+    {
+      "assetFamily": "compost-facility",
+      "description": "Food and landscape waste can become compost if odor and runoff are controlled.",
+      "h": 2,
+      "id": "organics-yard",
+      "kind": "compost-facility",
+      "name": "Cooperative Organics Yard",
+      "w": 2,
+      "x": 4,
+      "y": 4
+    },
+    {
+      "assetFamily": "hazardous-waste-facility",
+      "description": "Damaged containment threatens workers, soil, and water and requires careful cleanup.",
+      "h": 2,
+      "id": "hazmat-depot",
+      "kind": "hazardous-waste-facility",
+      "name": "Industrial Hazardous Waste Depot",
+      "w": 2,
+      "x": 16,
+      "y": 15
+    },
+    {
+      "assetFamily": "apartment-lowrise",
+      "description": "Residents with lower incomes face flooding, truck traffic, and persistent odors.",
+      "h": 2,
+      "id": "canal-apartments",
+      "kind": "apartment-lowrise",
+      "name": "Canal Court Apartments",
+      "w": 2,
+      "x": 1,
+      "y": 7
+    },
+    {
+      "assetFamily": "detached-home-cottage",
+      "description": "A small residential block sits between the industrial district and canal.",
+      "h": 1,
+      "id": "workers-cottage",
+      "kind": "detached-home-cottage",
+      "name": "Foundry Lane Cottage",
+      "w": 1,
+      "x": 1,
+      "y": 11
+    },
+    {
+      "assetFamily": "main-street-grocery",
+      "description": "The grocery anchors reuse, food rescue, and compost collection programs.",
+      "h": 2,
+      "id": "loop-grocery",
+      "kind": "main-street-grocery",
+      "name": "Loop Cooperative Grocery",
+      "w": 2,
+      "x": 4,
+      "y": 11
+    },
+    {
+      "assetFamily": "office-building",
+      "description": "The city coordinates purchasing, repair grants, and materials exchange programs here.",
+      "h": 2,
+      "id": "circular-office",
+      "kind": "office-building",
+      "name": "Circular Economy Office",
+      "w": 2,
+      "x": 12,
+      "y": 7
+    }
+  ],
+  "placementRules": {
+    "apartment-lowrise": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "compost-facility": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "field",
+        "soil"
+      ]
+    },
+    "detached-home-cottage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "hazardous-waste-facility": {
+      "beside": [
+        "road"
+      ],
+      "clearance": 1,
+      "on": [
+        "concrete"
+      ]
+    },
+    "landfill": {
+      "beside": [
+        "road"
+      ],
+      "clearance": 1,
+      "on": [
+        "soil"
+      ]
+    },
+    "main-street-grocery": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "office-building": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "recycling-center": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "stormwater-pump-station": {
+      "beside": [
+        "road",
+        "water"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "wastewater-treatment": {
+      "beside": [
+        "road"
+      ],
+      "near": [
+        {
+          "distance": 4,
+          "terrain": "water"
+        }
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "water-storage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "concrete"
+      ]
+    }
+  },
+  "regions": [
+    {
+      "cells": [
+        {
+          "x": 9,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 9,
+          "y": 1
+        },
+        {
+          "x": 10,
+          "y": 1
+        },
+        {
+          "x": 9,
+          "y": 2
+        },
+        {
+          "x": 10,
+          "y": 2
+        },
+        {
+          "x": 9,
+          "y": 3
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 9,
+          "y": 4
+        },
+        {
+          "x": 10,
+          "y": 4
+        },
+        {
+          "x": 9,
+          "y": 5
+        },
+        {
+          "x": 10,
+          "y": 5
+        },
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 9,
+          "y": 7
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 9,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 10
+        },
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 9,
+          "y": 11
+        },
+        {
+          "x": 10,
+          "y": 11
+        },
+        {
+          "x": 9,
+          "y": 12
+        },
+        {
+          "x": 10,
+          "y": 12
+        },
+        {
+          "x": 9,
+          "y": 13
+        },
+        {
+          "x": 10,
+          "y": 13
+        },
+        {
+          "x": 9,
+          "y": 14
+        },
+        {
+          "x": 10,
+          "y": 14
+        },
+        {
+          "x": 9,
+          "y": 15
+        },
+        {
+          "x": 10,
+          "y": 15
+        },
+        {
+          "x": 9,
+          "y": 16
+        },
+        {
+          "x": 10,
+          "y": 16
+        },
+        {
+          "x": 9,
+          "y": 17
+        },
+        {
+          "x": 10,
+          "y": 17
+        },
+        {
+          "x": 9,
+          "y": 18
+        },
+        {
+          "x": 10,
+          "y": 18
+        },
+        {
+          "x": 9,
+          "y": 19
+        },
+        {
+          "x": 10,
+          "y": 19
+        }
+      ],
+      "description": "The canal receives stormwater, treatment overflow, and tidal backflow.",
+      "id": "central-canal",
+      "kind": "river",
+      "name": "Central Canal"
+    },
+    {
+      "cells": [
+        {
+          "x": 12,
+          "y": 11
+        },
+        {
+          "x": 13,
+          "y": 11
+        },
+        {
+          "x": 14,
+          "y": 11
+        },
+        {
+          "x": 15,
+          "y": 11
+        },
+        {
+          "x": 16,
+          "y": 11
+        },
+        {
+          "x": 17,
+          "y": 11
+        },
+        {
+          "x": 18,
+          "y": 11
+        },
+        {
+          "x": 19,
+          "y": 11
+        },
+        {
+          "x": 12,
+          "y": 12
+        },
+        {
+          "x": 13,
+          "y": 12
+        },
+        {
+          "x": 14,
+          "y": 12
+        },
+        {
+          "x": 15,
+          "y": 12
+        },
+        {
+          "x": 16,
+          "y": 12
+        },
+        {
+          "x": 17,
+          "y": 12
+        },
+        {
+          "x": 18,
+          "y": 12
+        },
+        {
+          "x": 19,
+          "y": 12
+        },
+        {
+          "x": 12,
+          "y": 13
+        },
+        {
+          "x": 13,
+          "y": 13
+        },
+        {
+          "x": 14,
+          "y": 13
+        },
+        {
+          "x": 15,
+          "y": 13
+        },
+        {
+          "x": 16,
+          "y": 13
+        },
+        {
+          "x": 17,
+          "y": 13
+        },
+        {
+          "x": 18,
+          "y": 13
+        },
+        {
+          "x": 19,
+          "y": 13
+        }
+      ],
+      "description": "Water reclamation and materials recovery facilities sit north of the freight road.",
+      "id": "north-industrial-loop",
+      "kind": "industrial",
+      "name": "North Industrial Loop"
+    },
+    {
+      "cells": [
+        {
+          "x": 12,
+          "y": 15
+        },
+        {
+          "x": 13,
+          "y": 15
+        },
+        {
+          "x": 14,
+          "y": 15
+        },
+        {
+          "x": 15,
+          "y": 15
+        },
+        {
+          "x": 16,
+          "y": 15
+        },
+        {
+          "x": 17,
+          "y": 15
+        },
+        {
+          "x": 18,
+          "y": 15
+        },
+        {
+          "x": 19,
+          "y": 15
+        },
+        {
+          "x": 12,
+          "y": 16
+        },
+        {
+          "x": 13,
+          "y": 16
+        },
+        {
+          "x": 14,
+          "y": 16
+        },
+        {
+          "x": 15,
+          "y": 16
+        },
+        {
+          "x": 16,
+          "y": 16
+        },
+        {
+          "x": 17,
+          "y": 16
+        },
+        {
+          "x": 18,
+          "y": 16
+        },
+        {
+          "x": 19,
+          "y": 16
+        },
+        {
+          "x": 12,
+          "y": 17
+        },
+        {
+          "x": 13,
+          "y": 17
+        },
+        {
+          "x": 14,
+          "y": 17
+        },
+        {
+          "x": 15,
+          "y": 17
+        },
+        {
+          "x": 16,
+          "y": 17
+        },
+        {
+          "x": 17,
+          "y": 17
+        },
+        {
+          "x": 18,
+          "y": 17
+        },
+        {
+          "x": 19,
+          "y": 17
+        },
+        {
+          "x": 12,
+          "y": 18
+        },
+        {
+          "x": 13,
+          "y": 18
+        },
+        {
+          "x": 14,
+          "y": 18
+        },
+        {
+          "x": 15,
+          "y": 18
+        },
+        {
+          "x": 16,
+          "y": 18
+        },
+        {
+          "x": 17,
+          "y": 18
+        },
+        {
+          "x": 18,
+          "y": 18
+        },
+        {
+          "x": 19,
+          "y": 18
+        },
+        {
+          "x": 12,
+          "y": 19
+        },
+        {
+          "x": 13,
+          "y": 19
+        },
+        {
+          "x": 14,
+          "y": 19
+        },
+        {
+          "x": 15,
+          "y": 19
+        },
+        {
+          "x": 16,
+          "y": 19
+        },
+        {
+          "x": 17,
+          "y": 19
+        },
+        {
+          "x": 18,
+          "y": 19
+        },
+        {
+          "x": 19,
+          "y": 19
+        }
+      ],
+      "description": "Water storage and hazardous materials facilities sit south of the freight road.",
+      "id": "south-industrial-loop",
+      "kind": "industrial",
+      "name": "South Industrial Loop"
+    },
+    {
+      "cells": [
+        {
+          "x": 4,
+          "y": 15
+        },
+        {
+          "x": 5,
+          "y": 15
+        },
+        {
+          "x": 6,
+          "y": 15
+        },
+        {
+          "x": 4,
+          "y": 16
+        },
+        {
+          "x": 5,
+          "y": 16
+        },
+        {
+          "x": 6,
+          "y": 16
+        },
+        {
+          "x": 4,
+          "y": 17
+        },
+        {
+          "x": 5,
+          "y": 17
+        },
+        {
+          "x": 6,
+          "y": 17
+        }
+      ],
+      "description": "This land is reserved for landfill stabilization, methane control, and long-term cleanup.",
+      "id": "legacy-disposal-ground",
+      "kind": "remediation",
+      "name": "Legacy Disposal Ground"
+    },
+    {
+      "cells": [
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 7,
+          "y": 1
+        },
+        {
+          "x": 8,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 2
+        },
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "x": 8,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 3
+        },
+        {
+          "x": 8,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 4
+        },
+        {
+          "x": 8,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 7,
+          "y": 5
+        },
+        {
+          "x": 8,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 6
+        },
+        {
+          "x": 5,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 6
+        },
+        {
+          "x": 7,
+          "y": 6
+        },
+        {
+          "x": 8,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 7,
+          "y": 7
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 4,
+          "y": 8
+        },
+        {
+          "x": 5,
+          "y": 8
+        },
+        {
+          "x": 6,
+          "y": 8
+        },
+        {
+          "x": 7,
+          "y": 8
+        },
+        {
+          "x": 8,
+          "y": 8
+        }
+      ],
+      "description": "These fields can use safe, finished compost and support local food programs.",
+      "id": "cooperative-fields",
+      "kind": "agriculture",
+      "name": "Cooperative Fields"
+    },
+    {
+      "cells": [
+        {
+          "x": 7,
+          "y": 15
+        },
+        {
+          "x": 8,
+          "y": 15
+        },
+        {
+          "x": 7,
+          "y": 16
+        },
+        {
+          "x": 8,
+          "y": 16
+        },
+        {
+          "x": 7,
+          "y": 17
+        },
+        {
+          "x": 8,
+          "y": 17
+        },
+        {
+          "x": 7,
+          "y": 18
+        },
+        {
+          "x": 8,
+          "y": 18
+        },
+        {
+          "x": 7,
+          "y": 19
+        },
+        {
+          "x": 8,
+          "y": 19
+        }
+      ],
+      "description": "This floodplain wetland can filter runoff and reduce demand on stormwater pumps.",
+      "id": "south-canal-wetland",
+      "kind": "wetland",
+      "name": "South Canal Wetland"
+    }
+  ],
+  "schemaVersion": 1,
+  "status": "production-player-selectable-with-browser-proof",
+  "terrain": [
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field",
+      "water",
+      "water",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field",
+      "water",
+      "water",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field",
+      "water",
+      "water",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field",
+      "water",
+      "water",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field",
+      "water",
+      "water",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field",
+      "water",
+      "water",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field",
+      "water",
+      "water",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "field",
+      "field",
+      "field",
+      "field",
+      "field",
+      "water",
+      "water",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "water",
+      "water",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "water",
+      "water",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "water",
+      "water",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "soil",
+      "soil",
+      "soil",
+      "wetland",
+      "wetland",
+      "water",
+      "water",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "soil",
+      "soil",
+      "soil",
+      "wetland",
+      "wetland",
+      "water",
+      "water",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "soil",
+      "soil",
+      "soil",
+      "wetland",
+      "wetland",
+      "water",
+      "water",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "wetland",
+      "wetland",
+      "water",
+      "water",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "wetland",
+      "wetland",
+      "water",
+      "water",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete",
+      "concrete"
+    ]
+  ],
+  "world": {
+    "cols": 20,
+    "height": 820,
+    "originX": 720,
+    "originY": 112,
+    "rows": 20,
+    "tileH": 31.9375,
+    "tileW": 56,
+    "width": 1440
+  }
+}

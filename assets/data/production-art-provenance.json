@@ -1,0 +1,5955 @@
+{
+  "schemaVersion": 1,
+  "kind": "earthworks-production-art-provenance",
+  "status": "owner-approved-production-art",
+  "runtimeEnabled": false,
+  "note": "Durable approval, geometry, and checksum evidence retained after the disposable review/art-production workspace was retired. Canonical selection and alignment authority remains assets/data/owner-assignments.json.",
+  "legacyManifests": [
+    {
+      "path": "review/art-production/wave-1/wave-1-approved-production.json",
+      "kind": "earthworks-art-production-approvals",
+      "approvedRecordCount": 57
+    },
+    {
+      "path": "review/art-production/wave-2/wave-2-element-batch-manifest.json",
+      "kind": "earthworks-wave-2-element-batch",
+      "approvedRecordCount": 8
+    },
+    {
+      "path": "review/art-production/wave-2/wave-2-structure-batch-manifest.json",
+      "kind": "earthworks-wave-2-structure-batch",
+      "approvedRecordCount": 14
+    },
+    {
+      "path": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json",
+      "kind": "earthworks-wave-2-terrain-center-variants",
+      "approvedRecordCount": 25
+    },
+    {
+      "path": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json",
+      "kind": "earthworks-wave-2-terrain-remaining",
+      "approvedRecordCount": 20
+    },
+    {
+      "path": "review/art-production/wave-2/wave-2-terrain-soil-water-manifest.json",
+      "kind": "earthworks-wave-2-terrain-soil-water-batch",
+      "approvedRecordCount": 7
+    },
+    {
+      "path": "review/art-production/wave-3/wave-3-structure-derivatives-manifest.json",
+      "kind": "earthworks-wave-3-structure-derivatives",
+      "approvedRecordCount": 4
+    },
+    {
+      "path": "review/art-production/wave-4/wave-4-terrain-manifest.json",
+      "kind": "earthworks-wave-4-river-pavement-concrete",
+      "approvedRecordCount": 14
+    },
+    {
+      "path": "review/art-production/wave-5/wave-5-common-elements-manifest.json",
+      "kind": "earthworks-wave-5-common-elements",
+      "approvedRecordCount": 18
+    },
+    {
+      "path": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json",
+      "kind": "earthworks-wave-6-required-now-derivatives",
+      "approvedRecordCount": 16
+    }
+  ],
+  "records": [
+    {
+      "slotId": "element.conifer-tree.mature-storm-damaged",
+      "familyId": "element.conifer-tree",
+      "state": "mature-storm-damaged",
+      "productionPath": "assets/sprites/vegetation/conifer-tree/mature-storm-damaged.png",
+      "visualVariantId": "pine1",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        151,
+        233
+      ],
+      "anchor": [
+        75,
+        232
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "23bdd9e6ae57ca4cd13716602eaca4bc5651b246ff0ce2b9f1b7ccd79d7a78e2",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.conifer-tree.sapling",
+      "familyId": "element.conifer-tree",
+      "state": "sapling",
+      "productionPath": "assets/sprites/vegetation/conifer-tree/sapling.png",
+      "visualVariantId": "pine1",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        151,
+        233
+      ],
+      "anchor": [
+        75,
+        232
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "3a606401927e2b73e20bcdcd02bd16335127cc8e71b3b60d5055c9a8a4264d3b",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-element-batch-manifest.json"
+    },
+    {
+      "slotId": "element.conifer-tree.young",
+      "familyId": "element.conifer-tree",
+      "state": "young",
+      "productionPath": "assets/sprites/vegetation/conifer-tree/young.png",
+      "visualVariantId": "pine1",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        151,
+        233
+      ],
+      "anchor": [
+        75,
+        232
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "930226bb10769ffd282680e936f99bb683ef83bb75c47905c828c9e7b6c7ef36",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-element-batch-manifest.json"
+    },
+    {
+      "slotId": "element.construction-barriers.cones-barriers",
+      "familyId": "element.construction-barriers",
+      "state": "cones-barriers",
+      "productionPath": "assets/sprites/props/construction-barriers/cones-barriers.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        139,
+        130
+      ],
+      "anchor": [
+        69,
+        129
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "d7391cde060017c3f9ac85d0b40600264b5285305003cc148d704c131ffa74d9",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.construction-barriers.sandbags",
+      "familyId": "element.construction-barriers",
+      "state": "sandbags",
+      "productionPath": "assets/sprites/props/construction-barriers/sandbags.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        139,
+        130
+      ],
+      "anchor": [
+        69,
+        129
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "15bca5c1d0c16e463266915b9053d570deb6871740d33970255ce3e49513e0a1",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.construction-equipment.dump-truck",
+      "familyId": "element.construction-equipment",
+      "state": "dump-truck",
+      "productionPath": "assets/sprites/props/construction-equipment/dump-truck/back.png",
+      "visualVariantId": "default",
+      "direction": "back",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "087a75eed5ea24753f3d1495e376a7552a8826e0da73698cddaebdbf406b2117",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.construction-equipment.dump-truck",
+      "familyId": "element.construction-equipment",
+      "state": "dump-truck",
+      "productionPath": "assets/sprites/props/construction-equipment/dump-truck/front.png",
+      "visualVariantId": "default",
+      "direction": "front",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "6123f4ae7b24ec481397a784b0801e3638d028a54595725dacbc95a5384dc6f5",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.construction-equipment.excavator",
+      "familyId": "element.construction-equipment",
+      "state": "excavator",
+      "productionPath": "assets/sprites/props/construction-equipment/excavator.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "dfb73ad2eee3231d2596494221f114ebdd9397f9469d8fcf4f68f0a36444f081",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.construction-equipment.loader",
+      "familyId": "element.construction-equipment",
+      "state": "loader",
+      "productionPath": "assets/sprites/props/construction-equipment/loader/back.png",
+      "visualVariantId": "default",
+      "direction": "back",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "4b1be9473d396d7dafb4ae5977b9254cff5b99ee52cfeeb3aae80ebb499d5653",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.construction-equipment.loader",
+      "familyId": "element.construction-equipment",
+      "state": "loader",
+      "productionPath": "assets/sprites/props/construction-equipment/loader/front.png",
+      "visualVariantId": "default",
+      "direction": "front",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "7b35ea9a47e66612afba732d35612a3d87f67c4bb0698476c5e0d2fd4021a64a",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.construction-equipment.materials",
+      "familyId": "element.construction-equipment",
+      "state": "materials",
+      "productionPath": "assets/sprites/props/construction-equipment/materials.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "983794debd737ac7265867486aac18c37af58bd955865a78a3412ba6148feefd",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.construction-equipment.pump",
+      "familyId": "element.construction-equipment",
+      "state": "pump",
+      "productionPath": "assets/sprites/props/construction-equipment/pump.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "b6510299f048fca124d4f35c4f53fcd5d89124c8ce647d34451a58a26f6cb244",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.construction-equipment.sandbags",
+      "familyId": "element.construction-equipment",
+      "state": "sandbags",
+      "productionPath": "assets/sprites/props/construction-equipment/sandbags.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        480
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "90038defd9b63dc07bacce872728cdc5161e455e37261f0a453a7ffda049f6b6",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.deciduous-tree.mature-storm-damaged",
+      "familyId": "element.deciduous-tree",
+      "state": "mature-storm-damaged",
+      "productionPath": "assets/sprites/vegetation/deciduous-tree/mature-storm-damaged.png",
+      "visualVariantId": "tree10",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        153,
+        223
+      ],
+      "anchor": [
+        76,
+        222
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "20f25664887d3855751be758fe98923444997f1a27d2cc3cecda5d4a69a78511",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.deciduous-tree.sapling",
+      "familyId": "element.deciduous-tree",
+      "state": "sapling",
+      "productionPath": "assets/sprites/vegetation/deciduous-tree/sapling.png",
+      "visualVariantId": "tree10",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        153,
+        223
+      ],
+      "anchor": [
+        76,
+        222
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "33e8eaaef55b4ea4ee85d75b9d9caa1ea46f3c144054790952ebeabd763a4cdd",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-element-batch-manifest.json"
+    },
+    {
+      "slotId": "element.deciduous-tree.young",
+      "familyId": "element.deciduous-tree",
+      "state": "young",
+      "productionPath": "assets/sprites/vegetation/deciduous-tree/young.png",
+      "visualVariantId": "tree10",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        153,
+        223
+      ],
+      "anchor": [
+        76,
+        222
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "671b49cf2bbb78c930edf92cbc74470dd056740e8c20aa0dfc436ddcf5c8fd4e",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-element-batch-manifest.json"
+    },
+    {
+      "slotId": "element.municipal-truck.tanker",
+      "familyId": "element.municipal-truck",
+      "state": "tanker",
+      "productionPath": "assets/sprites/vehicles/municipal-truck/tanker/back.png",
+      "visualVariantId": "truck-white",
+      "direction": "back",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        374,
+        374
+      ],
+      "anchor": [
+        187,
+        345
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "3eb2f342f74d9dcc1310a572d7fa7b117ad61fdf73dca1b7d5379e6faf649169",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.municipal-truck.tanker",
+      "familyId": "element.municipal-truck",
+      "state": "tanker",
+      "productionPath": "assets/sprites/vehicles/municipal-truck/tanker/front.png",
+      "visualVariantId": "truck-white",
+      "direction": "front",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        374,
+        374
+      ],
+      "anchor": [
+        187,
+        345
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "ef12ad8213089d613a2a37d496f472d3a68d0fe8042216d9fc0b08a53ef7ee68",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.municipal-truck.utility",
+      "familyId": "element.municipal-truck",
+      "state": "utility",
+      "productionPath": "assets/sprites/vehicles/municipal-truck/utility/back.png",
+      "visualVariantId": "truck-white",
+      "direction": "back",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        374,
+        374
+      ],
+      "anchor": [
+        187,
+        345
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "327fd8130a1ac03f1feaa3949bc9521398fd664e181baf217f3c0f300b79074f",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.municipal-truck.utility",
+      "familyId": "element.municipal-truck",
+      "state": "utility",
+      "productionPath": "assets/sprites/vehicles/municipal-truck/utility/front.png",
+      "visualVariantId": "truck-white",
+      "direction": "front",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        374,
+        374
+      ],
+      "anchor": [
+        187,
+        345
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "4fbbe5a8282194ca63b04da5ab7b3af408ba82c5c9328f43960ef37af8457a6b",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.passenger-car.electric",
+      "familyId": "element.passenger-car",
+      "state": "electric",
+      "productionPath": "assets/sprites/vehicles/passenger-car/electric/back.png",
+      "visualVariantId": "cartype1-black",
+      "direction": "back",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        374,
+        374
+      ],
+      "anchor": [
+        187,
+        337
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "833d5ac5bbae8ddc50dac3644c2a5a73f61ff0afcce97e8c61fae883b9901a7b",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.passenger-car.electric",
+      "familyId": "element.passenger-car",
+      "state": "electric",
+      "productionPath": "assets/sprites/vehicles/passenger-car/electric/front.png",
+      "visualVariantId": "cartype1-black",
+      "direction": "front",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        374,
+        374
+      ],
+      "anchor": [
+        187,
+        339
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "0555cb3e6df8574705bab1e56f4c16a9502bfd6ea559ca5daf068f242a0fecf2",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-5/wave-5-common-elements-manifest.json"
+    },
+    {
+      "slotId": "element.tractor.baseline",
+      "familyId": "element.tractor",
+      "state": "baseline",
+      "productionPath": "assets/sprites/vehicles/tractor/baseline/back.png",
+      "visualVariantId": "default",
+      "direction": "back",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        374,
+        374
+      ],
+      "anchor": [
+        187,
+        345
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "575e98ed1c2c6196289dbe6aa9d94ea9cff43da0e3dcd66ce63dd9196a271cf0",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-element-batch-manifest.json"
+    },
+    {
+      "slotId": "element.tractor.baseline",
+      "familyId": "element.tractor",
+      "state": "baseline",
+      "productionPath": "assets/sprites/vehicles/tractor/baseline/front.png",
+      "visualVariantId": "default",
+      "direction": "front",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        374,
+        374
+      ],
+      "anchor": [
+        187,
+        345
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "d64a1e37e852d584b63c9cc62c6b06b176b78d06120fbcec1d929c04a5ed413f",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-element-batch-manifest.json"
+    },
+    {
+      "slotId": "element.tractor.precision-upgraded",
+      "familyId": "element.tractor",
+      "state": "precision-upgraded",
+      "productionPath": "assets/sprites/vehicles/tractor/precision-upgraded/back.png",
+      "visualVariantId": "default",
+      "direction": "back",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        374,
+        374
+      ],
+      "anchor": [
+        187,
+        395
+      ],
+      "offset": [
+        0,
+        -50
+      ],
+      "footprint": null,
+      "sha256": "0733cfbdb5b44d5adb2297716958ae8dd8c47853e488d0ed81f24faca22e25e7",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "element.tractor.precision-upgraded",
+      "familyId": "element.tractor",
+      "state": "precision-upgraded",
+      "productionPath": "assets/sprites/vehicles/tractor/precision-upgraded/front.png",
+      "visualVariantId": "default",
+      "direction": "front",
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        374,
+        374
+      ],
+      "anchor": [
+        187,
+        395
+      ],
+      "offset": [
+        0,
+        -50
+      ],
+      "footprint": null,
+      "sha256": "3a2a26b6b29663270350f24805166f849592ac3a319cfd28ec0411ffb9562a3f",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.apartment-highrise.damaged",
+      "familyId": "structure.apartment-highrise",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/apartment-highrise/damaged.png",
+      "visualVariantId": "1x2-grey",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1280
+      ],
+      "anchor": [
+        384,
+        1123
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "7b51bb7a7aefabfe6a0f8e9beb0db9f24d0a9b918d1e0580216703bbe2492015",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.apartment-highrise.energy-retrofit",
+      "familyId": "structure.apartment-highrise",
+      "state": "energy-retrofit",
+      "productionPath": "assets/sprites/buildings/apartment-highrise/energy-retrofit.png",
+      "visualVariantId": "1x2-grey",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1280
+      ],
+      "anchor": [
+        384,
+        1123
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "4e5b651e176d0d78bc496736fde901a6aecf6dfdcf7d3e3304358b604ff2b903",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.apartment-highrise.neglected",
+      "familyId": "structure.apartment-highrise",
+      "state": "neglected",
+      "productionPath": "assets/sprites/buildings/apartment-highrise/neglected.png",
+      "visualVariantId": "1x2-grey",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1280
+      ],
+      "anchor": [
+        384,
+        1123
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "888133e1c3a85c86363dd7f8f09a3478ab8c87752b39901eb0c4991b2d9112b8",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.apartment-lowrise.damaged",
+      "familyId": "structure.apartment-lowrise",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/apartment-lowrise/damaged.png",
+      "visualVariantId": "1x2-green",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1280
+      ],
+      "anchor": [
+        384,
+        1123
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "3a868dd3700dbfa07a06e6603b8d238efccadbf9b6e81ac49d97fa8cdd5c3e77",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.apartment-lowrise.energy-retrofit",
+      "familyId": "structure.apartment-lowrise",
+      "state": "energy-retrofit",
+      "productionPath": "assets/sprites/buildings/apartment-lowrise/energy-retrofit.png",
+      "visualVariantId": "1x2-green",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1280
+      ],
+      "anchor": [
+        384,
+        1123
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "acdfe5873cbcf2835fed23c9ecfb7e76ce576a11c31e9f5f12fcd22f8bbaa1c7",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.apartment-lowrise.neglected",
+      "familyId": "structure.apartment-lowrise",
+      "state": "neglected",
+      "productionPath": "assets/sprites/buildings/apartment-lowrise/neglected.png",
+      "visualVariantId": "1x2-green",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1280
+      ],
+      "anchor": [
+        384,
+        1123
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "9756e407d1cf170abe7dd9c15acdf2831c27450066df19d3f843e256fc3f7ba0",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.apartment-midrise.damaged",
+      "familyId": "structure.apartment-midrise",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/apartment-midrise/damaged.png",
+      "visualVariantId": "1x2-blue",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1280
+      ],
+      "anchor": [
+        384,
+        1123
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "c660439c71d99ab1f4275f6769af48ecac6ec4ee27310a9a991eab3b8120513e",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.apartment-midrise.energy-retrofit",
+      "familyId": "structure.apartment-midrise",
+      "state": "energy-retrofit",
+      "productionPath": "assets/sprites/buildings/apartment-midrise/energy-retrofit.png",
+      "visualVariantId": "1x2-blue",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1280
+      ],
+      "anchor": [
+        384,
+        1123
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "c7761d259acb0c8322512a8a7794a6428a2ed72a32ba4b306c2806b8a959860c",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.apartment-midrise.neglected",
+      "familyId": "structure.apartment-midrise",
+      "state": "neglected",
+      "productionPath": "assets/sprites/buildings/apartment-midrise/neglected.png",
+      "visualVariantId": "1x2-blue",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1280
+      ],
+      "anchor": [
+        384,
+        1123
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "b012d6ae12e801a1e15918503e2ae30f0fa5f5190167764df0e0a7928d0aeada",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.battery-storage.fault",
+      "familyId": "structure.battery-storage",
+      "state": "fault",
+      "productionPath": "assets/sprites/buildings/battery-storage/fault.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1360
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "36b86c419185a4fa3cdb73710b83ab67996c2f419c70cf812c4a5db47784f99f",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.battery-storage.upgraded",
+      "familyId": "structure.battery-storage",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/battery-storage/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1360
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "b6a831b0d885413f9cb2b4469d681a9b06476c909a61d50926ed145d9f8e14ae",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.coal-steam-plant.active-retrofit",
+      "familyId": "structure.coal-steam-plant",
+      "state": "active-retrofit",
+      "productionPath": "assets/sprites/buildings/coal-steam-plant/active-retrofit.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "anchor": [
+        512,
+        800
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "d7e5d8c7f886da79ac799fa3bd03cabe23742b9632e522707d7b703d608ebb4a",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.coal-steam-plant.offline",
+      "familyId": "structure.coal-steam-plant",
+      "state": "offline",
+      "productionPath": "assets/sprites/buildings/coal-steam-plant/offline.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "anchor": [
+        512,
+        800
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "d391e09c422545837688211c415fa0bbbaca2f08e99d75beb81a78619e3b27b5",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.coal-steam-plant.polluting",
+      "familyId": "structure.coal-steam-plant",
+      "state": "polluting",
+      "productionPath": "assets/sprites/buildings/coal-steam-plant/polluting.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "anchor": [
+        512,
+        800
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "cddd9d33829989cd8e90f3e33947f8fc89a1de75c910c232b2c101f36d5fc860",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.coal-steam-plant.retired-remediated",
+      "familyId": "structure.coal-steam-plant",
+      "state": "retired-remediated",
+      "productionPath": "assets/sprites/buildings/coal-steam-plant/retired-remediated.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "anchor": [
+        512,
+        800
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "e78423f108018197265bb2e777c2d733a1790a9afe7b374ab28716fdcd452a6f",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.community-shelter.baseline",
+      "familyId": "structure.community-shelter",
+      "state": "baseline",
+      "productionPath": "assets/sprites/buildings/community-shelter/baseline.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1408
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "46245c859327be6cbb67e82a1b7f491687defc199b27444f33a35fe81d716448",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.community-shelter.damaged",
+      "familyId": "structure.community-shelter",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/community-shelter/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1408
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "ca909cd76c52aad8b2ee46cb361445ac86584b5c297882128560fa7790df7aee",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.community-shelter.resilient-upgraded",
+      "familyId": "structure.community-shelter",
+      "state": "resilient-upgraded",
+      "productionPath": "assets/sprites/buildings/community-shelter/resilient-upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        525,
+        1411
+      ],
+      "offset": [
+        -13,
+        -3
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "a703ef03af6119ebc5a3f899f364e6b290e52e308d7601e148252b836d6a92f1",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.compost-facility.poorly-managed",
+      "familyId": "structure.compost-facility",
+      "state": "poorly-managed",
+      "productionPath": "assets/sprites/buildings/compost-facility/poorly-managed.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1407
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "0561358cfb6755b7ee8e38ecdd11d5b2a55f11a3e2de67f3c15acc09f0449a7c",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.compost-facility.upgraded",
+      "familyId": "structure.compost-facility",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/compost-facility/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1407
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "bfa9db70fcbfdc41eae6e3c014af4b596dfc188b78029d4325c1b1cb46f1357f",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.detached-home-cottage.energy-retrofit",
+      "familyId": "structure.detached-home-cottage",
+      "state": "energy-retrofit",
+      "productionPath": "assets/sprites/buildings/detached-home-cottage/energy-retrofit.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "da9f2b7ffc80db6e2d2564f9d32d5395f8c56c06b3e3225c6cc6d0b07221e6de",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.detached-home-cottage.flood-damaged",
+      "familyId": "structure.detached-home-cottage",
+      "state": "flood-damaged",
+      "productionPath": "assets/sprites/buildings/detached-home-cottage/flood-damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "46149d98d33d603b966efebf7052bc4f4ca8fee9b30327008d87aa1e4a397b4f",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.detached-home-cottage.neglected",
+      "familyId": "structure.detached-home-cottage",
+      "state": "neglected",
+      "productionPath": "assets/sprites/buildings/detached-home-cottage/neglected.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "1be0203b53f7f3cfdf816b94af31924bc8718f69527c77abf51dd61c36109730",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.detached-home-craftsman.energy-retrofit",
+      "familyId": "structure.detached-home-craftsman",
+      "state": "energy-retrofit",
+      "productionPath": "assets/sprites/buildings/detached-home-craftsman/energy-retrofit.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        841
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "99bc261eff9a330d4ce826b300950b70f0db34eb811604e555723ab529cf8a75",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.detached-home-craftsman.flood-damaged",
+      "familyId": "structure.detached-home-craftsman",
+      "state": "flood-damaged",
+      "productionPath": "assets/sprites/buildings/detached-home-craftsman/flood-damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        841
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "146c3e7078568769c26d9c6333070b7db61fd84a4115f23713d074ccf37f6eea",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.detached-home-craftsman.neglected",
+      "familyId": "structure.detached-home-craftsman",
+      "state": "neglected",
+      "productionPath": "assets/sprites/buildings/detached-home-craftsman/neglected.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        841
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "ad337650e886635fbb94a552e26a6e8d3e6760984eabddf2028243bd17508a5d",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.detached-home-duplex.energy-retrofit",
+      "familyId": "structure.detached-home-duplex",
+      "state": "energy-retrofit",
+      "productionPath": "assets/sprites/buildings/detached-home-duplex/energy-retrofit.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "64e98b57fc64d55fa490f8c4212de5e03ad6a6ee607899700ebff3b1d0a9d309",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.detached-home-duplex.flood-damaged",
+      "familyId": "structure.detached-home-duplex",
+      "state": "flood-damaged",
+      "productionPath": "assets/sprites/buildings/detached-home-duplex/flood-damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "6cc8dbd8aede9d4c77cdfb6804bf96edf35d8a11ccc3761da7256af9940f6067",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.detached-home-duplex.neglected",
+      "familyId": "structure.detached-home-duplex",
+      "state": "neglected",
+      "productionPath": "assets/sprites/buildings/detached-home-duplex/neglected.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "f4b1e5ea7043e48c8ebe712e9bd155cdfb1eb2703bfdeeacf1155e3184765215",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.detached-home-ranch.energy-retrofit",
+      "familyId": "structure.detached-home-ranch",
+      "state": "energy-retrofit",
+      "productionPath": "assets/sprites/buildings/detached-home-ranch/energy-retrofit.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "d65254cfd66399f751a1d91353c28ced20f22c79c6758eaadd91aa80783d0e0b",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.detached-home-ranch.flood-damaged",
+      "familyId": "structure.detached-home-ranch",
+      "state": "flood-damaged",
+      "productionPath": "assets/sprites/buildings/detached-home-ranch/flood-damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "669373ee63e88099adb00386eac7fd4fee30bf699b8cd0083120aaf878411260",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.detached-home-ranch.neglected",
+      "familyId": "structure.detached-home-ranch",
+      "state": "neglected",
+      "productionPath": "assets/sprites/buildings/detached-home-ranch/neglected.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "77e4efbd8ba33dc30056c1e2cd54a7ef192e97cc6b3f1eabdd2b978054df2bfb",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.farmstead.drought-stressed",
+      "familyId": "structure.farmstead",
+      "state": "drought-stressed",
+      "productionPath": "assets/sprites/buildings/farmstead/drought-stressed.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1341
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "2d6d6768110e42331962b538742b728121026326d981d68b87d770f5d7c5cae6",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.farmstead.flood-damaged",
+      "familyId": "structure.farmstead",
+      "state": "flood-damaged",
+      "productionPath": "assets/sprites/buildings/farmstead/flood-damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1341
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "2ee0f97d16a35c7d6cb93635de029f6590faeddc87d8a17dc99bffe1c174d696",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.farmstead.precision-upgraded",
+      "familyId": "structure.farmstead",
+      "state": "precision-upgraded",
+      "productionPath": "assets/sprites/buildings/farmstead/precision-upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1341
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "dc59b44f77193fad1a4722a3f85e88d6f0cd5850403e0d00a0b8902a8417f32b",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.fire-station.damaged",
+      "familyId": "structure.fire-station",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/fire-station/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1107
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "39ad972d309883e52b0e9c1c36198dfb3945c53310f43bcdde58f8eb6e352c4b",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.fire-station.resilient-upgraded",
+      "familyId": "structure.fire-station",
+      "state": "resilient-upgraded",
+      "productionPath": "assets/sprites/buildings/fire-station/resilient-upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1107
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "215cf87365dd1095af947abd51eff53c2df21d56691db4f7a5963a0c41a21b5e",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.geothermal-plant.damaged",
+      "familyId": "structure.geothermal-plant",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/geothermal-plant/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1355
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "ee8f7cf2cdba2367a625464d8ecd9ef0402b147af549742d24b32352faa283bb",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.geothermal-plant.expanded",
+      "familyId": "structure.geothermal-plant",
+      "state": "expanded",
+      "productionPath": "assets/sprites/buildings/geothermal-plant/expanded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1355
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "b9f6f45b3e1ea5106f9d031b30022c33cf30153e892d7526daaf6e6f5b4fdded",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.geothermal-plant.offline",
+      "familyId": "structure.geothermal-plant",
+      "state": "offline",
+      "productionPath": "assets/sprites/buildings/geothermal-plant/offline.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1355
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "6b6e08eb568c69592be964cee3ef62aadabf0e72fbf200ff51082c0ac6b91d9a",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.grain-elevator.damaged",
+      "familyId": "structure.grain-elevator",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/grain-elevator/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1225
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "9fb76d4d051aedc01df5febbe8c60614a885381bbf1da78173f450c25109515d",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.grain-elevator.dust-control-upgrade",
+      "familyId": "structure.grain-elevator",
+      "state": "dust-control-upgrade",
+      "productionPath": "assets/sprites/buildings/grain-elevator/dust-control-upgrade.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1350
+      ],
+      "offset": [
+        0,
+        -125
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "41836d454723dabfe42b2a95aa44466ec33226b40a759483ea34d068385a6d8e",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.greenhouse.damaged",
+      "familyId": "structure.greenhouse",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/greenhouse/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1313
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "0856d1a6e9278e3b71a6c78f2d7a9c84497549775ad8427ebc716cf9aa7d31cd",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.greenhouse.efficient-upgrade",
+      "familyId": "structure.greenhouse",
+      "state": "efficient-upgrade",
+      "productionPath": "assets/sprites/buildings/greenhouse/efficient-upgrade.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1368
+      ],
+      "offset": [
+        0,
+        -55
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "2b9de5002ce7a3ec80959523fe4737e6100dddda53b32741eb13e17392dee66b",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.hazardous-waste-facility.leak-damaged",
+      "familyId": "structure.hazardous-waste-facility",
+      "state": "leak-damaged",
+      "productionPath": "assets/sprites/buildings/hazardous-waste-facility/leak-damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "52b84c06fad34355d8bc8492ce4899dcd1d244ccc18ffcd8cd86962ba122227d",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.hazardous-waste-facility.secured-upgraded",
+      "familyId": "structure.hazardous-waste-facility",
+      "state": "secured-upgraded",
+      "productionPath": "assets/sprites/buildings/hazardous-waste-facility/secured-upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "c577f8cf4affbf386fc8c536b900ded0f79b9e65e054be8580d1609d1b08128d",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.hospital-clinic.damaged",
+      "familyId": "structure.hospital-clinic",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/hospital-clinic/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1111
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "c1455a04ae758a693dcc8fc3eaad82eb52c22f936f14297a33b5edd879365a92",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.hospital-clinic.resilient-upgraded",
+      "familyId": "structure.hospital-clinic",
+      "state": "resilient-upgraded",
+      "productionPath": "assets/sprites/buildings/hospital-clinic/resilient-upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1111
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "29b385c218473eafa42a885f566d08968a3b550a9f72b215fe43ae9d8c83bc20",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.hotel.closed",
+      "familyId": "structure.hotel",
+      "state": "closed",
+      "productionPath": "assets/sprites/buildings/hotel/closed.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1280
+      ],
+      "anchor": [
+        384,
+        1120
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "1aeed25fbac4ef23f58d2b87a7710f1383ae2eb150230f294f345824573b2796",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.hotel.damaged",
+      "familyId": "structure.hotel",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/hotel/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1280
+      ],
+      "anchor": [
+        384,
+        1120
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "d13760cd977e4536b7d5f4007d5740c76caa7a451e66606e7149e0cdb60e126a",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.hotel.resilient-upgrade",
+      "familyId": "structure.hotel",
+      "state": "resilient-upgrade",
+      "productionPath": "assets/sprites/buildings/hotel/resilient-upgrade.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1280
+      ],
+      "anchor": [
+        384,
+        1120
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "1c93a0e7ec9b9f9fd07d847f6f0812604fec0bc98e9041e96a017c865fc193ec",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.hydro-powerhouse.fish-passage-upgraded",
+      "familyId": "structure.hydro-powerhouse",
+      "state": "fish-passage-upgraded",
+      "productionPath": "assets/sprites/buildings/hydro-powerhouse/fish-passage-upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1397
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "60ab1edf3e065bbe8b9393df3e70cfeec5c0ba5a88e9e0f16ce325b6aa95b5c1",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.hydro-powerhouse.offline",
+      "familyId": "structure.hydro-powerhouse",
+      "state": "offline",
+      "productionPath": "assets/sprites/buildings/hydro-powerhouse/offline.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1397
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "15b481b17d0540c1c0f44de9a46219d33884cbee56bb164a211dfb659656d196",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.landfill.baseline-active",
+      "familyId": "structure.landfill",
+      "state": "baseline-active",
+      "productionPath": "assets/sprites/buildings/landfill/baseline-active.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1408
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "b64f2baa6fb5d85b44f19b9cef2bf9e95991ccc31b0b8835d37cce8274cf9eb7",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.landfill.capped",
+      "familyId": "structure.landfill",
+      "state": "capped",
+      "productionPath": "assets/sprites/buildings/landfill/capped.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1408
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "46d291787b9d8e428cd2715f09376e5d99f7904acdadefb586fb121e977451be",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.landfill.over-capacity",
+      "familyId": "structure.landfill",
+      "state": "over-capacity",
+      "productionPath": "assets/sprites/buildings/landfill/over-capacity.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1408
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "2b74264b870a2e4fee06ac6c04e138cd3b7aacc180a06b12173656d0486f7321",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.landfill.remediated",
+      "familyId": "structure.landfill",
+      "state": "remediated",
+      "productionPath": "assets/sprites/buildings/landfill/remediated.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1408
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "db312651854fe2a14dac3e27e5a56f0c76eb6d19da58a3572af57ec829df0a6b",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.main-street-cafe.closed-vacant",
+      "familyId": "structure.main-street-cafe",
+      "state": "closed-vacant",
+      "productionPath": "assets/sprites/buildings/main-street-cafe/closed-vacant.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1024
+      ],
+      "anchor": [
+        384,
+        863
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "a2749599079719ecc6eacdd61d374017f1a75cdb0281684b948594570ab4ebb1",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.main-street-cafe.damaged",
+      "familyId": "structure.main-street-cafe",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/main-street-cafe/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1024
+      ],
+      "anchor": [
+        384,
+        863
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "f081699d2e2cc24ee1361877a716ea0e782bd6e2abbdb1d030a0cb34a3e02f89",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.main-street-cafe.upgraded",
+      "familyId": "structure.main-street-cafe",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/main-street-cafe/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1024
+      ],
+      "anchor": [
+        384,
+        863
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "74290a2ae1128d56696ac05f405ab63deb1e6fc6b4d8f634584ae5e13be74ac8",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.main-street-corner-shop.closed-vacant",
+      "familyId": "structure.main-street-corner-shop",
+      "state": "closed-vacant",
+      "productionPath": "assets/sprites/buildings/main-street-corner-shop/closed-vacant.png",
+      "visualVariantId": "shop-clothing-onefloorroofed",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1024
+      ],
+      "anchor": [
+        384,
+        762
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "c0052f2a1d3f4997d56c064d8620785eb688eb37055c59a38ca0d3e26d02c460",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-3/wave-3-structure-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.main-street-corner-shop.damaged",
+      "familyId": "structure.main-street-corner-shop",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/main-street-corner-shop/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1024
+      ],
+      "anchor": [
+        384,
+        762
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "sha256": "65f52b5163148cac66b932b827725dc006e2d9e26889d2fc71932da29130c3a8",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.main-street-corner-shop.upgraded",
+      "familyId": "structure.main-street-corner-shop",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/main-street-corner-shop/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1024
+      ],
+      "anchor": [
+        384,
+        762
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        1
+      ],
+      "sha256": "08da4a477af95710ec9035c5eca06f0b5e5fdbe34996efffd54e765ef18e2367",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.main-street-grocery.closed-vacant",
+      "familyId": "structure.main-street-grocery",
+      "state": "closed-vacant",
+      "productionPath": "assets/sprites/buildings/main-street-grocery/closed-vacant.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1117
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "d4a07ab8178349fbace6211012fb21ef911850f4b1dfc80a494fdeee160de678",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.main-street-grocery.damaged",
+      "familyId": "structure.main-street-grocery",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/main-street-grocery/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1117
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "ab1d8d02f8a4476e6101bc49e4e4213994987194313f2e4cdc97a261aeac2479",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.main-street-grocery.upgraded",
+      "familyId": "structure.main-street-grocery",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/main-street-grocery/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1117
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "8129726111dac4fbdcdbddffeb5aa5fc9ddcf21b305dadc047df332c4acc538e",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.main-street-row-shop.closed-vacant",
+      "familyId": "structure.main-street-row-shop",
+      "state": "closed-vacant",
+      "productionPath": "assets/sprites/buildings/main-street-row-shop/closed-vacant.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1024
+      ],
+      "anchor": [
+        384,
+        762
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "e4d4821621810b90327e4fcde9abc78c74fd8dad938a0c64c9e4dc32d60489ab",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.main-street-row-shop.damaged",
+      "familyId": "structure.main-street-row-shop",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/main-street-row-shop/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1024
+      ],
+      "anchor": [
+        384,
+        762
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "0db564e648c26820fb41db77a8f52b38c8dc268b5e3b55bfb029f3a91a1220db",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.main-street-row-shop.upgraded",
+      "familyId": "structure.main-street-row-shop",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/main-street-row-shop/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        1024
+      ],
+      "anchor": [
+        384,
+        762
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "551ed6ab9335b86b2e8cfe65fc2633dade72f5d45002f1d6e854737fd75759e2",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.nuclear-station.cooling-safety-upgrade",
+      "familyId": "structure.nuclear-station",
+      "state": "cooling-safety-upgrade",
+      "productionPath": "assets/sprites/buildings/nuclear-station/cooling-safety-upgrade.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1376
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "f5c51d3bb1f175a1eb7e245448a32eafb8ca52a99f7db688765211f1bf8a9273",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.nuclear-station.emergency-shutdown",
+      "familyId": "structure.nuclear-station",
+      "state": "emergency-shutdown",
+      "productionPath": "assets/sprites/buildings/nuclear-station/emergency-shutdown.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1376
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "5cbb6bf268eae29ec6a0a9a46f7ba2cdc26991bc24046e0f2c3625ba0384b1c6",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.nuclear-station.refueling-outage",
+      "familyId": "structure.nuclear-station",
+      "state": "refueling-outage",
+      "productionPath": "assets/sprites/buildings/nuclear-station/refueling-outage.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1376
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "c7e2de56a164baa132008976523663b6299e46acaa370ad6f63efaf1427d07c3",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.office-building.damaged",
+      "familyId": "structure.office-building",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/office-building/damaged.png",
+      "visualVariantId": "2x2-grey",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1378
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "e08f01483aa2bd061104f5521ac2824254e6f31f461f8840d41c00a2b91f627d",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.office-building.efficient-upgrade",
+      "familyId": "structure.office-building",
+      "state": "efficient-upgrade",
+      "productionPath": "assets/sprites/buildings/office-building/efficient-upgrade.png",
+      "visualVariantId": "2x2-grey",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1378
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "9fe25839ef1d65adbf9945b24103bd1d0e3a7f68ac65845b063a2bf1d3aeff48",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.office-building.vacant",
+      "familyId": "structure.office-building",
+      "state": "vacant",
+      "productionPath": "assets/sprites/buildings/office-building/vacant.png",
+      "visualVariantId": "2x2-grey",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1378
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "6b50b4b999adf78b5fe939b1f2fee18f9eaf8895a01743993e4e94bffcf3700f",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.public-market.neglected-closed",
+      "familyId": "structure.public-market",
+      "state": "neglected-closed",
+      "productionPath": "assets/sprites/buildings/public-market/neglected-closed.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1112
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "07becb528cf7fcfebd75c6b04b99938d49bedfffc5696fe749f17cc09a6d62fa",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-3/wave-3-structure-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.public-market.upgraded",
+      "familyId": "structure.public-market",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/public-market/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1112
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "7182ee13dcb69d052e2de16184f329e08262e91800dffe9209ef20fed2dbec29",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.public-works-yard.damaged",
+      "familyId": "structure.public-works-yard",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/public-works-yard/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "anchor": [
+        512,
+        863
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "b2e77bd44cf795c6be11cd2b72119ac23d6f1dbeb5049cfe18a78a8285f227ff",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.public-works-yard.resilient-upgraded",
+      "familyId": "structure.public-works-yard",
+      "state": "resilient-upgraded",
+      "productionPath": "assets/sprites/buildings/public-works-yard/resilient-upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1024
+      ],
+      "anchor": [
+        512,
+        863
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "ff00774df888c156fee60684babf70b3d372f8a14a36884e5ba4f05949c995e2",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.recycling-center.overloaded",
+      "familyId": "structure.recycling-center",
+      "state": "overloaded",
+      "productionPath": "assets/sprites/buildings/recycling-center/overloaded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        768
+      ],
+      "anchor": [
+        384,
+        553
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "a5356645eb1d818aec0406b767389d1c675644809c3bbff6ceed7491bc15c60d",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.recycling-center.upgraded",
+      "familyId": "structure.recycling-center",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/recycling-center/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        768,
+        768
+      ],
+      "anchor": [
+        384,
+        553
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "4f63427c45491012a62d31e195348f5b3bc75c3d5bc62636541c248e51729219",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.residential.energy-retrofit",
+      "familyId": "structure.residential",
+      "state": "energy-retrofit",
+      "productionPath": "assets/sprites/buildings/residential/energy-retrofit.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "c070a33279f794d9e6bd2078c4909d4e5e8053990afda1593b764e48151841bd",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.residential.flooded",
+      "familyId": "structure.residential",
+      "state": "flooded",
+      "productionPath": "assets/sprites/buildings/residential/flooded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "9cb5c91905a6c0754c273e46f04843fc17a6da0dba4abbd799453a8c5e1bfb7c",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.residential.neglected",
+      "familyId": "structure.residential",
+      "state": "neglected",
+      "productionPath": "assets/sprites/buildings/residential/neglected.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "9b6690d05a02b25f6b393bccd5a2fbffe1fe7aa176b11cd2f9030eddddb26746",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-3/wave-3-structure-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.residential.rooftop-solar",
+      "familyId": "structure.residential",
+      "state": "rooftop-solar",
+      "productionPath": "assets/sprites/buildings/residential/rooftop-solar.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        1024
+      ],
+      "anchor": [
+        256,
+        866
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "c841df7b2d0c79755d896bde07b5b1546cf51f3f162ef392b01d090de15404c8",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.school.damaged",
+      "familyId": "structure.school",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/school/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1120
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "255ce8e793649f0eb0427114015492c86ef76e03b38fc97b2110eb1fcfdb05d6",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.school.green-resilient",
+      "familyId": "structure.school",
+      "state": "green-resilient",
+      "productionPath": "assets/sprites/buildings/school/green-resilient.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1120
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "e4ff7255ae4602b447ddc10f4fa8344a9f8f6c1cff8c5d1762e37e52e7208926",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.school.heat-stressed-closed",
+      "familyId": "structure.school",
+      "state": "heat-stressed-closed",
+      "productionPath": "assets/sprites/buildings/school/heat-stressed-closed.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1120
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "921a1cc474390dc828b9c7207675e35965f8f1b86fdfce7678739597681322fa",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-3/wave-3-structure-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.solar-facility.active-construction",
+      "familyId": "structure.solar-facility",
+      "state": "active-construction",
+      "productionPath": "assets/sprites/buildings/solar-facility/active-construction.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        510,
+        1350
+      ],
+      "offset": [
+        2,
+        -42
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "29548b4be867443dd182987116b8189166f742be2d89f26ea718c0256bb2543e",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.solar-facility.damaged-offline",
+      "familyId": "structure.solar-facility",
+      "state": "damaged-offline",
+      "productionPath": "assets/sprites/buildings/solar-facility/damaged-offline.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        510,
+        1350
+      ],
+      "offset": [
+        2,
+        -42
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "1fb0e6384327d31fff73da4ef1b3c7cb1bf44d40e201459ae5b54858a9f70968",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.solar-facility.storage-upgraded",
+      "familyId": "structure.solar-facility",
+      "state": "storage-upgraded",
+      "productionPath": "assets/sprites/buildings/solar-facility/storage-upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        510,
+        1350
+      ],
+      "offset": [
+        2,
+        -42
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "bc5b88a782d496dbddb4f5be0e41bbcb7b39fbbf09aec4f3ee074074accf5db9",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.stormwater-pump-station.offline",
+      "familyId": "structure.stormwater-pump-station",
+      "state": "offline",
+      "productionPath": "assets/sprites/buildings/stormwater-pump-station/offline.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1282
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "1143d835cd31d289d3b6dfa80395a93f9732969ec2c6e67dce32683b6e634716",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.stormwater-pump-station.upgraded",
+      "familyId": "structure.stormwater-pump-station",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/stormwater-pump-station/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1282
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "077e4e1d6205bb10a18fc60d1ad4a96730ca3afbe108b5247e45aab1c525a751",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "structure.substation.baseline",
+      "familyId": "structure.substation",
+      "state": "baseline",
+      "productionPath": "assets/sprites/buildings/substation/baseline.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1408
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "4a760dcab6cf4b5df6b2997722273470a31c118d5e927efb436f5725789b4b15",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.substation.fault-damaged",
+      "familyId": "structure.substation",
+      "state": "fault-damaged",
+      "productionPath": "assets/sprites/buildings/substation/fault-damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1408
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "6f598a6264116e2d60bd5042d3fc3beaf05b4bfc27e2ea253db7fd00e674c4dc",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.substation.upgraded",
+      "familyId": "structure.substation",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/substation/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1408
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "f9cd84ee32e638c8ff73bbb5c301bdd39b3e6abb30800977d3154af2d1c3d6db",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.town-hall.damaged",
+      "familyId": "structure.town-hall",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/town-hall/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1049
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "61522c37148d446fb99a0d0910bea48284d99be060f4b2fc66c8a95a1aeb5d3e",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.town-hall.resilient-upgraded",
+      "familyId": "structure.town-hall",
+      "state": "resilient-upgraded",
+      "productionPath": "assets/sprites/buildings/town-hall/resilient-upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1049
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "96dc1e3fbac2405ac9aa7d420e53f044ed67f8c859c46f231fb840571781817f",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.transit-station.clean-mobility-upgraded",
+      "familyId": "structure.transit-station",
+      "state": "clean-mobility-upgraded",
+      "productionPath": "assets/sprites/buildings/transit-station/clean-mobility-upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1121
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "fbb13ec12750a3ea5231655f33468d5498bba63ed6f13568a1150e08b3023e37",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.transit-station.damaged",
+      "familyId": "structure.transit-station",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/transit-station/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1121
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "8177d2a108dbe30c3a56b4e564d118f933b058eb30a7ae6a77c66b50c4b6d002",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.transmission-tower.damaged",
+      "familyId": "structure.transmission-tower",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/transmission-tower/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        200,
+        576
+      ],
+      "anchor": [
+        100,
+        575
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "96bff94c818f4523aace0b4329d55ecbd192a4cbf7ecb84499654b67ca29a4ac",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.wastewater-treatment.offline",
+      "familyId": "structure.wastewater-treatment",
+      "state": "offline",
+      "productionPath": "assets/sprites/buildings/wastewater-treatment/offline.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1091
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "2967f4671368aaba1469547367954c11ca363d486b38bdd4e44b687d73980479",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.wastewater-treatment.polluting-overflow",
+      "familyId": "structure.wastewater-treatment",
+      "state": "polluting-overflow",
+      "productionPath": "assets/sprites/buildings/wastewater-treatment/polluting-overflow.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1091
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "a7bb40e51061676a0dcced288cff35a85f7412bde7a254d545728e6c3a8d7e64",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.wastewater-treatment.upgraded",
+      "familyId": "structure.wastewater-treatment",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/wastewater-treatment/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1280
+      ],
+      "anchor": [
+        512,
+        1091
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "7e5d8a66c0137a7bd85a12aa2423528b861bd05ff6c9b24fd53a72b13172bea1",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.water-storage.damaged",
+      "familyId": "structure.water-storage",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/water-storage/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        267,
+        567
+      ],
+      "anchor": [
+        133,
+        566
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "0554af6661cfeebd3515a6af4f87f60cc28380d792e43b23210c87bd3a79f8e7",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.water-storage.low-storage",
+      "familyId": "structure.water-storage",
+      "state": "low-storage",
+      "productionPath": "assets/sprites/buildings/water-storage/low-storage.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        267,
+        567
+      ],
+      "anchor": [
+        133,
+        566
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "bc27305ee001722f468a575e6b5418f810585641cda0d307f6c72ee617684690",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.water-storage.upgraded",
+      "familyId": "structure.water-storage",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/water-storage/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        267,
+        567
+      ],
+      "anchor": [
+        133,
+        566
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "6e605eae7690e0e24005df7318e49842832ec18601669e623c66a6b417cdd572",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-1/wave-1-approved-production.json"
+    },
+    {
+      "slotId": "structure.waterfront-mill.degraded",
+      "familyId": "structure.waterfront-mill",
+      "state": "degraded",
+      "productionPath": "assets/sprites/buildings/waterfront-mill/degraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1375
+      ],
+      "offset": [
+        0,
+        -65
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "9ae77dd7f3737b76630a9684b0e728babf63837a5179bf1aa940890d6f83ef9d",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.waterfront-mill.flooded-closed",
+      "familyId": "structure.waterfront-mill",
+      "state": "flooded-closed",
+      "productionPath": "assets/sprites/buildings/waterfront-mill/flooded-closed.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1375
+      ],
+      "offset": [
+        0,
+        -65
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "9176e017f43b7024d1191639f4366946c58940cfee46299c0bdec7d9907ef22b",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.waterfront-mill.restored",
+      "familyId": "structure.waterfront-mill",
+      "state": "restored",
+      "productionPath": "assets/sprites/buildings/waterfront-mill/restored.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1375
+      ],
+      "offset": [
+        0,
+        -65
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "34deba472db283339fd418f9c3e6af2b0aa5fda5b5f59f5c4f175bc23a40c5de",
+      "approved": true,
+      "approvedAt": "2026-08-09",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "reviewBasis": "Owner-approved final artwork; exact baseline canvas and anchor retained."
+    },
+    {
+      "slotId": "structure.waterworks.baseline",
+      "familyId": "structure.waterworks",
+      "state": "baseline",
+      "productionPath": "assets/sprites/buildings/waterworks/baseline.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1408
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "543f67fe860f12f95ba13214542012a29073dafaf5678eb86293e89b9f91bb20",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.waterworks.upgraded",
+      "familyId": "structure.waterworks",
+      "state": "upgraded",
+      "productionPath": "assets/sprites/buildings/waterworks/upgraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        1024,
+        1536
+      ],
+      "anchor": [
+        512,
+        1408
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        2,
+        2
+      ],
+      "sha256": "4110ef5cb0480e0efd64c9dadaa8f27f971491e49d2ff435f0a5926aabc76b18",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "structure.wind-turbine.damaged",
+      "familyId": "structure.wind-turbine",
+      "state": "damaged",
+      "productionPath": "assets/sprites/buildings/wind-turbine/damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        140,
+        342
+      ],
+      "anchor": [
+        91,
+        341
+      ],
+      "offset": [
+        0,
+        -100
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "3773e254e2103090eb3e015939bf493754676a93946aa1ec071ca710075f1f5e",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-structure-batch-manifest.json"
+    },
+    {
+      "slotId": "terrain.concrete.baseline",
+      "familyId": "terrain.concrete",
+      "state": "baseline",
+      "productionPath": "assets/sprites/terrain/concrete/terrain_concrete_baseline.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "5fc84faf2f233d790c0b91f01f6a64d95469c5f8084bb9e8cdd821b725bc6fb9",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.concrete.cracked",
+      "familyId": "terrain.concrete",
+      "state": "cracked",
+      "productionPath": "assets/sprites/terrain/concrete/terrain_concrete_cracked.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "b2ad7be37d3aa9f3486ef98806fa55689d83ec33d46e1067795747cbd3b10180",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.concrete.flooded",
+      "familyId": "terrain.concrete",
+      "state": "flooded",
+      "productionPath": "assets/sprites/terrain/concrete/terrain_concrete_flooded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "6515e2bfbb7beb5a2800c59d05b3a766d67636c5f4cbef86a53d84884430f05b",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.concrete.permeable",
+      "familyId": "terrain.concrete",
+      "state": "permeable",
+      "productionPath": "assets/sprites/terrain/concrete/terrain_concrete_permeable.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "882929891972834fbe9b4d2ca25514850ace9acf616fae2cc8fe53a506b6809e",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.concrete.repaired",
+      "familyId": "terrain.concrete",
+      "state": "repaired",
+      "productionPath": "assets/sprites/terrain/concrete/terrain_concrete_repaired.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "b12cf046e6c53027c0d8b6b805819914fdab34d57520fb095353f3a250903613",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.field.drought",
+      "familyId": "terrain.field",
+      "state": "drought",
+      "productionPath": "assets/sprites/terrain/field/terrain_field_drought.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "5bd231ad3612e2418091a6eac2c46b9cddd3df46da485d83110163615a4f0d1c",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "terrain.field.flooded",
+      "familyId": "terrain.field",
+      "state": "flooded",
+      "productionPath": "assets/sprites/terrain/field/terrain_field_flooded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "136e52eebf88abbab6f2d16b9b0fc551d4fe46caf08138ed79cc27c2afeb9df3",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-6/wave-6-required-now-derivatives-manifest.json"
+    },
+    {
+      "slotId": "terrain.forest-ground.burned",
+      "familyId": "terrain.forest-ground",
+      "state": "burned",
+      "productionPath": "assets/sprites/terrain/forest-ground/terrain_forest_ground_burned.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "62bb58d5b02f0db1b594b3132863dd6116393b9f6f91aec0c30358f11ea6beba",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.forest-ground.damaged",
+      "familyId": "terrain.forest-ground",
+      "state": "damaged",
+      "productionPath": "assets/sprites/terrain/forest-ground/terrain_forest_ground_damaged.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "c69072fe18bdcdceb2cb1fb75abd1945fdf63cf588047110aa3b95df84e9bde7",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.forest-ground.dense",
+      "familyId": "terrain.forest-ground",
+      "state": "dense",
+      "productionPath": "assets/sprites/terrain/forest-ground/terrain_forest_ground_dense.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "6aceaa21e405945048127606e0e967d3475141c91f8036d570a6f90c8c752bcb",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.forest-ground.healthy",
+      "familyId": "terrain.forest-ground",
+      "state": "healthy",
+      "productionPath": "assets/sprites/terrain/forest-ground/terrain_forest_ground_healthy.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "314912a91176f38df8c64ff6a761c1d059a0fe5e5f2408546cb7c5f56adc91c6",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.forest-ground.regrowing",
+      "familyId": "terrain.forest-ground",
+      "state": "regrowing",
+      "productionPath": "assets/sprites/terrain/forest-ground/terrain_forest_ground_regrowing.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "e043d6c383a8946a81f2559d5e9876256d4d8dbcbdfbcea27c3361e08091e49f",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.forest-ground.sparse",
+      "familyId": "terrain.forest-ground",
+      "state": "sparse",
+      "productionPath": "assets/sprites/terrain/forest-ground/terrain_forest_ground_sparse.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "d315bab657593a933b2e2c136330c8238fa69b0d8ecb04cd346ef3b3b91ed6b5",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.pavement.cracked",
+      "familyId": "terrain.pavement",
+      "state": "cracked",
+      "productionPath": "assets/sprites/terrain/pavement/terrain_pavement_cracked.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "ba8f09db71437dda88bf443fd47ac70edbae0b2b31a34dbf1819d301bd0b39c5",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.pavement.flooded",
+      "familyId": "terrain.pavement",
+      "state": "flooded",
+      "productionPath": "assets/sprites/terrain/pavement/terrain_pavement_flooded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "913e22a7911c5d92c4f8a1f2d308dc1f1f8e943c565d8d9d9a45a849f839a159",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.pavement.permeable",
+      "familyId": "terrain.pavement",
+      "state": "permeable",
+      "productionPath": "assets/sprites/terrain/pavement/terrain_pavement_permeable.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "bfd7ef289f0fdc20b592192f514061027cea352dc4c7d6d3a026865697e7d015",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.pavement.repaired",
+      "familyId": "terrain.pavement",
+      "state": "repaired",
+      "productionPath": "assets/sprites/terrain/pavement/terrain_pavement_repaired.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "749695cab92e0f8329fe3a3a1f659924938969c8952ef60c4e910f2c20425463",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.river.algae",
+      "familyId": "terrain.river",
+      "state": "algae",
+      "productionPath": "assets/sprites/terrain/river/terrain_river_algae.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "ec4428e0c9469b33dbea1c6b983ddd0dfd45131d52d45bb456fdb5c35d0bf3f5",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.river.clean",
+      "familyId": "terrain.river",
+      "state": "clean",
+      "productionPath": "assets/sprites/terrain/river/terrain_river_clean.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "3083ab4537bfd15cd06e3b9949cdf5ddf384962fb7a2bebe0d7f352b8053e599",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.river.flooded",
+      "familyId": "terrain.river",
+      "state": "flooded",
+      "productionPath": "assets/sprites/terrain/river/terrain_river_flooded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "ba7a183ec83e19e2f8bbe65c170ce87b8fbe3807526f0563aa906189639ddc52",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.river.low-water",
+      "familyId": "terrain.river",
+      "state": "low-water",
+      "productionPath": "assets/sprites/terrain/river/terrain_river_low_water.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "e04751dc5fd4f8617b3aaad357d78efed811a330da231f5474bdba5b37b74f3d",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.river.polluted",
+      "familyId": "terrain.river",
+      "state": "polluted",
+      "productionPath": "assets/sprites/terrain/river/terrain_river_polluted.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "22668781940826b57cfe2b5de1223fce310455c7c43afdb2d65f6a853235642c",
+      "approved": true,
+      "approvedAt": "2026-08-08",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-4/wave-4-terrain-manifest.json"
+    },
+    {
+      "slotId": "terrain.road.cracked",
+      "familyId": "terrain.road",
+      "state": "cracked",
+      "productionPath": "assets/sprites/terrain/road/terrain_road_cracked.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "f6afeabfbce57c73e543e89a06aadaafb1841ef5a270aaef14f1a31154d73388",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.road.flooded",
+      "familyId": "terrain.road",
+      "state": "flooded",
+      "productionPath": "assets/sprites/terrain/road/terrain_road_flooded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "29764543d2ca29b70d105d0afd678836e51b8b24cca139028f85430a8b3da8bf",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.road.green-street",
+      "familyId": "terrain.road",
+      "state": "green-street",
+      "productionPath": "assets/sprites/terrain/road/terrain_road_green_street.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "7175027160cb938cd32b90952ce3af922c217ec6c41ef85c6d2fd0adfc737dcb",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.road.permeable",
+      "familyId": "terrain.road",
+      "state": "permeable",
+      "productionPath": "assets/sprites/terrain/road/terrain_road_permeable.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "715e99009127d2b93e8f4882104258c7755bc04fbb9743c08ff568645d1f3a06",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.road.repaired",
+      "familyId": "terrain.road",
+      "state": "repaired",
+      "productionPath": "assets/sprites/terrain/road/terrain_road_repaired.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "bab4fc1031c205e0e3bc6a470533036cf02dce2863dfa687aed1a7f3573178a5",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.shore.armored",
+      "familyId": "terrain.shore",
+      "state": "armored",
+      "productionPath": "assets/sprites/terrain/shore/terrain_shore_armored.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "7ff77a3220c7b84bae3806258ae24bf197e1968b848833183009b498039ca50b",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.shore.beach",
+      "familyId": "terrain.shore",
+      "state": "beach",
+      "productionPath": "assets/sprites/terrain/shore/terrain_shore_beach.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "89e34c6d6fa26481424ced0e436ffaa2daeb8a971713443e2016a51c1280294c",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.shore.eroded",
+      "familyId": "terrain.shore",
+      "state": "eroded",
+      "productionPath": "assets/sprites/terrain/shore/terrain_shore_eroded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "898b38780ab2391e4e5a5488adc9d39243dd5018a5d87bce2de4610aa0f82a8e",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.shore.living-shore-restored",
+      "familyId": "terrain.shore",
+      "state": "living-shore-restored",
+      "productionPath": "assets/sprites/terrain/shore/terrain_shore_living_shore_restored.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "7ecee40967baf0804d0817c7a2a1b486697796c7dde38702789e4951c190bf9a",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.shore.rocky",
+      "familyId": "terrain.shore",
+      "state": "rocky",
+      "productionPath": "assets/sprites/terrain/shore/terrain_shore_rocky.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "106e87f72be75dee8377a88d8bc1e35bef299e00cc0837b0c5f8c563f2679ece",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.soil.contaminated",
+      "familyId": "terrain.soil",
+      "state": "contaminated",
+      "productionPath": "assets/sprites/terrain/soil/contaminated/center-v1.png",
+      "visualVariantId": "center-v1",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "9fa7eace1324cb0f632738f4e8e6c8403dfe3be82e91c07f7110aa2a4bb4c377",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.soil.contaminated",
+      "familyId": "terrain.soil",
+      "state": "contaminated",
+      "productionPath": "assets/sprites/terrain/soil/contaminated/center-v2.png",
+      "visualVariantId": "center-v2",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "635c8c6720a053f3a65908153ab3ffb72c88073550ed45d208ebf36dcc23bd1f",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.soil.contaminated",
+      "familyId": "terrain.soil",
+      "state": "contaminated",
+      "productionPath": "assets/sprites/terrain/soil/contaminated/center-v3.png",
+      "visualVariantId": "center-v3",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "ea169fb1b29608a8e497484941d442e76dd228dd91c47bb5f940114b460974bc",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.soil.contaminated",
+      "familyId": "terrain.soil",
+      "state": "contaminated",
+      "productionPath": "assets/sprites/terrain/soil/contaminated/center-v4.png",
+      "visualVariantId": "center-v4",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "d06e70cc91bfd133c3838c3647ef13cb0ae91fb401a7709dca3205b404bb0a39",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.soil.excavated",
+      "familyId": "terrain.soil",
+      "state": "excavated",
+      "productionPath": "assets/sprites/terrain/soil/excavated/center-v1.png",
+      "visualVariantId": "center-v1",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "16a59db3cb07219d6bc85d073994f294701c22ddcf9740151515655809a91ecd",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.soil.excavated",
+      "familyId": "terrain.soil",
+      "state": "excavated",
+      "productionPath": "assets/sprites/terrain/soil/excavated/center-v2.png",
+      "visualVariantId": "center-v2",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "cf1ff7ac9be844b203a7fa1192e97865903715f4f6f9c7e3ed55d4b10598530e",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.soil.excavated",
+      "familyId": "terrain.soil",
+      "state": "excavated",
+      "productionPath": "assets/sprites/terrain/soil/excavated/center-v3.png",
+      "visualVariantId": "center-v3",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "122e3e4809ccd94423067416bd8037750f55971dfc8a7933428dc0212a6794b6",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.soil.excavated",
+      "familyId": "terrain.soil",
+      "state": "excavated",
+      "productionPath": "assets/sprites/terrain/soil/excavated/center-v4.png",
+      "visualVariantId": "center-v4",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "bd6b440d8dc08dba3e49e60b477f30acf5f4fc958da1789a10ebf85d17779337",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.soil.remediated",
+      "familyId": "terrain.soil",
+      "state": "remediated",
+      "productionPath": "assets/sprites/terrain/soil/remediated/center-v1.png",
+      "visualVariantId": "center-v1",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "040c800fda8e55aec9235d9fedc71b0d11bbff5a1373c0c09f2e492aab8d0f44",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.soil.remediated",
+      "familyId": "terrain.soil",
+      "state": "remediated",
+      "productionPath": "assets/sprites/terrain/soil/remediated/center-v2.png",
+      "visualVariantId": "center-v2",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "14feb4de0f7ed81a226e628eb5d7e3a208862c03bb22270704c94c36731a238b",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.soil.remediated",
+      "familyId": "terrain.soil",
+      "state": "remediated",
+      "productionPath": "assets/sprites/terrain/soil/remediated/center-v3.png",
+      "visualVariantId": "center-v3",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "ad595491d7cc364aa29f70c638863122637de65ffb828c7c113aa5d9f752f2f8",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.soil.remediated",
+      "familyId": "terrain.soil",
+      "state": "remediated",
+      "productionPath": "assets/sprites/terrain/soil/remediated/center-v4.png",
+      "visualVariantId": "center-v4",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "3d4e451a5425b1c63f098633288c1c28a24f1ff81e75daaf7ec085a7c7493fae",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.algae",
+      "familyId": "terrain.water",
+      "state": "algae",
+      "productionPath": "assets/sprites/terrain/water/algae/center-v1.png",
+      "visualVariantId": "center-v1",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "9834f458623cbbf86a20f79fbb6cf38782eec494e0e0d6fabe4c4f075562b7f8",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.algae",
+      "familyId": "terrain.water",
+      "state": "algae",
+      "productionPath": "assets/sprites/terrain/water/algae/center-v2.png",
+      "visualVariantId": "center-v2",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "be372d7f43a56e33194f5ade90b497b3e0035b4f66e9be05629ff99660c58bbc",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.algae",
+      "familyId": "terrain.water",
+      "state": "algae",
+      "productionPath": "assets/sprites/terrain/water/algae/center-v3.png",
+      "visualVariantId": "center-v3",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "f565d913f86c6f51021ecc98b57c64bf5df1a30ba400ff5a53a1517a64a07289",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.algae",
+      "familyId": "terrain.water",
+      "state": "algae",
+      "productionPath": "assets/sprites/terrain/water/algae/center-v4.png",
+      "visualVariantId": "center-v4",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "3291fe8077b5cad9ebd1468cc2aa758a6e3398d87e31306ab92dd2d4e9a0cb10",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.flooded",
+      "familyId": "terrain.water",
+      "state": "flooded",
+      "productionPath": "assets/sprites/terrain/water/flooded/center-v1.png",
+      "visualVariantId": "center-v1",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "e87b8f9f751ccdb5f7584369dd30aac599f2a0e5279f98e53ccc1d250a0149bd",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.low-water",
+      "familyId": "terrain.water",
+      "state": "low-water",
+      "productionPath": "assets/sprites/terrain/water/low-water/center-v1.png",
+      "visualVariantId": "center-v1",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "ad50d1cb8e48d188bd3b2a8a70ad6d6e571c00754b0a2868e7cfb60d46917a60",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.low-water",
+      "familyId": "terrain.water",
+      "state": "low-water",
+      "productionPath": "assets/sprites/terrain/water/low-water/center-v2.png",
+      "visualVariantId": "center-v2",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "a9232f47631e4efcb06a0a7a32dcd2d38109bfe3108ddc5b0db63008d151ea57",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.low-water",
+      "familyId": "terrain.water",
+      "state": "low-water",
+      "productionPath": "assets/sprites/terrain/water/low-water/center-v3.png",
+      "visualVariantId": "center-v3",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "c9f85a38c900bbb46ffaf1c7db6c855fa2d4b3c262a4c1ad6ab022f08701c7bf",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.low-water",
+      "familyId": "terrain.water",
+      "state": "low-water",
+      "productionPath": "assets/sprites/terrain/water/low-water/center-v4.png",
+      "visualVariantId": "center-v4",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "75e508a77a15119bb171b7743f1226dd758e923bcf1013782e4f34f67da29ff6",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.polluted",
+      "familyId": "terrain.water",
+      "state": "polluted",
+      "productionPath": "assets/sprites/terrain/water/polluted/center-v1.png",
+      "visualVariantId": "center-v1",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "8d617218bc68a7894156c671e42a86c77572829f88a03dbfdf82a34634735a5e",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.polluted",
+      "familyId": "terrain.water",
+      "state": "polluted",
+      "productionPath": "assets/sprites/terrain/water/polluted/center-v2.png",
+      "visualVariantId": "center-v2",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "ffeea63bbe7331e81f94fb0a86a843ea4a9010338f99e6a5f6341a925efc5fe3",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.polluted",
+      "familyId": "terrain.water",
+      "state": "polluted",
+      "productionPath": "assets/sprites/terrain/water/polluted/center-v3.png",
+      "visualVariantId": "center-v3",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "759d271bd9d68ecd82ecbbda69e1993e523b58f54d6b3fd713a9b1499859f236",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.water.polluted",
+      "familyId": "terrain.water",
+      "state": "polluted",
+      "productionPath": "assets/sprites/terrain/water/polluted/center-v4.png",
+      "visualVariantId": "center-v4",
+      "direction": null,
+      "assetRole": "center",
+      "topologyClass": "center",
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": null,
+      "sha256": "16733d2bea7e660834abc9165c73ee9dcaba012de540d6a29f1a30fdb5f439ff",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-center-variants-manifest.json"
+    },
+    {
+      "slotId": "terrain.wetland.degraded",
+      "familyId": "terrain.wetland",
+      "state": "degraded",
+      "productionPath": "assets/sprites/terrain/wetland/terrain_wetland_degraded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "048ccb22df072e490f6d7143e2adafc1959b67408c5955ade85d04c200c12b56",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.wetland.drought",
+      "familyId": "terrain.wetland",
+      "state": "drought",
+      "productionPath": "assets/sprites/terrain/wetland/terrain_wetland_drought.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "4d56b033ed161f3756d9bb37f1454bf783ca702d5e465c6f04faa9b217249346",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.wetland.flooded",
+      "familyId": "terrain.wetland",
+      "state": "flooded",
+      "productionPath": "assets/sprites/terrain/wetland/terrain_wetland_flooded.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "7ca0ba085d94281ce228016c2a211532d7fb0b83d288bf4cbca1343391d4c50f",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    },
+    {
+      "slotId": "terrain.wetland.restored",
+      "familyId": "terrain.wetland",
+      "state": "restored",
+      "productionPath": "assets/sprites/terrain/wetland/terrain_wetland_restored.png",
+      "visualVariantId": "default",
+      "direction": null,
+      "assetRole": "primary",
+      "topologyClass": null,
+      "canvas": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        362
+      ],
+      "offset": [
+        0,
+        0
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "sha256": "acfd7dff3b350eff958ab07cd4946ee3fe8c9ca29bd6c1774c51872e4fb858e6",
+      "approved": true,
+      "approvedAt": "2026-08-03",
+      "approvalSource": "assets/data/production-art-provenance.json",
+      "legacyApprovalSource": "review/art-production/wave-2/wave-2-terrain-remaining-manifest.json"
+    }
+  ]
+}

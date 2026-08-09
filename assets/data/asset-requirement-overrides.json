@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "earthworks-asset-requirement-policy",
+  "status": "human-owned-requirement-tiers",
+  "notes": "Requirement tiers reconcile the manifest-derived slot list with audit evidence. Keys are family need ids (structure.x / element.x / terrain.x) or full slot ids (…​.state); slot entries override family entries. Tiers: required-now, supported-future, optional, candidate-for-removal, removed, broken-linkage. Slots with no entry default from audit evidence (proven → required-now; manifest-only/no-evidence → supported-future; broken → broken-linkage). ownerDecision is 'proposed' until the owner flips it to 'owner-approved' — proposed entries are visible in the gallery as proposals, and nothing is removed automatically.",
+  "entries": {
+    "structure.main-street-corner-shop": {
+      "tier": "candidate-for-removal",
+      "reason": "Only family in the repository with zero references anywhere: no scenario placement, no runtime code, no gameplay record, no test.",
+      "evidenceSummary": "audit 2026-07-24: no-current-evidence on all four slots (baseline, closed-vacant, damaged, upgraded)",
+      "ownerDecision": "proposed",
+      "decidedAt": "2026-07-24"
+    },
+    "element.emissions-effect.baseline": {
+      "tier": "candidate-for-removal",
+      "reason": "The motion-overlay system requests specific effect states (gray-smoke, black-smoke, white-steam, dust); a 'baseline' emissions sprite has no meaning and no consumer.",
+      "evidenceSummary": "audit 2026-07-24: manifest-only; src/motion-overlays.js keys cover only concrete effect states",
+      "ownerDecision": "proposed",
+      "decidedAt": "2026-07-24"
+    },
+    "element.construction-equipment": {
+      "tier": "supported-future",
+      "reason": "Construction-equipment visual states (sandbags, excavator, loader, pump, …) are named by gameplay archetype visual-state lists but no runtime path or scenario currently displays them. Kept as supported future work pending owner review of flood-protection/construction mechanics.",
+      "evidenceSummary": "audit 2026-07-24: manifest-only across all 9 states; gameplay archetype references only",
+      "ownerDecision": "proposed",
+      "decidedAt": "2026-07-24"
+    },
+    "element.construction-barriers": {
+      "tier": "supported-future",
+      "reason": "Barrier variant states (cones-barriers, materials, sandbags, temporary-fence) have gameplay-archetype references but no current runtime path. The baseline barrier is required now (see slot entry).",
+      "evidenceSummary": "audit 2026-07-24: manifest-only on non-baseline states",
+      "ownerDecision": "proposed",
+      "decidedAt": "2026-07-24"
+    },
+    "element.construction-barriers.baseline": {
+      "tier": "required-now",
+      "reason": "src/renderer.js requests the key 'construction-barrier-baseline' for active project sites.",
+      "evidenceSummary": "audit 2026-07-24: direct-runtime-required (src/renderer.js:134)",
+      "ownerDecision": "proposed",
+      "decidedAt": "2026-07-24"
+    },
+    "element.passenger-car.blue": {
+      "tier": "candidate-for-removal",
+      "reason": "Car colors are visual variants, not gameplay states; the directional variant pool on baseline replaces per-color states.",
+      "evidenceSummary": "audit 2026-07-24: redundant-or-consolidatable → keep-but-merge",
+      "ownerDecision": "proposed",
+      "decidedAt": "2026-07-24"
+    },
+    "element.passenger-car.red": {
+      "tier": "candidate-for-removal",
+      "reason": "Car colors are visual variants, not gameplay states; the directional variant pool on baseline replaces per-color states.",
+      "evidenceSummary": "audit 2026-07-24: redundant-or-consolidatable → keep-but-merge",
+      "ownerDecision": "proposed",
+      "decidedAt": "2026-07-24"
+    },
+    "element.passenger-car.white": {
+      "tier": "candidate-for-removal",
+      "reason": "Car colors are visual variants, not gameplay states; the directional variant pool on baseline replaces per-color states.",
+      "evidenceSummary": "audit 2026-07-24: redundant-or-consolidatable → keep-but-merge",
+      "ownerDecision": "proposed",
+      "decidedAt": "2026-07-24"
+    },
+    "element.passenger-car.yellow": {
+      "tier": "candidate-for-removal",
+      "reason": "Car colors are visual variants, not gameplay states; the directional variant pool on baseline replaces per-color states.",
+      "evidenceSummary": "audit 2026-07-24: redundant-or-consolidatable → keep-but-merge",
+      "ownerDecision": "proposed",
+      "decidedAt": "2026-07-24"
+    }
+  }
+}

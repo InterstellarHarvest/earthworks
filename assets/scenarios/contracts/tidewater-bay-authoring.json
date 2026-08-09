@@ -1,0 +1,1804 @@
+{
+  "assetStateOverrides": {
+    "bay-apartments": "damaged",
+    "bay-clinic": "damaged",
+    "bay-reuse-plant": "polluting-overflow",
+    "bay-wind": "offline",
+    "coastal-tower": "damaged",
+    "coastal-works": "damaged",
+    "east-storage": "low-storage",
+    "fisher-cottage": "flood-damaged",
+    "harbor-grocery": "closed-vacant",
+    "harbor-shelter": "damaged",
+    "legacy-hazmat": "leak-damaged",
+    "marsh-hotel": "damaged",
+    "marsh-pumps": "offline",
+    "saltwise-greenhouse": "damaged",
+    "water-battery": "fault",
+    "water-office": "vacant"
+  },
+  "brief": {
+    "goals": [
+      {
+        "direction": "minimum",
+        "id": "security",
+        "label": "Reach at least 75% water security",
+        "metric": "waterSecurity",
+        "target": 75
+      },
+      {
+        "direction": "minimum",
+        "id": "quality",
+        "label": "Reach at least 72% water quality",
+        "metric": "waterQuality",
+        "target": 72
+      },
+      {
+        "direction": "minimum",
+        "id": "habitat",
+        "label": "Reach at least 70% coastal habitat health",
+        "metric": "coastalHabitat",
+        "target": 70
+      },
+      {
+        "direction": "minimum",
+        "id": "flooding",
+        "label": "Reach at least 75% flood readiness",
+        "metric": "floodReadiness",
+        "target": 75
+      },
+      {
+        "direction": "minimum",
+        "id": "grid",
+        "label": "Reach at least 82% grid reliability for water services",
+        "metric": "gridReliability",
+        "target": 82
+      },
+      {
+        "direction": "minimum",
+        "id": "affordability",
+        "label": "Reach at least 65% household affordability",
+        "metric": "householdAffordability",
+        "target": 65
+      },
+      {
+        "direction": "minimum",
+        "id": "support",
+        "label": "Reach at least 65% public support",
+        "metric": "support",
+        "target": 65
+      }
+    ],
+    "headline": "Provide reliable, affordable water while restoring the coast and protecting critical services.",
+    "systems": [
+      "water-supply",
+      "water-quality",
+      "flooding",
+      "habitat",
+      "grid",
+      "housing",
+      "municipal-finance"
+    ]
+  },
+  "focus": "coastal-water-security",
+  "id": "tidewater-bay",
+  "initialSimulation": {
+    "activeProjects": [],
+    "completedProjects": [],
+    "date": "2035-05-01",
+    "day": 0,
+    "flags": {
+      "completed": false,
+      "failed": false,
+      "unread": true
+    },
+    "funds": 29000000,
+    "metrics": {
+      "coastalHabitat": 36,
+      "floodReadiness": 42,
+      "gridReliability": 56,
+      "householdAffordability": 45,
+      "support": 48,
+      "waterQuality": 38,
+      "waterSecurity": 34
+    },
+    "speed": 0,
+    "version": 1
+  },
+  "name": "Tidewater Bay",
+  "objects": [
+    {
+      "assetFamily": "wastewater-treatment",
+      "description": "An overflowing treatment plant wastes freshwater and pollutes the bay when demand is highest.",
+      "h": 2,
+      "id": "bay-reuse-plant",
+      "kind": "wastewater-treatment",
+      "name": "Tidewater Water Reuse Plant",
+      "w": 2,
+      "x": 10,
+      "y": 12
+    },
+    {
+      "assetFamily": "stormwater-pump-station",
+      "description": "An offline pump leaves the low coastal district exposed to storm surge and heavy rain.",
+      "h": 2,
+      "id": "marsh-pumps",
+      "kind": "stormwater-pump-station",
+      "name": "Marsh Edge Pump Station",
+      "w": 2,
+      "x": 6,
+      "y": 9
+    },
+    {
+      "assetFamily": "water-storage",
+      "description": "Low storage leaves residents vulnerable to drought, saltwater intrusion, and outages.",
+      "h": 1,
+      "id": "east-storage",
+      "kind": "water-storage",
+      "name": "East Bay Water Storage",
+      "w": 1,
+      "x": 16,
+      "y": 12
+    },
+    {
+      "assetFamily": "hazardous-waste-facility",
+      "description": "Damaged containment threatens groundwater, marshes, and public confidence.",
+      "h": 2,
+      "id": "legacy-hazmat",
+      "kind": "hazardous-waste-facility",
+      "name": "Legacy Coastal Hazardous Materials Site",
+      "w": 2,
+      "x": 18,
+      "y": 6
+    },
+    {
+      "assetFamily": "battery-storage",
+      "description": "A faulted battery cannot keep pumps, treatment, or emergency cooling running during outages.",
+      "h": 2,
+      "id": "water-battery",
+      "kind": "battery-storage",
+      "name": "Water System Battery",
+      "w": 2,
+      "x": 16,
+      "y": 17
+    },
+    {
+      "assetFamily": "wind-turbine",
+      "description": "An offline turbine could supply low-carbon power for energy-intensive water treatment.",
+      "h": 1,
+      "id": "bay-wind",
+      "kind": "wind-turbine",
+      "name": "Bay Ridge Wind Turbine",
+      "w": 1,
+      "x": 13,
+      "y": 2
+    },
+    {
+      "assetFamily": "transmission-tower",
+      "description": "A damaged feeder threatens water and emergency infrastructure reliability.",
+      "h": 1,
+      "id": "coastal-tower",
+      "kind": "transmission-tower",
+      "name": "Coastal Transmission Tower",
+      "w": 1,
+      "x": 19,
+      "y": 15
+    },
+    {
+      "assetFamily": "hospital-clinic",
+      "description": "The clinic has storm damage and depends on reliable water, cooling, and access.",
+      "h": 2,
+      "id": "bay-clinic",
+      "kind": "hospital-clinic",
+      "name": "Tidewater Community Clinic",
+      "w": 2,
+      "x": 10,
+      "y": 6
+    },
+    {
+      "assetFamily": "community-shelter",
+      "description": "The designated shelter lacks reliable water and backup power.",
+      "h": 2,
+      "id": "harbor-shelter",
+      "kind": "community-shelter",
+      "name": "Harbor Community Shelter",
+      "w": 2,
+      "x": 16,
+      "y": 6
+    },
+    {
+      "assetFamily": "public-works-yard",
+      "description": "Damaged equipment storage slows repairs to pumps, pipes, and shorelines.",
+      "h": 2,
+      "id": "coastal-works",
+      "kind": "public-works-yard",
+      "name": "Coastal Public Works Yard",
+      "w": 2,
+      "x": 18,
+      "y": 17
+    },
+    {
+      "assetFamily": "hotel",
+      "description": "A damaged hotel depends on a healthy shoreline and reliable water service.",
+      "h": 2,
+      "id": "marsh-hotel",
+      "kind": "hotel",
+      "name": "Marsh View Hotel",
+      "w": 2,
+      "x": 10,
+      "y": 17
+    },
+    {
+      "assetFamily": "apartment-midrise",
+      "description": "Residents face high utility costs, flood exposure, and unreliable water service.",
+      "h": 2,
+      "id": "bay-apartments",
+      "kind": "apartment-midrise",
+      "name": "Bayview Apartments",
+      "w": 2,
+      "x": 13,
+      "y": 6
+    },
+    {
+      "assetFamily": "detached-home-cottage",
+      "description": "A flood-damaged cottage represents older coastal housing and households living on fixed incomes.",
+      "h": 1,
+      "id": "fisher-cottage",
+      "kind": "detached-home-cottage",
+      "name": "Fisher Lane Cottage",
+      "w": 1,
+      "x": 13,
+      "y": 10
+    },
+    {
+      "assetFamily": "main-street-grocery",
+      "description": "A closed grocery weakens emergency food and drinking water distribution.",
+      "h": 2,
+      "id": "harbor-grocery",
+      "kind": "main-street-grocery",
+      "name": "Harbor Cooperative Grocery",
+      "w": 2,
+      "x": 16,
+      "y": 9
+    },
+    {
+      "assetFamily": "office-building",
+      "description": "A vacant office can coordinate conservation, affordability, and reuse programs.",
+      "h": 2,
+      "id": "water-office",
+      "kind": "office-building",
+      "name": "Tidewater Water Office",
+      "w": 2,
+      "x": 18,
+      "y": 9
+    },
+    {
+      "assetFamily": "greenhouse",
+      "description": "A damaged greenhouse needs efficient irrigation and drought-tolerant production.",
+      "h": 2,
+      "id": "saltwise-greenhouse",
+      "kind": "greenhouse",
+      "name": "Saltwise Community Greenhouse",
+      "w": 2,
+      "x": 18,
+      "y": 12
+    }
+  ],
+  "placementRules": {
+    "apartment-midrise": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "battery-storage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "community-shelter": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "detached-home-cottage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "greenhouse": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "field"
+      ]
+    },
+    "hazardous-waste-facility": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "soil"
+      ]
+    },
+    "hospital-clinic": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "hotel": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "main-street-grocery": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "office-building": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "public-works-yard": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "stormwater-pump-station": {
+      "beside": [
+        "road"
+      ],
+      "near": [
+        {
+          "distance": 3,
+          "terrain": "water"
+        }
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "transmission-tower": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "wastewater-treatment": {
+      "beside": [
+        "road"
+      ],
+      "near": [
+        {
+          "distance": 9,
+          "terrain": "water"
+        }
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "water-storage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "wind-turbine": {
+      "near": [
+        {
+          "distance": 3,
+          "terrain": "road"
+        }
+      ],
+      "on": [
+        "grass"
+      ]
+    }
+  },
+  "regions": [
+    {
+      "cells": [
+        {
+          "x": 0,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 2,
+          "y": 0
+        },
+        {
+          "x": 3,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 1
+        },
+        {
+          "x": 1,
+          "y": 1
+        },
+        {
+          "x": 2,
+          "y": 1
+        },
+        {
+          "x": 3,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 2
+        },
+        {
+          "x": 1,
+          "y": 2
+        },
+        {
+          "x": 2,
+          "y": 2
+        },
+        {
+          "x": 3,
+          "y": 2
+        },
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 4
+        },
+        {
+          "x": 1,
+          "y": 4
+        },
+        {
+          "x": 2,
+          "y": 4
+        },
+        {
+          "x": 3,
+          "y": 4
+        },
+        {
+          "x": 0,
+          "y": 5
+        },
+        {
+          "x": 1,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 0,
+          "y": 6
+        },
+        {
+          "x": 1,
+          "y": 6
+        },
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 3,
+          "y": 6
+        },
+        {
+          "x": 0,
+          "y": 7
+        },
+        {
+          "x": 1,
+          "y": 7
+        },
+        {
+          "x": 2,
+          "y": 7
+        },
+        {
+          "x": 3,
+          "y": 7
+        },
+        {
+          "x": 0,
+          "y": 8
+        },
+        {
+          "x": 1,
+          "y": 8
+        },
+        {
+          "x": 2,
+          "y": 8
+        },
+        {
+          "x": 3,
+          "y": 8
+        },
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 1,
+          "y": 9
+        },
+        {
+          "x": 2,
+          "y": 9
+        },
+        {
+          "x": 3,
+          "y": 9
+        },
+        {
+          "x": 0,
+          "y": 10
+        },
+        {
+          "x": 1,
+          "y": 10
+        },
+        {
+          "x": 2,
+          "y": 10
+        },
+        {
+          "x": 3,
+          "y": 10
+        },
+        {
+          "x": 0,
+          "y": 11
+        },
+        {
+          "x": 1,
+          "y": 11
+        },
+        {
+          "x": 2,
+          "y": 11
+        },
+        {
+          "x": 3,
+          "y": 11
+        },
+        {
+          "x": 0,
+          "y": 12
+        },
+        {
+          "x": 1,
+          "y": 12
+        },
+        {
+          "x": 2,
+          "y": 12
+        },
+        {
+          "x": 3,
+          "y": 12
+        },
+        {
+          "x": 0,
+          "y": 13
+        },
+        {
+          "x": 1,
+          "y": 13
+        },
+        {
+          "x": 2,
+          "y": 13
+        },
+        {
+          "x": 3,
+          "y": 13
+        },
+        {
+          "x": 0,
+          "y": 14
+        },
+        {
+          "x": 1,
+          "y": 14
+        },
+        {
+          "x": 2,
+          "y": 14
+        },
+        {
+          "x": 3,
+          "y": 14
+        },
+        {
+          "x": 0,
+          "y": 15
+        },
+        {
+          "x": 1,
+          "y": 15
+        },
+        {
+          "x": 2,
+          "y": 15
+        },
+        {
+          "x": 3,
+          "y": 15
+        },
+        {
+          "x": 0,
+          "y": 16
+        },
+        {
+          "x": 1,
+          "y": 16
+        },
+        {
+          "x": 2,
+          "y": 16
+        },
+        {
+          "x": 3,
+          "y": 16
+        },
+        {
+          "x": 0,
+          "y": 17
+        },
+        {
+          "x": 1,
+          "y": 17
+        },
+        {
+          "x": 2,
+          "y": 17
+        },
+        {
+          "x": 3,
+          "y": 17
+        },
+        {
+          "x": 0,
+          "y": 18
+        },
+        {
+          "x": 1,
+          "y": 18
+        },
+        {
+          "x": 2,
+          "y": 18
+        },
+        {
+          "x": 3,
+          "y": 18
+        },
+        {
+          "x": 0,
+          "y": 19
+        },
+        {
+          "x": 1,
+          "y": 19
+        },
+        {
+          "x": 2,
+          "y": 19
+        },
+        {
+          "x": 3,
+          "y": 19
+        }
+      ],
+      "description": "Low freshwater flows and polluted discharges damage the bay.",
+      "id": "tidewater-bay",
+      "kind": "river",
+      "name": "Tidewater Bay"
+    },
+    {
+      "cells": [
+        {
+          "x": 4,
+          "y": 0
+        },
+        {
+          "x": 4,
+          "y": 1
+        },
+        {
+          "x": 4,
+          "y": 2
+        },
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 4
+        },
+        {
+          "x": 4,
+          "y": 5
+        },
+        {
+          "x": 4,
+          "y": 6
+        },
+        {
+          "x": 4,
+          "y": 7
+        },
+        {
+          "x": 4,
+          "y": 8
+        },
+        {
+          "x": 4,
+          "y": 9
+        },
+        {
+          "x": 4,
+          "y": 10
+        },
+        {
+          "x": 4,
+          "y": 11
+        },
+        {
+          "x": 4,
+          "y": 12
+        },
+        {
+          "x": 4,
+          "y": 13
+        },
+        {
+          "x": 4,
+          "y": 14
+        },
+        {
+          "x": 4,
+          "y": 15
+        },
+        {
+          "x": 4,
+          "y": 16
+        },
+        {
+          "x": 4,
+          "y": 17
+        },
+        {
+          "x": 4,
+          "y": 18
+        },
+        {
+          "x": 4,
+          "y": 19
+        }
+      ],
+      "description": "Eroding shoreline reduces habitat and storm protection.",
+      "id": "bay-shore",
+      "kind": "shore",
+      "name": "Eroding Bay Shore"
+    },
+    {
+      "cells": [
+        {
+          "x": 5,
+          "y": 0
+        },
+        {
+          "x": 6,
+          "y": 0
+        },
+        {
+          "x": 7,
+          "y": 0
+        },
+        {
+          "x": 5,
+          "y": 1
+        },
+        {
+          "x": 6,
+          "y": 1
+        },
+        {
+          "x": 7,
+          "y": 1
+        },
+        {
+          "x": 5,
+          "y": 2
+        },
+        {
+          "x": 6,
+          "y": 2
+        },
+        {
+          "x": 7,
+          "y": 2
+        },
+        {
+          "x": 5,
+          "y": 3
+        },
+        {
+          "x": 6,
+          "y": 3
+        },
+        {
+          "x": 7,
+          "y": 3
+        },
+        {
+          "x": 5,
+          "y": 4
+        },
+        {
+          "x": 6,
+          "y": 4
+        },
+        {
+          "x": 7,
+          "y": 4
+        },
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 7,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 6
+        },
+        {
+          "x": 7,
+          "y": 6
+        },
+        {
+          "x": 5,
+          "y": 7
+        },
+        {
+          "x": 6,
+          "y": 7
+        },
+        {
+          "x": 7,
+          "y": 7
+        },
+        {
+          "x": 5,
+          "y": 8
+        },
+        {
+          "x": 6,
+          "y": 8
+        },
+        {
+          "x": 7,
+          "y": 8
+        },
+        {
+          "x": 5,
+          "y": 9
+        },
+        {
+          "x": 5,
+          "y": 10
+        },
+        {
+          "x": 5,
+          "y": 11
+        },
+        {
+          "x": 5,
+          "y": 12
+        },
+        {
+          "x": 6,
+          "y": 12
+        },
+        {
+          "x": 7,
+          "y": 12
+        },
+        {
+          "x": 5,
+          "y": 13
+        },
+        {
+          "x": 6,
+          "y": 13
+        },
+        {
+          "x": 7,
+          "y": 13
+        },
+        {
+          "x": 5,
+          "y": 14
+        },
+        {
+          "x": 6,
+          "y": 14
+        },
+        {
+          "x": 7,
+          "y": 14
+        },
+        {
+          "x": 5,
+          "y": 15
+        },
+        {
+          "x": 6,
+          "y": 15
+        },
+        {
+          "x": 7,
+          "y": 15
+        },
+        {
+          "x": 5,
+          "y": 16
+        },
+        {
+          "x": 6,
+          "y": 16
+        },
+        {
+          "x": 7,
+          "y": 16
+        },
+        {
+          "x": 5,
+          "y": 17
+        },
+        {
+          "x": 6,
+          "y": 17
+        },
+        {
+          "x": 7,
+          "y": 17
+        },
+        {
+          "x": 5,
+          "y": 18
+        },
+        {
+          "x": 6,
+          "y": 18
+        },
+        {
+          "x": 7,
+          "y": 18
+        },
+        {
+          "x": 5,
+          "y": 19
+        },
+        {
+          "x": 6,
+          "y": 19
+        },
+        {
+          "x": 7,
+          "y": 19
+        }
+      ],
+      "description": "A degraded marsh can store floodwater and filter runoff.",
+      "id": "coastal-marsh",
+      "kind": "wetland",
+      "name": "Coastal Marsh"
+    },
+    {
+      "cells": [
+        {
+          "x": 10,
+          "y": 12
+        },
+        {
+          "x": 11,
+          "y": 12
+        },
+        {
+          "x": 12,
+          "y": 12
+        },
+        {
+          "x": 10,
+          "y": 13
+        },
+        {
+          "x": 11,
+          "y": 13
+        },
+        {
+          "x": 12,
+          "y": 13
+        },
+        {
+          "x": 10,
+          "y": 14
+        },
+        {
+          "x": 11,
+          "y": 14
+        },
+        {
+          "x": 12,
+          "y": 14
+        }
+      ],
+      "description": "Treating and reusing water are central to the city\u2019s drought strategy.",
+      "id": "reuse-campus",
+      "kind": "utility",
+      "name": "Water Reuse Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 16,
+          "y": 12
+        },
+        {
+          "x": 17,
+          "y": 12
+        },
+        {
+          "x": 16,
+          "y": 13
+        },
+        {
+          "x": 17,
+          "y": 13
+        }
+      ],
+      "description": "Storage capacity provides a buffer against drought and outages.",
+      "id": "east-water-campus",
+      "kind": "utility",
+      "name": "East Water Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 16,
+          "y": 17
+        },
+        {
+          "x": 17,
+          "y": 17
+        },
+        {
+          "x": 16,
+          "y": 18
+        },
+        {
+          "x": 17,
+          "y": 18
+        }
+      ],
+      "description": "Battery storage can keep treatment, pumps, and shelters online.",
+      "id": "water-energy-campus",
+      "kind": "utility",
+      "name": "Water Energy Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 18,
+          "y": 6
+        },
+        {
+          "x": 19,
+          "y": 6
+        },
+        {
+          "x": 18,
+          "y": 7
+        },
+        {
+          "x": 19,
+          "y": 7
+        }
+      ],
+      "description": "Damaged containment threatens soil, groundwater, and marsh health.",
+      "id": "legacy-contamination",
+      "kind": "soil",
+      "name": "Legacy Contamination Site"
+    },
+    {
+      "cells": [
+        {
+          "x": 18,
+          "y": 12
+        },
+        {
+          "x": 19,
+          "y": 12
+        },
+        {
+          "x": 18,
+          "y": 13
+        },
+        {
+          "x": 19,
+          "y": 13
+        }
+      ],
+      "description": "Efficient irrigation can preserve local food production under drought.",
+      "id": "saltwise-fields",
+      "kind": "field",
+      "name": "Saltwise Growing Area"
+    },
+    {
+      "cells": [
+        {
+          "x": 6,
+          "y": 9
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 6,
+          "y": 10
+        },
+        {
+          "x": 7,
+          "y": 10
+        }
+      ],
+      "description": "The low coastal district depends on pumps and permeable access routes.",
+      "id": "marsh-access",
+      "kind": "neighborhood",
+      "name": "Marsh Access District"
+    },
+    {
+      "cells": [
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 11,
+          "y": 6
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 11,
+          "y": 7
+        }
+      ],
+      "description": "Clinic water resilience protects medically vulnerable residents.",
+      "id": "clinic-services",
+      "kind": "neighborhood",
+      "name": "Clinic Services District"
+    },
+    {
+      "cells": [
+        {
+          "x": 16,
+          "y": 6
+        },
+        {
+          "x": 17,
+          "y": 6
+        },
+        {
+          "x": 16,
+          "y": 7
+        },
+        {
+          "x": 17,
+          "y": 7
+        }
+      ],
+      "description": "Reliable water and backup power at the shelter protect displaced residents.",
+      "id": "shelter-services",
+      "kind": "neighborhood",
+      "name": "Shelter Services District"
+    },
+    {
+      "cells": [
+        {
+          "x": 18,
+          "y": 17
+        },
+        {
+          "x": 19,
+          "y": 17
+        },
+        {
+          "x": 18,
+          "y": 18
+        },
+        {
+          "x": 19,
+          "y": 18
+        }
+      ],
+      "description": "Public works coordinates repairs after storms and damage to shorelines or the water system.",
+      "id": "coastal-response-yard",
+      "kind": "utility",
+      "name": "Coastal Response Yard"
+    }
+  ],
+  "schemaVersion": 1,
+  "status": "production-player-selectable-with-browser-proof",
+  "terrain": [
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "soil",
+      "soil",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "soil",
+      "soil",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "pavement",
+      "pavement",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "pavement",
+      "pavement",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "grass",
+      "grass",
+      "road",
+      "concrete",
+      "concrete",
+      "field",
+      "field",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "grass",
+      "grass",
+      "road",
+      "concrete",
+      "concrete",
+      "field",
+      "field",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "concrete",
+      "concrete",
+      "concrete",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "concrete",
+      "concrete",
+      "pavement",
+      "pavement",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "concrete",
+      "concrete",
+      "pavement",
+      "pavement",
+      "road",
+      "grass"
+    ],
+    [
+      "water",
+      "water",
+      "water",
+      "water",
+      "shore",
+      "wetland",
+      "wetland",
+      "wetland",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass"
+    ]
+  ],
+  "world": {
+    "cols": 22,
+    "height": 860,
+    "originX": 750,
+    "originY": 112,
+    "rows": 20,
+    "tileH": 31.9375,
+    "tileW": 56,
+    "width": 1500
+  }
+}

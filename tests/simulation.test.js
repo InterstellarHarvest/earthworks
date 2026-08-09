@@ -23,6 +23,16 @@ test("evidence unlocks the three source-control projects", () => {
   assert.equal(startProject(state, "precisionFarm").ok, true);
 });
 
+test("unknown Riverbend projects are rejected without mutating state", () => {
+  const state = initialState();
+  const before = structuredClone(state);
+  assert.deepEqual(startProject(state, "not-a-project"), {
+    ok: false,
+    reason: "Unknown Riverbend project: not-a-project.",
+  });
+  assert.deepEqual(state, before);
+});
+
 test("a balanced recovery plan can complete Riverbend", () => {
   const state = initialState();
   runTest(state, "air");
@@ -47,4 +57,13 @@ test("an extended plant shutdown exceeds the intertie limit", () => {
   for (let day = 0; day < 14; day += 1) advanceDay(state);
   assert.equal(state.flags.failed, true);
   assert.ok(state.metrics.reliability < 70);
+});
+
+test("Riverbend inaction expires the contract instead of running forever", () => {
+  const state = initialState();
+  for (let day = 0; day < 365; day += 1) advanceDay(state);
+  assert.equal(state.day, 365);
+  assert.equal(state.flags.failed, true);
+  assert.equal(state.flags.completed, false);
+  assert.match(state.activity[0], /expired contract term/);
 });

@@ -1,0 +1,1237 @@
+{
+  "assetStateOverrides": {
+    "cedar-wind": "offline",
+    "central-mobility-hub": "damaged",
+    "civic-office": "vacant",
+    "east-lowrise": "neglected",
+    "east-row-shops": "closed-vacant",
+    "electric-fleet-depot": "damaged",
+    "junction-grocery": "closed-vacant",
+    "junction-midrise": "neglected",
+    "junction-tower": "damaged",
+    "mobility-battery": "fault",
+    "south-craftsman": "neglected",
+    "station-cafe": "closed-vacant",
+    "station-highrise": "neglected",
+    "west-duplex": "neglected"
+  },
+  "brief": {
+    "goals": [
+      {
+        "direction": "maximum",
+        "id": "emissions",
+        "label": "Keep transportation emissions at or below 38%",
+        "metric": "transportEmissions",
+        "target": 38
+      },
+      {
+        "direction": "maximum",
+        "id": "congestion",
+        "label": "Keep congestion at or below 45%",
+        "metric": "congestion",
+        "target": 45
+      },
+      {
+        "direction": "minimum",
+        "id": "access",
+        "label": "Reach at least 75% access to essential services",
+        "metric": "access",
+        "target": 75
+      },
+      {
+        "direction": "minimum",
+        "id": "safety",
+        "label": "Reach at least 72% road safety",
+        "metric": "roadSafety",
+        "target": 72
+      },
+      {
+        "direction": "minimum",
+        "id": "grid",
+        "label": "Reach at least 82% grid readiness for mobility",
+        "metric": "gridReadiness",
+        "target": 82
+      },
+      {
+        "direction": "minimum",
+        "id": "housing",
+        "label": "Reach at least 65% housing affordability",
+        "metric": "housingAffordability",
+        "target": 65
+      },
+      {
+        "direction": "minimum",
+        "id": "support",
+        "label": "Reach at least 65% public support",
+        "metric": "support",
+        "target": 65
+      }
+    ],
+    "headline": "Cut transportation pollution while improving safe, affordable access to daily needs.",
+    "systems": [
+      "transportation",
+      "air-quality",
+      "public-health",
+      "housing",
+      "grid",
+      "municipal-finance"
+    ]
+  },
+  "focus": "clean-transportation",
+  "id": "cedar-junction",
+  "initialSimulation": {
+    "activeProjects": [],
+    "completedProjects": [],
+    "date": "2034-09-03",
+    "day": 0,
+    "flags": {
+      "completed": false,
+      "failed": false,
+      "unread": true
+    },
+    "funds": 25500000,
+    "metrics": {
+      "access": 42,
+      "congestion": 78,
+      "gridReadiness": 54,
+      "housingAffordability": 46,
+      "roadSafety": 40,
+      "support": 50,
+      "transportEmissions": 84
+    },
+    "speed": 0,
+    "version": 1
+  },
+  "name": "Cedar Junction",
+  "objects": [
+    {
+      "assetFamily": "transit-station",
+      "description": "A damaged central station has infrequent service, inaccessible platforms, and poor transfers.",
+      "h": 2,
+      "id": "central-mobility-hub",
+      "kind": "transit-station",
+      "name": "Cedar Junction Mobility Hub",
+      "w": 2,
+      "x": 8,
+      "y": 6
+    },
+    {
+      "assetFamily": "transit-station",
+      "description": "The northern hub could anchor a frequent transit corridor but currently offers limited service.",
+      "h": 2,
+      "id": "north-transit-hub",
+      "kind": "transit-station",
+      "name": "North Cedar Transit Hub",
+      "w": 2,
+      "x": 11,
+      "y": 1
+    },
+    {
+      "assetFamily": "public-works-yard",
+      "description": "Public works operates an aging diesel fleet from a damaged and poorly connected depot.",
+      "h": 2,
+      "id": "electric-fleet-depot",
+      "kind": "public-works-yard",
+      "name": "Municipal Fleet Depot",
+      "w": 2,
+      "x": 17,
+      "y": 5
+    },
+    {
+      "assetFamily": "battery-storage",
+      "description": "A faulted battery cannot support charging, signals, or emergency transit operations.",
+      "h": 2,
+      "id": "mobility-battery",
+      "kind": "battery-storage",
+      "name": "Mobility Grid Battery",
+      "w": 2,
+      "x": 17,
+      "y": 15
+    },
+    {
+      "assetFamily": "wind-turbine",
+      "description": "An offline turbine could supply clean power for transportation electrification.",
+      "h": 1,
+      "id": "cedar-wind",
+      "kind": "wind-turbine",
+      "name": "Cedar Ridge Wind Turbine",
+      "w": 1,
+      "x": 20,
+      "y": 2
+    },
+    {
+      "assetFamily": "transmission-tower",
+      "description": "A damaged power line limits reliable charging and transit service.",
+      "h": 1,
+      "id": "junction-tower",
+      "kind": "transmission-tower",
+      "name": "Junction Transmission Tower",
+      "w": 1,
+      "x": 20,
+      "y": 13
+    },
+    {
+      "assetFamily": "hospital-clinic",
+      "description": "Traffic injuries and pollution burden a clinic that is difficult to reach without driving.",
+      "h": 2,
+      "id": "west-clinic",
+      "kind": "hospital-clinic",
+      "name": "West Cedar Community Clinic",
+      "w": 2,
+      "x": 2,
+      "y": 5
+    },
+    {
+      "assetFamily": "apartment-highrise",
+      "description": "A neglected high-rise beside the corridor has high energy bills and unreliable transit access.",
+      "h": 2,
+      "id": "station-highrise",
+      "kind": "apartment-highrise",
+      "name": "Station Square Tower",
+      "w": 2,
+      "x": 5,
+      "y": 5
+    },
+    {
+      "assetFamily": "apartment-midrise",
+      "description": "A neglected mixed-income building sits near jobs but lacks safe crossings and frequent service.",
+      "h": 2,
+      "id": "junction-midrise",
+      "kind": "apartment-midrise",
+      "name": "Junction Court Apartments",
+      "w": 2,
+      "x": 11,
+      "y": 5
+    },
+    {
+      "assetFamily": "apartment-lowrise",
+      "description": "Residents face long waits, unsafe crossings, and rising transportation costs.",
+      "h": 2,
+      "id": "east-lowrise",
+      "kind": "apartment-lowrise",
+      "name": "East Cedar Flats",
+      "w": 2,
+      "x": 14,
+      "y": 10
+    },
+    {
+      "assetFamily": "office-building",
+      "description": "A partly vacant office block can support flexible work and public services near transit.",
+      "h": 2,
+      "id": "civic-office",
+      "kind": "office-building",
+      "name": "Cedar Civic Offices",
+      "w": 2,
+      "x": 5,
+      "y": 10
+    },
+    {
+      "assetFamily": "main-street-grocery",
+      "description": "The neighborhood grocery lost customers as traffic and unsafe crossings divided the district.",
+      "h": 2,
+      "id": "junction-grocery",
+      "kind": "main-street-grocery",
+      "name": "Junction Cooperative Grocery",
+      "w": 2,
+      "x": 8,
+      "y": 12
+    },
+    {
+      "assetFamily": "main-street-cafe",
+      "description": "A vacant storefront faces the central avenue and future mobility hub.",
+      "h": 1,
+      "id": "station-cafe",
+      "kind": "main-street-cafe",
+      "name": "Station House Cafe",
+      "w": 2,
+      "x": 11,
+      "y": 8
+    },
+    {
+      "assetFamily": "main-street-row-shop",
+      "description": "A struggling row of shops depends on safer streets and reliable all-day access.",
+      "h": 1,
+      "id": "east-row-shops",
+      "kind": "main-street-row-shop",
+      "name": "East Cedar Row Shops",
+      "w": 2,
+      "x": 14,
+      "y": 8
+    },
+    {
+      "assetFamily": "detached-home-duplex",
+      "description": "A neglected duplex represents households burdened by combined housing and transportation costs.",
+      "h": 1,
+      "id": "west-duplex",
+      "kind": "detached-home-duplex",
+      "name": "West Cedar Duplex",
+      "w": 1,
+      "x": 3,
+      "y": 12
+    },
+    {
+      "assetFamily": "detached-home-craftsman",
+      "description": "An older home near the southern corridor needs energy and accessibility improvements.",
+      "h": 1,
+      "id": "south-craftsman",
+      "kind": "detached-home-craftsman",
+      "name": "South Cedar Craftsman",
+      "w": 1,
+      "x": 11,
+      "y": 16
+    }
+  ],
+  "placementRules": {
+    "apartment-highrise": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "apartment-lowrise": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "apartment-midrise": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "battery-storage": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "concrete"
+      ]
+    },
+    "detached-home-craftsman": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "detached-home-duplex": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "hospital-clinic": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "main-street-cafe": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "main-street-grocery": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "main-street-row-shop": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "office-building": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "public-works-yard": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "transit-station": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "pavement"
+      ]
+    },
+    "transmission-tower": {
+      "beside": [
+        "road"
+      ],
+      "on": [
+        "grass"
+      ]
+    },
+    "wind-turbine": {
+      "near": [
+        {
+          "distance": 4,
+          "terrain": "road"
+        }
+      ],
+      "on": [
+        "grass"
+      ]
+    }
+  },
+  "regions": [
+    {
+      "cells": [
+        {
+          "x": 10,
+          "y": 0
+        },
+        {
+          "x": 10,
+          "y": 1
+        },
+        {
+          "x": 10,
+          "y": 2
+        },
+        {
+          "x": 10,
+          "y": 3
+        },
+        {
+          "x": 10,
+          "y": 4
+        },
+        {
+          "x": 10,
+          "y": 5
+        },
+        {
+          "x": 10,
+          "y": 6
+        },
+        {
+          "x": 10,
+          "y": 7
+        },
+        {
+          "x": 10,
+          "y": 8
+        },
+        {
+          "x": 10,
+          "y": 9
+        },
+        {
+          "x": 10,
+          "y": 10
+        },
+        {
+          "x": 10,
+          "y": 11
+        },
+        {
+          "x": 10,
+          "y": 12
+        },
+        {
+          "x": 10,
+          "y": 13
+        },
+        {
+          "x": 10,
+          "y": 14
+        },
+        {
+          "x": 10,
+          "y": 15
+        },
+        {
+          "x": 10,
+          "y": 16
+        },
+        {
+          "x": 10,
+          "y": 17
+        },
+        {
+          "x": 10,
+          "y": 18
+        },
+        {
+          "x": 10,
+          "y": 19
+        }
+      ],
+      "description": "This north-south corridor carries the city’s most important transit and walking connections.",
+      "id": "central-avenue",
+      "kind": "transport",
+      "name": "Central Avenue Transit Corridor"
+    },
+    {
+      "cells": [
+        {
+          "x": 0,
+          "y": 9
+        },
+        {
+          "x": 1,
+          "y": 9
+        },
+        {
+          "x": 2,
+          "y": 9
+        },
+        {
+          "x": 3,
+          "y": 9
+        },
+        {
+          "x": 4,
+          "y": 9
+        },
+        {
+          "x": 5,
+          "y": 9
+        },
+        {
+          "x": 6,
+          "y": 9
+        },
+        {
+          "x": 7,
+          "y": 9
+        },
+        {
+          "x": 8,
+          "y": 9
+        },
+        {
+          "x": 9,
+          "y": 9
+        }
+      ],
+      "description": "A congested western corridor separates homes, clinics, jobs, and the central hub.",
+      "id": "west-crosstown",
+      "kind": "transport",
+      "name": "West Crosstown Corridor"
+    },
+    {
+      "cells": [
+        {
+          "x": 11,
+          "y": 9
+        },
+        {
+          "x": 12,
+          "y": 9
+        },
+        {
+          "x": 13,
+          "y": 9
+        },
+        {
+          "x": 14,
+          "y": 9
+        },
+        {
+          "x": 15,
+          "y": 9
+        },
+        {
+          "x": 16,
+          "y": 9
+        },
+        {
+          "x": 17,
+          "y": 9
+        },
+        {
+          "x": 18,
+          "y": 9
+        },
+        {
+          "x": 19,
+          "y": 9
+        },
+        {
+          "x": 20,
+          "y": 9
+        },
+        {
+          "x": 21,
+          "y": 9
+        }
+      ],
+      "description": "The eastern corridor links apartments, shops, and the municipal fleet depot.",
+      "id": "east-crosstown",
+      "kind": "transport",
+      "name": "East Crosstown Corridor"
+    },
+    {
+      "cells": [
+        {
+          "x": 8,
+          "y": 6
+        },
+        {
+          "x": 9,
+          "y": 6
+        },
+        {
+          "x": 8,
+          "y": 7
+        },
+        {
+          "x": 9,
+          "y": 7
+        }
+      ],
+      "description": "A cracked transfer plaza can become an accessible, weather-ready mobility hub.",
+      "id": "central-hub-plaza",
+      "kind": "transit",
+      "name": "Central Mobility Hub Plaza"
+    },
+    {
+      "cells": [
+        {
+          "x": 11,
+          "y": 1
+        },
+        {
+          "x": 12,
+          "y": 1
+        },
+        {
+          "x": 11,
+          "y": 2
+        },
+        {
+          "x": 12,
+          "y": 2
+        }
+      ],
+      "description": "The northern terminal would anchor one end of the proposed frequent transit corridor.",
+      "id": "north-hub-plaza",
+      "kind": "transit",
+      "name": "North Cedar Hub Plaza"
+    },
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 5
+        },
+        {
+          "x": 18,
+          "y": 5
+        },
+        {
+          "x": 17,
+          "y": 6
+        },
+        {
+          "x": 18,
+          "y": 6
+        }
+      ],
+      "description": "The depot can coordinate electric buses, public works vehicles, and charging.",
+      "id": "fleet-depot-campus",
+      "kind": "utility",
+      "name": "Municipal Fleet Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 2,
+          "y": 5
+        },
+        {
+          "x": 3,
+          "y": 5
+        },
+        {
+          "x": 2,
+          "y": 6
+        },
+        {
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "description": "Safe crossings and reliable transit are essential for patients and staff.",
+      "id": "clinic-access-plaza",
+      "kind": "health",
+      "name": "West Clinic Access Plaza"
+    },
+    {
+      "cells": [
+        {
+          "x": 17,
+          "y": 15
+        },
+        {
+          "x": 18,
+          "y": 15
+        },
+        {
+          "x": 17,
+          "y": 16
+        },
+        {
+          "x": 18,
+          "y": 16
+        }
+      ],
+      "description": "Battery storage and grid controls can support dependable clean transportation.",
+      "id": "mobility-energy-campus",
+      "kind": "utility",
+      "name": "Mobility Energy Campus"
+    },
+    {
+      "cells": [
+        {
+          "x": 5,
+          "y": 5
+        },
+        {
+          "x": 6,
+          "y": 5
+        },
+        {
+          "x": 5,
+          "y": 6
+        },
+        {
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "description": "High housing and transportation costs threaten displacement near the improved corridor.",
+      "id": "station-housing",
+      "kind": "housing",
+      "name": "Station Square Housing"
+    }
+  ],
+  "schemaVersion": 1,
+  "status": "production-player-selectable-with-browser-proof",
+  "terrain": [
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "grass",
+      "grass",
+      "pavement",
+      "pavement",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "pavement",
+      "pavement",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "pavement",
+      "pavement",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "pavement",
+      "pavement",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "pavement",
+      "pavement",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road",
+      "road"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "concrete",
+      "concrete",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "concrete",
+      "concrete",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ],
+    [
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "road",
+      "grass",
+      "grass",
+      "grass",
+      "grass",
+      "grass"
+    ]
+  ],
+  "world": {
+    "cols": 22,
+    "height": 860,
+    "originX": 750,
+    "originY": 112,
+    "rows": 20,
+    "tileH": 31.9375,
+    "tileW": 56,
+    "width": 1500
+  }
+}

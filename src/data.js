@@ -1,32 +1,34 @@
-export const WORLD = { cols: 18, rows: 18, width: 1280, height: 720, tileW: 56, tileH: 28, originX: 640, originY: 112 };
+export const WORLD = { cols: 20, rows: 20, width: 1280, height: 800, tileW: 56, tileH: 31.9375, originX: 640, originY: 90 };
+export const RIVER_COLUMNS = Object.freeze([9, 10]);
+export const MAIN_ROAD_ROW = 10;
 
 export const BUILDINGS = [
-  { id:"power-plant", kind:"powerPlant", name:"Riverbend Generating Station", x:13, y:12, w:2, h:2, description:"A 32 MW municipal gas plant on a hardened utility campus. A buried cooling-water line connects it to the river; recent complaints mention haze and unusually warm discharge." },
-  { id:"town-hall", kind:"townHall", name:"Riverbend Town Hall", x:4, y:10, description:"The consultant office, department advisors, town budget, and scenario objectives are managed here." },
-  { id:"north-farm", kind:"farmstead", name:"Northbank Cooperative", x:3, y:4, description:"A productive cooperative growing corn and vegetables along the upper river valley." },
-  { id:"market", kind:"market", name:"Riverside Market", x:5, y:8, description:"Local produce, shops, and weekend stalls generate tax and agricultural income." },
-  { id:"school", kind:"school", name:"Riverbend Middle School", x:2, y:13, description:"A sensitive population center. The health department closely watches local air quality." },
-  { id:"homes-west", kind:"homes", name:"Willow Street Homes", x:2, y:10, description:"A compact neighborhood downwind of the generating station during prevailing summer winds." },
-  { id:"homes-east", kind:"homes", name:"Millbank Homes", x:6, y:12, description:"Homes near the riverfront. Water quality and tourism strongly affect this neighborhood." },
-  { id:"waterfront", kind:"waterfront", name:"Old Mill Waterfront", x:7, y:10, description:"A small public promenade whose visitors and businesses depend on a healthy river." },
-  { id:"substation", kind:"substation", name:"Regional Grid Intertie", x:15, y:8, description:"Imports electricity during shortages and exports up to 12 MW when Riverbend has a surplus." },
-  { id:"solar-site", kind:"solarSite", name:"South Ridge Municipal Parcel", x:15, y:15, w:2, h:2, description:"A cleared brownfield with a completed grid study—suitable for a 10 MW solar farm." },
-  { id:"wetland-site", kind:"wetlandSite", name:"Southbank Wetland", x:6, y:15, w:2, h:2, description:"A degraded floodplain wetland that once filtered runoff and supported river habitat." },
-  { id:"treatment", kind:"treatment", name:"Municipal Water Works", x:10, y:7, description:"Treats drinking water for Riverbend. Intake sensors provide a second view of river conditions." }
+  { id:"power-plant", kind:"powerPlant", name:"Riverbend Generating Station", x:12, y:15, w:2, h:2, description:"A 32 MW municipal gas plant on a hardened utility campus. A buried cooling-water line connects it to the river; recent complaints mention haze and unusually warm discharge." },
+  { id:"town-hall", kind:"townHall", name:"Riverbend Town Hall", x:4, y:14, w:2, h:2, description:"The consultant office, department advisors, town budget, and scenario objectives are managed here." },
+  { id:"north-farm", kind:"farmstead", name:"Northbank Cooperative", x:3, y:3, w:2, h:2, description:"A productive cooperative growing corn and vegetables along the upper river valley." },
+  { id:"market", kind:"market", name:"Riverside Market", x:17, y:4, w:2, h:2, description:"Local produce, shops, and weekend stalls generate tax and agricultural income from a dry civic plaza." },
+  { id:"school", kind:"school", name:"Riverbend Middle School", x:1, y:17, w:2, h:2, description:"A sensitive population center. The health department closely watches local air quality." },
+  { id:"homes-west", kind:"homes", name:"Willow Street Homes", x:1, y:11, w:2, h:2, description:"A compact neighborhood downwind of the generating station during prevailing summer winds." },
+  { id:"homes-east", kind:"homes", name:"Millbank Homes", x:7, y:15, w:2, h:2, description:"Homes near the riverfront. Water quality and tourism strongly affect this neighborhood." },
+  { id:"waterfront", kind:"waterfront", name:"Old Mill Waterfront", x:7, y:11, w:2, h:2, description:"A small public promenade whose visitors and businesses depend on a healthy river." },
+  { id:"substation", kind:"substation", name:"Regional Grid Intertie", x:17, y:8, w:2, h:2, description:"Imports electricity during shortages and exports up to 12 MW when Riverbend has a surplus." },
+  { id:"solar-site", kind:"solarSite", name:"South Ridge Municipal Parcel", x:17, y:16, w:2, h:2, description:"A cleared brownfield with a completed grid study—suitable for a 10 MW solar farm." },
+  { id:"wetland-site", kind:"wetlandSite", name:"Southbank Wetland", x:7, y:18, w:2, h:2, description:"A degraded floodplain wetland that once filtered runoff and supported river habitat." },
+  { id:"treatment", kind:"treatment", name:"Municipal Water Works", x:11, y:5, w:2, h:2, description:"Treats drinking water for Riverbend from a two-tile land facility beside the intake. Intake sensors provide a second view of river conditions." }
 ];
 
 const key = (x, y) => `${x},${y}`;
 const roadCells = new Set([
-  ...Array.from({ length: WORLD.cols }, (_, x) => key(x, 9)),
-  ...[10, 11, 12, 13].map(y => key(3, y)),
-  ...[10, 11].map(y => key(6, y)),
-  ...[8, 9, 10].map(y => key(10, y)),
-  ...[10, 11, 12].map(x => key(x, 10)),
-  key(12, 11),
-  key(13, 11),
+  ...Array.from({ length: WORLD.cols }, (_, x) => key(x, MAIN_ROAD_ROW)),
+  ...[11, 12, 13, 14, 15, 16, 17, 18].map(y => key(3, y)),
+  ...[11, 12, 13, 14, 15, 16].map(y => key(6, y)),
+  ...[7, 8, 9].map(y => key(12, y)),
+  ...Array.from({ length: WORLD.rows }, (_, y) => key(16, y)),
+  ...[11, 12, 13, 14, 15, 16, 17].map(y => key(14, y)),
+  key(15, 17),
 ]);
 
-export const isWaterCell = (x, y) => x === 8 || x === 9;
+export const isWaterCell = (x, y) => RIVER_COLUMNS.includes(x);
 export const isRoadCell = (x, y) => roadCells.has(key(x, y));
 
 const inRect = (x, y, left, top, right, bottom) => x >= left && x <= right && y >= top && y <= bottom;
@@ -34,9 +36,9 @@ const inRect = (x, y, left, top, right, bottom) => x >= left && x <= right && y 
 export function terrainKind(x, y) {
   if (isWaterCell(x, y)) return "water";
   if (isRoadCell(x, y)) return "road";
-  if (inRect(x, y, 1, 1, 6, 6)) return "farm";
-  if (inRect(x, y, 11, 11, 14, 14) || inRect(x, y, 14, 14, 16, 16)) return "concrete";
-  if (inRect(x, y, 6, 13, 7, 17)) return "wetland";
+  if (inRect(x, y, 1, 1, 7, 7)) return "farm";
+  if (inRect(x, y, 11, 14, 15, 18) || inRect(x, y, 16, 15, 19, 19)) return "concrete";
+  if (inRect(x, y, 7, 18, 8, 19)) return "wetland";
   return "grass";
 }
 
@@ -50,12 +52,12 @@ export const BUILDING_RULES = {
   waterfront: { on: ["grass"], beside: ["water", "road"] },
   substation: { on: ["grass", "concrete"], beside: ["road"] },
   solarSite: { on: ["concrete"], clearance: 1 },
-  wetlandSite: { on: ["wetland"], beside: ["water"] },
+  wetlandSite: { on: ["wetland"], beside: ["water"], mapMargin: 0 },
   treatment: { on: ["grass", "concrete"], beside: ["water", "road"] },
-  waterwheel: { on: ["water"] },
+  waterwheel: { on: ["water"], mapMargin: 0 },
 };
 
-const footprint = building => Array.from({ length: building.w || 1 }, (_, dx) =>
+export const buildingFootprintCells = building => Array.from({ length: building.w || 1 }, (_, dx) =>
   Array.from({ length: building.h || 1 }, (_, dy) => ({ x: building.x + dx, y: building.y + dy })),
 ).flat();
 
@@ -66,7 +68,7 @@ const neighbors = cells => cells.flatMap(({ x, y }) => [
 const cellDistance = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 
 const expandedFootprint = (building, amount) => {
-  const cells = footprint(building);
+  const cells = buildingFootprintCells(building);
   const result = new Set();
   for (const cell of cells) {
     for (let dx = -amount; dx <= amount; dx += 1) {
@@ -79,8 +81,15 @@ const expandedFootprint = (building, amount) => {
 export function placementIssue(building, buildings = BUILDINGS) {
   const rule = BUILDING_RULES[building.kind];
   if (!rule) return `No placement rule exists for ${building.kind}.`;
-  const cells = footprint(building);
+  const cells = buildingFootprintCells(building);
   if (cells.some(({ x, y }) => x < 0 || y < 0 || x >= WORLD.cols || y >= WORLD.rows)) return "The footprint extends beyond the map.";
+  const mapMargin = rule.mapMargin ?? 1;
+  if (cells.some(({ x, y }) =>
+    x < mapMargin
+    || y < mapMargin
+    || x >= WORLD.cols - mapMargin
+    || y >= WORLD.rows - mapMargin
+  )) return `${building.name} requires a ${mapMargin}-tile map-edge setback.`;
   if (cells.some(({ x, y }) => !rule.on.includes(terrainKind(x, y)))) return `${building.name} requires ${rule.on.join(" or ")} terrain.`;
   for (const required of rule.beside || []) {
     if (!neighbors(cells).some(({ x, y }) => terrainKind(x, y) === required || (required === "road" && isRoadCell(x, y)))) return `${building.name} must be beside ${required}.`;
@@ -95,17 +104,73 @@ export function placementIssue(building, buildings = BUILDINGS) {
     }
   }
   const occupied = new Set(cells.map(({ x, y }) => key(x, y)));
-  const overlap = buildings.some(other => other.id !== building.id && footprint(other).some(({ x, y }) => occupied.has(key(x, y))));
+  const overlap = buildings.some(other => other.id !== building.id && buildingFootprintCells(other).some(({ x, y }) => occupied.has(key(x, y))));
   if (overlap) return `${building.name} overlaps another building.`;
   if (rule.clearance) {
     const buffered = expandedFootprint(building, rule.clearance);
-    const crowding = buildings.some(other => other.id !== building.id && footprint(other).some(({ x, y }) => buffered.has(key(x, y))));
+    const crowding = buildings.some(other => other.id !== building.id && buildingFootprintCells(other).some(({ x, y }) => buffered.has(key(x, y))));
     if (crowding) return `${building.name} needs ${rule.clearance} tile of operating clearance.`;
   }
   return null;
 }
 
 export const canPlaceBuilding = (building, buildings = BUILDINGS) => !placementIssue(building, buildings);
+
+export const RIVERBEND_ELEMENT_RULES = Object.freeze({
+  tree: Object.freeze({
+    on: Object.freeze(["grass"]),
+    excludesBuildings: true,
+    mapMargin: 1,
+  }),
+  car: Object.freeze({ on: Object.freeze(["road"]) }),
+  truck: Object.freeze({ on: Object.freeze(["road"]) }),
+  tractor: Object.freeze({ on: Object.freeze(["farm"]) }),
+  ferry: Object.freeze({ on: Object.freeze(["water"]) }),
+});
+
+export const TREE_PLACEMENTS = Object.freeze([
+  Object.freeze({ id: "tree-northwest", kind: "tree", x: 1, y: 8, sprite: "deciduous", scale: 0.78 }),
+  Object.freeze({ id: "tree-north-field-edge", kind: "tree", x: 6, y: 8, sprite: "conifer", scale: 0.7 }),
+  Object.freeze({ id: "tree-river-meadow", kind: "tree", x: 8, y: 2, sprite: "deciduous", scale: 0.7 }),
+  Object.freeze({ id: "tree-east-meadow-a", kind: "tree", x: 11, y: 2, sprite: "deciduous", scale: 0.78 }),
+  Object.freeze({ id: "tree-east-meadow-b", kind: "tree", x: 14, y: 3, sprite: "deciduous", scale: 0.7 }),
+  Object.freeze({ id: "tree-east-meadow-c", kind: "tree", x: 18, y: 7, sprite: "conifer", scale: 0.7 }),
+  Object.freeze({ id: "tree-southwest", kind: "tree", x: 4, y: 18, sprite: "deciduous", scale: 0.78 }),
+  Object.freeze({ id: "tree-southbank", kind: "tree", x: 6, y: 18, sprite: "deciduous", scale: 0.7 }),
+  Object.freeze({ id: "tree-utility-edge", kind: "tree", x: 11, y: 13, sprite: "conifer", scale: 0.7 }),
+  Object.freeze({ id: "tree-southeast", kind: "tree", x: 18, y: 13, sprite: "deciduous", scale: 0.78 }),
+]);
+
+export function buildingAtCell(x, y, buildings = BUILDINGS) {
+  return buildings.find(building =>
+    buildingFootprintCells(building).some(cell => cell.x === x && cell.y === y)) || null;
+}
+
+export function elementPlacementIssue(element, buildings = BUILDINGS) {
+  const rule = RIVERBEND_ELEMENT_RULES[element.kind];
+  if (!rule) return `No placement rule exists for ${element.kind}.`;
+  if (
+    !Number.isInteger(element.x)
+    || !Number.isInteger(element.y)
+    || element.x < 0
+    || element.y < 0
+    || element.x >= WORLD.cols
+    || element.y >= WORLD.rows
+  ) return `${element.id || element.kind} must occupy one whole in-bounds map cell.`;
+  const terrain = terrainKind(element.x, element.y);
+  if (!rule.on.includes(terrain)) return `${element.id || element.kind} requires ${rule.on.join(" or ")} terrain, not ${terrain}.`;
+  const mapMargin = rule.mapMargin || 0;
+  if (
+    element.x < mapMargin
+    || element.y < mapMargin
+    || element.x >= WORLD.cols - mapMargin
+    || element.y >= WORLD.rows - mapMargin
+  ) return `${element.id || element.kind} requires a ${mapMargin}-tile map-edge setback.`;
+  if (rule.excludesBuildings && buildingAtCell(element.x, element.y, buildings)) {
+    return `${element.id || element.kind} overlaps a building lot.`;
+  }
+  return null;
+}
 
 const rectangleCells = (left, top, right, bottom, predicate = () => true) => {
   const cells = [];
@@ -120,42 +185,42 @@ export const LAND_REGIONS = [
     id: "river-corridor",
     kind: "river",
     name: "Riverbend River Corridor",
-    cells: rectangleCells(8, 0, 9, WORLD.rows - 1),
+    cells: rectangleCells(RIVER_COLUMNS[0], 0, RIVER_COLUMNS[1], WORLD.rows - 1),
     description: "The river links drinking-water intake, plant cooling, habitat, recreation, and downstream communities. Its condition reflects several sources rather than one isolated site.",
   },
   {
     id: "northbank-fields",
     kind: "fields",
     name: "Northbank Fields",
-    cells: rectangleCells(1, 1, 6, 6),
+    cells: rectangleCells(1, 1, 7, 7),
     description: "A continuous agricultural landscape whose soil, fertilizer timing, crop cover, and stream buffers influence both farm income and nutrient runoff.",
   },
   {
     id: "east-meadow",
     kind: "meadow",
     name: "East Meadow",
-    cells: rectangleCells(11, 1, 17, 7, (x, y) => terrainKind(x, y) === "grass"),
+    cells: rectangleCells(11, 1, 19, 9, (x, y) => terrainKind(x, y) === "grass"),
     description: "Open municipal meadow and scattered woodland provide cooling shade, stormwater infiltration, habitat, and room for carefully planned public uses.",
   },
   {
     id: "energy-campus",
     kind: "industrial",
     name: "Municipal Energy Campus",
-    cells: rectangleCells(11, 11, 14, 14, (x, y) => terrainKind(x, y) === "concrete"),
+    cells: rectangleCells(11, 14, 15, 18, (x, y) => terrainKind(x, y) === "concrete"),
     description: "A hardened utility district with space reserved around heavy infrastructure for access, safety, drainage, and future pollution-control equipment.",
   },
   {
     id: "south-ridge",
     kind: "development",
     name: "South Ridge Energy Parcel",
-    cells: rectangleCells(15, 14, 16, 16, (x, y) => terrainKind(x, y) === "concrete"),
+    cells: rectangleCells(16, 15, 19, 19, (x, y) => terrainKind(x, y) === "concrete"),
     description: "A remediated brownfield set aside for clean-energy development. Reusing it avoids consuming productive farmland or intact habitat.",
   },
   {
     id: "southbank-wetland",
     kind: "wetland",
     name: "Southbank Wetland",
-    cells: rectangleCells(6, 13, 7, 17),
+    cells: rectangleCells(7, 18, 8, 19),
     description: "A connected floodplain wetland that can slow stormwater, trap nutrients, reduce flood peaks, and provide habitat when restored.",
   },
 ];

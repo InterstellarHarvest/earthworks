@@ -5,6 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "python3 -m http.server 4173",
-    "test": "node --test tests/*.test.js"
+    "build:runtime-assets": "python3 scripts/build-runtime-asset-manifest.py --enable-runtime",
+    "check:runtime-assets": "python3 scripts/build-runtime-asset-manifest.py --check --enable-runtime",
+    "test": "node --test tests/*.test.js",
+    "test:production": "node scripts/verify-production-test-surface.mjs",
+    "verify:browser-matrix": "node scripts/verify-production-browser-matrix.mjs",
+    "verify:gameplay-soak": "node scripts/verify-gameplay-soak.mjs",
+    "verify:public-checkpoint-plan": "node scripts/verify-public-checkpoint-plan.mjs",
+    "verify:runtime-paths": "node scripts/verify-production-runtime-paths-cdp.mjs",
+    "verify:gallery-browser": "node scripts/verify-gallery-browser.mjs",
+    "gallery": "python3 scripts/gallery-dev-server.py"
   }
 }

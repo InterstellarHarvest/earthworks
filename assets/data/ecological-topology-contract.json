@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 2,
+  "status": "licensed-pack-source-selection-pending",
+  "tileGeometry": {
+    "projection": "penzilla-512x292",
+    "sourceCanvas": [
+      512,
+      512
+    ],
+    "sourceTopDiamond": [
+      512,
+      292
+    ],
+    "sourceTopOffsetY": 70,
+    "sourceTopAnchor": [
+      256,
+      362
+    ],
+    "defaultCameraScale": 0.125,
+    "defaultDisplayedDiamond": [
+      64,
+      36.5
+    ],
+    "lighting": "upper-left",
+    "pixelEdges": "pack-native"
+  },
+  "primaryMasks": [
+    {
+      "mask": 0,
+      "slug": "isolated",
+      "class": "isolated"
+    },
+    {
+      "mask": 1,
+      "slug": "join-n",
+      "class": "endcap"
+    },
+    {
+      "mask": 2,
+      "slug": "join-e",
+      "class": "endcap"
+    },
+    {
+      "mask": 3,
+      "slug": "join-ne",
+      "class": "outside-corner"
+    },
+    {
+      "mask": 4,
+      "slug": "join-s",
+      "class": "endcap"
+    },
+    {
+      "mask": 5,
+      "slug": "join-ns",
+      "class": "straight"
+    },
+    {
+      "mask": 6,
+      "slug": "join-es",
+      "class": "outside-corner"
+    },
+    {
+      "mask": 7,
+      "slug": "join-nes",
+      "class": "edge"
+    },
+    {
+      "mask": 8,
+      "slug": "join-w",
+      "class": "endcap"
+    },
+    {
+      "mask": 9,
+      "slug": "join-nw",
+      "class": "outside-corner"
+    },
+    {
+      "mask": 10,
+      "slug": "join-ew",
+      "class": "straight"
+    },
+    {
+      "mask": 11,
+      "slug": "join-new",
+      "class": "edge"
+    },
+    {
+      "mask": 12,
+      "slug": "join-sw",
+      "class": "outside-corner"
+    },
+    {
+      "mask": 13,
+      "slug": "join-nsw",
+      "class": "edge"
+    },
+    {
+      "mask": 14,
+      "slug": "join-esw",
+      "class": "edge"
+    },
+    {
+      "mask": 15,
+      "slug": "center",
+      "class": "center"
+    }
+  ],
+  "insideCornerOverlays": [
+    {
+      "slug": "cutout-ne",
+      "adjacentCardinals": [
+        "north",
+        "east"
+      ],
+      "diagonalDelta": [
+        1,
+        -1
+      ]
+    },
+    {
+      "slug": "cutout-se",
+      "adjacentCardinals": [
+        "east",
+        "south"
+      ],
+      "diagonalDelta": [
+        1,
+        1
+      ]
+    },
+    {
+      "slug": "cutout-sw",
+      "adjacentCardinals": [
+        "south",
+        "west"
+      ],
+      "diagonalDelta": [
+        -1,
+        1
+      ]
+    },
+    {
+      "slug": "cutout-nw",
+      "adjacentCardinals": [
+        "west",
+        "north"
+      ],
+      "diagonalDelta": [
+        -1,
+        -1
+      ]
+    }
+  ],
+  "fileContract": {
+    "minimumPrimaryVariantCount": 1,
+    "minimumCenterVariantCount": 1,
+    "assetRoot": "assets/sprites/terrain"
+  },
+  "families": [
+    {
+      "id": "grass",
+      "conditions": [
+        "baseline"
+      ],
+      "firstReviewCondition": "baseline"
+    },
+    {
+      "id": "water",
+      "conditions": [
+        "clean",
+        "polluted",
+        "algae",
+        "flooded",
+        "low-water"
+      ],
+      "firstReviewCondition": "clean"
+    },
+    {
+      "id": "shore",
+      "conditions": [
+        "rocky",
+        "beach",
+        "armored",
+        "eroded",
+        "living-shore-restored"
+      ],
+      "firstReviewCondition": "rocky"
+    },
+    {
+      "id": "wetland",
+      "conditions": [
+        "degraded",
+        "restored",
+        "drought",
+        "flooded"
+      ],
+      "firstReviewCondition": "restored"
+    },
+    {
+      "id": "field",
+      "conditions": [
+        "bare",
+        "planted",
+        "growing",
+        "mature",
+        "harvested",
+        "drought",
+        "flooded"
+      ],
+      "firstReviewCondition": "growing"
+    },
+    {
+      "id": "soil",
+      "conditions": [
+        "bare",
+        "contaminated",
+        "excavated",
+        "remediated"
+      ],
+      "firstReviewCondition": "remediated"
+    },
+    {
+      "id": "road",
+      "conditions": [
+        "baseline",
+        "cracked",
+        "flooded",
+        "repaired",
+        "permeable",
+        "green-street"
+      ],
+      "firstReviewCondition": "baseline",
+      "topologyMode": "surface-with-separated-network-overlays"
+    },
+    {
+      "id": "forest-ground",
+      "conditions": [
+        "sparse",
+        "healthy",
+        "dense",
+        "damaged",
+        "burned",
+        "regrowing"
+      ],
+      "firstReviewCondition": "healthy"
+    },
+    {
+      "id": "river",
+      "conditions": [
+        "clean",
+        "polluted",
+        "algae",
+        "flooded",
+        "low-water"
+      ],
+      "firstReviewCondition": "clean"
+    },
+    {
+      "id": "concrete",
+      "conditions": [
+        "baseline",
+        "cracked",
+        "flooded",
+        "repaired",
+        "permeable"
+      ],
+      "firstReviewCondition": "baseline"
+    },
+    {
+      "id": "pavement",
+      "conditions": [
+        "cracked",
+        "flooded",
+        "repaired",
+        "permeable"
+      ],
+      "firstReviewCondition": "cracked"
+    }
+  ]
+}

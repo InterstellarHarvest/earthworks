@@ -1,0 +1,1275 @@
+{
+  "version": 3,
+  "status": "licensed-pack-source-selection-pending",
+  "runtimeIntegrated": false,
+  "resolutionOrder": [
+    "forcedState",
+    "requestedState",
+    "candidateStates",
+    "familyFallback"
+  ],
+  "integrationBoundary": {
+    "productionShell": "scenarios/play/index.html",
+    "renderer": "src/authored-scenario-renderer.js",
+    "artworkStatus": "pending",
+    "placementContract": "pack-native-projection-reviewed-family-anchor-and-footprint",
+    "legacyCorrectivePlacementRemoved": true
+  },
+  "families": [
+    {
+      "id": "apartment-highrise",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "residential",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/apartment-highrise/baseline.png",
+        "neglected": "assets/sprites/buildings/apartment-highrise/neglected.png",
+        "damaged": "assets/sprites/buildings/apartment-highrise/damaged.png",
+        "energy-retrofit": "assets/sprites/buildings/apartment-highrise/energy-retrofit.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "neglected": "pending",
+        "damaged": "pending",
+        "energy-retrofit": "pending"
+      }
+    },
+    {
+      "id": "apartment-lowrise",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "residential",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/apartment-lowrise/baseline.png",
+        "neglected": "assets/sprites/buildings/apartment-lowrise/neglected.png",
+        "damaged": "assets/sprites/buildings/apartment-lowrise/damaged.png",
+        "energy-retrofit": "assets/sprites/buildings/apartment-lowrise/energy-retrofit.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "neglected": "pending",
+        "damaged": "pending",
+        "energy-retrofit": "pending"
+      }
+    },
+    {
+      "id": "apartment-midrise",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "residential",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/apartment-midrise/baseline.png",
+        "neglected": "assets/sprites/buildings/apartment-midrise/neglected.png",
+        "damaged": "assets/sprites/buildings/apartment-midrise/damaged.png",
+        "energy-retrofit": "assets/sprites/buildings/apartment-midrise/energy-retrofit.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "neglected": "pending",
+        "damaged": "pending",
+        "energy-retrofit": "pending"
+      }
+    },
+    {
+      "id": "battery-storage",
+      "pack": "R-renewable-grid",
+      "lifecycle": "supplemental-baseline-ready",
+      "category": "renewable-grid",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/battery-storage/building_battery_storage_baseline.png",
+        "fault": "assets/sprites/buildings/battery-storage/fault.png",
+        "upgraded": "assets/sprites/buildings/battery-storage/upgraded.png"
+      },
+      "operationalLayers": [
+        "charge-indicators-via-overlay",
+        "fault-effects-via-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "ready-to-register",
+        "fault": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "coal-steam-plant",
+      "pack": "E1-promoted-energy",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "energy",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/coal-steam-plant/baseline.png",
+        "polluting": "assets/sprites/buildings/coal-steam-plant/polluting.png",
+        "offline": "assets/sprites/buildings/coal-steam-plant/offline.png",
+        "active-retrofit": "assets/sprites/buildings/coal-steam-plant/active-retrofit.png",
+        "retired-remediated": "assets/sprites/buildings/coal-steam-plant/retired-remediated.png"
+      },
+      "operationalLayers": [
+        "smoke-overlay",
+        "steam-overlay",
+        "coal-conveyor-overlay",
+        "separate-fault-status-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "polluting": "pending",
+        "offline": "pending",
+        "active-retrofit": "pending",
+        "retired-remediated": "pending"
+      }
+    },
+    {
+      "id": "community-shelter",
+      "pack": "M1-municipal-services",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "municipal-service",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/community-shelter/baseline.png",
+        "damaged": "assets/sprites/buildings/community-shelter/damaged.png",
+        "resilient-upgraded": "assets/sprites/buildings/community-shelter/resilient-upgraded.png"
+      },
+      "operationalLayers": [
+        "open-shelter-via-people-equipment-and-ui"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "damaged": "pending",
+        "resilient-upgraded": "pending"
+      }
+    },
+    {
+      "id": "compost-facility",
+      "pack": "W-water-waste",
+      "lifecycle": "supplemental-baseline-ready",
+      "category": "water-waste",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/compost-facility/building_compost_facility.png",
+        "poorly-managed": "assets/sprites/buildings/compost-facility/poorly-managed.png",
+        "upgraded": "assets/sprites/buildings/compost-facility/upgraded.png"
+      },
+      "operationalLayers": [
+        "loader-via-prop",
+        "clean-steam-via-overlay",
+        "collection-vehicles-via-props"
+      ],
+      "artworkStatus": {
+        "baseline": "ready-to-register",
+        "poorly-managed": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "detached-home-cottage",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "residential",
+      "footprint": [
+        1,
+        1
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/detached-home-cottage/baseline.png",
+        "neglected": "assets/sprites/buildings/detached-home-cottage/neglected.png",
+        "flood-damaged": "assets/sprites/buildings/detached-home-cottage/flood-damaged.png",
+        "energy-retrofit": "assets/sprites/buildings/detached-home-cottage/energy-retrofit.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "neglected": "pending",
+        "flood-damaged": "pending",
+        "energy-retrofit": "pending"
+      }
+    },
+    {
+      "id": "detached-home-craftsman",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "residential",
+      "footprint": [
+        1,
+        1
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/detached-home-craftsman/baseline.png",
+        "neglected": "assets/sprites/buildings/detached-home-craftsman/neglected.png",
+        "flood-damaged": "assets/sprites/buildings/detached-home-craftsman/flood-damaged.png",
+        "energy-retrofit": "assets/sprites/buildings/detached-home-craftsman/energy-retrofit.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "neglected": "pending",
+        "flood-damaged": "pending",
+        "energy-retrofit": "pending"
+      }
+    },
+    {
+      "id": "detached-home-duplex",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "residential",
+      "footprint": [
+        1,
+        1
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/detached-home-duplex/baseline.png",
+        "neglected": "assets/sprites/buildings/detached-home-duplex/neglected.png",
+        "flood-damaged": "assets/sprites/buildings/detached-home-duplex/flood-damaged.png",
+        "energy-retrofit": "assets/sprites/buildings/detached-home-duplex/energy-retrofit.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "neglected": "pending",
+        "flood-damaged": "pending",
+        "energy-retrofit": "pending"
+      }
+    },
+    {
+      "id": "detached-home-ranch",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "residential",
+      "footprint": [
+        1,
+        1
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/detached-home-ranch/baseline.png",
+        "neglected": "assets/sprites/buildings/detached-home-ranch/neglected.png",
+        "flood-damaged": "assets/sprites/buildings/detached-home-ranch/flood-damaged.png",
+        "energy-retrofit": "assets/sprites/buildings/detached-home-ranch/energy-retrofit.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "neglected": "pending",
+        "flood-damaged": "pending",
+        "energy-retrofit": "pending"
+      }
+    },
+    {
+      "id": "fire-station",
+      "pack": "M1-municipal-services",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "municipal-service",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/fire-station/baseline.png",
+        "damaged": "assets/sprites/buildings/fire-station/damaged.png",
+        "resilient-upgraded": "assets/sprites/buildings/fire-station/resilient-upgraded.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "damaged": "pending",
+        "resilient-upgraded": "pending"
+      }
+    },
+    {
+      "id": "gas-combined-cycle",
+      "pack": "E1-promoted-energy",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "energy",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/gas-combined-cycle/baseline.png",
+        "high-emissions-fault": "assets/sprites/buildings/gas-combined-cycle/high-emissions-fault.png",
+        "offline": "assets/sprites/buildings/gas-combined-cycle/offline.png",
+        "upgraded": "assets/sprites/buildings/gas-combined-cycle/upgraded.png"
+      },
+      "operationalLayers": [
+        "exhaust-overlay",
+        "steam-overlay",
+        "heat-shimmer-overlay",
+        "separate-fault-status-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "high-emissions-fault": "pending",
+        "offline": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "geothermal-plant",
+      "pack": "R-renewable-grid",
+      "lifecycle": "supplemental-baseline-ready",
+      "category": "renewable-grid",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/geothermal-plant/building_geothermal_plant_baseline.png",
+        "offline": "assets/sprites/buildings/geothermal-plant/offline.png",
+        "expanded": "assets/sprites/buildings/geothermal-plant/expanded.png",
+        "damaged": "assets/sprites/buildings/geothermal-plant/damaged.png"
+      },
+      "operationalLayers": [
+        "white-steam-via-overlay",
+        "heat-shimmer-via-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "ready-to-register",
+        "offline": "pending",
+        "expanded": "pending",
+        "damaged": "pending"
+      }
+    },
+    {
+      "id": "grain-elevator",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "supplemental-baseline-ready",
+      "category": "food-systems",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/grain-elevator/building_grain_elevator_baseline.png",
+        "damaged": "assets/sprites/buildings/grain-elevator/damaged.png",
+        "dust-control-upgrade": "assets/sprites/buildings/grain-elevator/dust-control-upgrade.png"
+      },
+      "operationalLayers": [
+        "dust-via-overlay",
+        "freight-via-props"
+      ],
+      "artworkStatus": {
+        "baseline": "ready-to-register",
+        "damaged": "pending",
+        "dust-control-upgrade": "pending"
+      }
+    },
+    {
+      "id": "greenhouse",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "supplemental-baseline-ready",
+      "category": "food-systems",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/greenhouse/building_greenhouse_baseline.png",
+        "damaged": "assets/sprites/buildings/greenhouse/damaged.png",
+        "efficient-upgrade": "assets/sprites/buildings/greenhouse/efficient-upgrade.png"
+      },
+      "operationalLayers": [
+        "fans-via-overlay",
+        "service-activity-via-props"
+      ],
+      "artworkStatus": {
+        "baseline": "ready-to-register",
+        "damaged": "pending",
+        "efficient-upgrade": "pending"
+      }
+    },
+    {
+      "id": "hazardous-waste-facility",
+      "pack": "W-water-waste",
+      "lifecycle": "supplemental-baseline-ready",
+      "category": "water-waste",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/hazardous-waste-facility/building_hazardous_waste_facility_baseline.png",
+        "leak-damaged": "assets/sprites/buildings/hazardous-waste-facility/leak-damaged.png",
+        "secured-upgraded": "assets/sprites/buildings/hazardous-waste-facility/secured-upgraded.png"
+      },
+      "operationalLayers": [
+        "warning-via-overlay",
+        "response-vehicles-via-props"
+      ],
+      "artworkStatus": {
+        "baseline": "ready-to-register",
+        "leak-damaged": "pending",
+        "secured-upgraded": "pending"
+      }
+    },
+    {
+      "id": "hospital-clinic",
+      "pack": "M1-municipal-services",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "municipal-service",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/hospital-clinic/baseline.png",
+        "damaged": "assets/sprites/buildings/hospital-clinic/damaged.png",
+        "resilient-upgraded": "assets/sprites/buildings/hospital-clinic/resilient-upgraded.png"
+      },
+      "operationalLayers": [
+        "overloaded-via-people-vehicles-and-ui"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "damaged": "pending",
+        "resilient-upgraded": "pending"
+      }
+    },
+    {
+      "id": "hotel",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "commercial",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/hotel/baseline.png",
+        "closed": "assets/sprites/buildings/hotel/closed.png",
+        "damaged": "assets/sprites/buildings/hotel/damaged.png",
+        "resilient-upgrade": "assets/sprites/buildings/hotel/resilient-upgrade.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "closed": "pending",
+        "damaged": "pending",
+        "resilient-upgrade": "pending"
+      }
+    },
+    {
+      "id": "hydro-powerhouse",
+      "pack": "R-renewable-grid",
+      "lifecycle": "supplemental-baseline-ready",
+      "category": "renewable-grid",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/hydro-powerhouse/building_hydro_powerhouse_baseline.png",
+        "offline": "assets/sprites/buildings/hydro-powerhouse/offline.png",
+        "fish-passage-upgraded": "assets/sprites/buildings/hydro-powerhouse/fish-passage-upgraded.png"
+      },
+      "operationalLayers": [
+        "gate-water-via-overlay",
+        "spill-via-overlay",
+        "water-level-via-terrain"
+      ],
+      "artworkStatus": {
+        "baseline": "ready-to-register",
+        "offline": "pending",
+        "fish-passage-upgraded": "pending"
+      }
+    },
+    {
+      "id": "landfill",
+      "pack": "W-water-waste",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "water-waste",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline-active",
+      "aliases": {
+        "default": "baseline-active"
+      },
+      "assets": {
+        "baseline-active": "assets/sprites/buildings/landfill/baseline-active.png",
+        "over-capacity": "assets/sprites/buildings/landfill/over-capacity.png",
+        "capped": "assets/sprites/buildings/landfill/capped.png",
+        "remediated": "assets/sprites/buildings/landfill/remediated.png"
+      },
+      "operationalLayers": [
+        "collection-trucks-via-props",
+        "landfill-gas-via-overlay",
+        "litter-via-overlay"
+      ],
+      "artworkStatus": {
+        "baseline-active": "pending",
+        "over-capacity": "pending",
+        "capped": "pending",
+        "remediated": "pending"
+      }
+    },
+    {
+      "id": "main-street-cafe",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "commercial",
+      "footprint": [
+        2,
+        1
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/main-street-cafe/baseline.png",
+        "closed-vacant": "assets/sprites/buildings/main-street-cafe/closed-vacant.png",
+        "damaged": "assets/sprites/buildings/main-street-cafe/damaged.png",
+        "upgraded": "assets/sprites/buildings/main-street-cafe/upgraded.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "closed-vacant": "pending",
+        "damaged": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "main-street-corner-shop",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "commercial",
+      "footprint": [
+        2,
+        1
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/main-street-corner-shop/baseline.png",
+        "closed-vacant": "assets/sprites/buildings/main-street-corner-shop/closed-vacant.png",
+        "damaged": "assets/sprites/buildings/main-street-corner-shop/damaged.png",
+        "upgraded": "assets/sprites/buildings/main-street-corner-shop/upgraded.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "closed-vacant": "pending",
+        "damaged": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "main-street-grocery",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "commercial",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/main-street-grocery/baseline.png",
+        "closed-vacant": "assets/sprites/buildings/main-street-grocery/closed-vacant.png",
+        "damaged": "assets/sprites/buildings/main-street-grocery/damaged.png",
+        "upgraded": "assets/sprites/buildings/main-street-grocery/upgraded.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "closed-vacant": "pending",
+        "damaged": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "main-street-row-shop",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "commercial",
+      "footprint": [
+        2,
+        1
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/main-street-row-shop/baseline.png",
+        "closed-vacant": "assets/sprites/buildings/main-street-row-shop/closed-vacant.png",
+        "damaged": "assets/sprites/buildings/main-street-row-shop/damaged.png",
+        "upgraded": "assets/sprites/buildings/main-street-row-shop/upgraded.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "closed-vacant": "pending",
+        "damaged": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "nuclear-station",
+      "pack": "E1-promoted-energy",
+      "lifecycle": "supplemental-baseline-ready",
+      "category": "energy",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/nuclear-station/building_nuclear_station_baseline.png",
+        "refueling-outage": "assets/sprites/buildings/nuclear-station/refueling-outage.png",
+        "emergency-shutdown": "assets/sprites/buildings/nuclear-station/emergency-shutdown.png",
+        "cooling-safety-upgrade": "assets/sprites/buildings/nuclear-station/cooling-safety-upgrade.png"
+      },
+      "operationalLayers": [
+        "white-cooling-steam-overlay",
+        "cooling-water-overlay",
+        "separate-fault-status-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "ready-to-register",
+        "refueling-outage": "pending",
+        "emergency-shutdown": "pending",
+        "cooling-safety-upgrade": "pending"
+      }
+    },
+    {
+      "id": "office-building",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "commercial",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/office-building/baseline.png",
+        "vacant": "assets/sprites/buildings/office-building/vacant.png",
+        "damaged": "assets/sprites/buildings/office-building/damaged.png",
+        "efficient-upgrade": "assets/sprites/buildings/office-building/efficient-upgrade.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "vacant": "pending",
+        "damaged": "pending",
+        "efficient-upgrade": "pending"
+      }
+    },
+    {
+      "id": "public-works-yard",
+      "pack": "M1-municipal-services",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "municipal-service",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/public-works-yard/baseline.png",
+        "damaged": "assets/sprites/buildings/public-works-yard/damaged.png",
+        "resilient-upgraded": "assets/sprites/buildings/public-works-yard/resilient-upgraded.png"
+      },
+      "operationalLayers": [
+        "active-response-via-vehicles-equipment-and-ui"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "damaged": "pending",
+        "resilient-upgraded": "pending"
+      }
+    },
+    {
+      "id": "recycling-center",
+      "pack": "W-water-waste",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "water-waste",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/recycling-center/baseline.png",
+        "overloaded": "assets/sprites/buildings/recycling-center/overloaded.png",
+        "upgraded": "assets/sprites/buildings/recycling-center/upgraded.png"
+      },
+      "operationalLayers": [
+        "conveyor-via-overlay",
+        "collection-vehicles-via-props"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "overloaded": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "stormwater-pump-station",
+      "pack": "W-water-waste",
+      "lifecycle": "supplemental-baseline-ready",
+      "category": "water-waste",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/stormwater-pump-station/building_stormwater_pump_station_baseline.png",
+        "offline": "assets/sprites/buildings/stormwater-pump-station/offline.png",
+        "upgraded": "assets/sprites/buildings/stormwater-pump-station/upgraded.png"
+      },
+      "operationalLayers": [
+        "active-pumping-via-overlay",
+        "water-discharge-via-overlay",
+        "warning-beacon-via-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "ready-to-register",
+        "offline": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "transit-station",
+      "pack": "M1-municipal-services",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "municipal-service",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/transit-station/baseline.png",
+        "damaged": "assets/sprites/buildings/transit-station/damaged.png",
+        "clean-mobility-upgraded": "assets/sprites/buildings/transit-station/clean-mobility-upgraded.png"
+      },
+      "operationalLayers": [
+        "crowded-via-people-vehicles-and-ui"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "damaged": "pending",
+        "clean-mobility-upgraded": "pending"
+      }
+    },
+    {
+      "id": "transmission-tower",
+      "pack": "R-renewable-grid",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "renewable-grid",
+      "footprint": [
+        1,
+        1
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/transmission-tower/baseline.png",
+        "damaged": "assets/sprites/buildings/transmission-tower/damaged.png",
+        "upgraded": "assets/sprites/buildings/transmission-tower/upgraded.png"
+      },
+      "operationalLayers": [
+        "conductors-via-overlay",
+        "power-flow-via-overlay",
+        "fault-effects-via-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "damaged": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "wastewater-treatment",
+      "pack": "W-water-waste",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "water-waste",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/wastewater-treatment/baseline.png",
+        "polluting-overflow": "assets/sprites/buildings/wastewater-treatment/polluting-overflow.png",
+        "offline": "assets/sprites/buildings/wastewater-treatment/offline.png",
+        "upgraded": "assets/sprites/buildings/wastewater-treatment/upgraded.png"
+      },
+      "operationalLayers": [
+        "aeration-via-overlay",
+        "water-flow-via-overlay",
+        "service-vehicles-via-props"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "polluting-overflow": "pending",
+        "offline": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "water-storage",
+      "pack": "W-water-waste",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "water-waste",
+      "footprint": [
+        1,
+        1
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/water-storage/baseline.png",
+        "low-storage": "assets/sprites/buildings/water-storage/low-storage.png",
+        "damaged": "assets/sprites/buildings/water-storage/damaged.png",
+        "upgraded": "assets/sprites/buildings/water-storage/upgraded.png"
+      },
+      "operationalLayers": [
+        "level-indicator-via-overlay-when-needed"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "low-storage": "pending",
+        "damaged": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "public-market",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "commercial",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/public-market/baseline.png",
+        "neglected-closed": "assets/sprites/buildings/public-market/neglected-closed.png",
+        "upgraded": "assets/sprites/buildings/public-market/upgraded.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "neglected-closed": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "residential",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "residential",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/residential/baseline.png",
+        "neglected": "assets/sprites/buildings/residential/neglected.png",
+        "flooded": "assets/sprites/buildings/residential/flooded.png",
+        "energy-retrofit": "assets/sprites/buildings/residential/energy-retrofit.png",
+        "rooftop-solar": "assets/sprites/buildings/residential/rooftop-solar.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "neglected": "pending",
+        "flooded": "pending",
+        "energy-retrofit": "pending",
+        "rooftop-solar": "pending"
+      }
+    },
+    {
+      "id": "school",
+      "pack": "M1-municipal-services",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "municipal-service",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/school/baseline.png",
+        "heat-stressed-closed": "assets/sprites/buildings/school/heat-stressed-closed.png",
+        "damaged": "assets/sprites/buildings/school/damaged.png",
+        "green-resilient": "assets/sprites/buildings/school/green-resilient.png"
+      },
+      "operationalLayers": [],
+      "artworkStatus": {
+        "baseline": "pending",
+        "heat-stressed-closed": "pending",
+        "damaged": "pending",
+        "green-resilient": "pending"
+      }
+    },
+    {
+      "id": "waterfront-mill",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "supplemental-baseline-ready",
+      "category": "commercial",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/waterfront-mill/building_waterfront_mill_baseline.png",
+        "degraded": "assets/sprites/buildings/waterfront-mill/degraded.png",
+        "flooded-closed": "assets/sprites/buildings/waterfront-mill/flooded-closed.png",
+        "restored": "assets/sprites/buildings/waterfront-mill/restored.png"
+      },
+      "operationalLayers": [
+        "waterwheel-via-overlay",
+        "water-via-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "ready-to-register",
+        "degraded": "pending",
+        "flooded-closed": "pending",
+        "restored": "pending"
+      }
+    },
+    {
+      "id": "farmstead",
+      "pack": "N-neighborhood-food-systems",
+      "lifecycle": "supplemental-baseline-ready",
+      "category": "agriculture",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/farmstead/building_farmstead_baseline.png",
+        "precision-upgraded": "assets/sprites/buildings/farmstead/precision-upgraded.png",
+        "drought-stressed": "assets/sprites/buildings/farmstead/drought-stressed.png",
+        "flood-damaged": "assets/sprites/buildings/farmstead/flood-damaged.png"
+      },
+      "operationalLayers": [
+        "windmill-via-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "ready-to-register",
+        "precision-upgraded": "pending",
+        "drought-stressed": "pending",
+        "flood-damaged": "pending"
+      }
+    },
+    {
+      "id": "solar-facility",
+      "pack": "R-renewable-grid",
+      "lifecycle": "supplemental-baseline-ready",
+      "category": "renewable-grid",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/solar-facility/building_solar_facility_baseline.png",
+        "active-construction": "assets/sprites/buildings/solar-facility/active-construction.png",
+        "damaged-offline": "assets/sprites/buildings/solar-facility/damaged-offline.png",
+        "storage-upgraded": "assets/sprites/buildings/solar-facility/storage-upgraded.png"
+      },
+      "operationalLayers": [
+        "glint-via-overlay",
+        "fault-status-via-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "ready-to-register",
+        "active-construction": "pending",
+        "damaged-offline": "pending",
+        "storage-upgraded": "pending"
+      }
+    },
+    {
+      "id": "substation",
+      "pack": "R-renewable-grid",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "renewable-grid",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/substation/baseline.png",
+        "fault-damaged": "assets/sprites/buildings/substation/fault-damaged.png",
+        "upgraded": "assets/sprites/buildings/substation/upgraded.png"
+      },
+      "operationalLayers": [
+        "fault-sparks-via-overlay",
+        "fault-status-via-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "fault-damaged": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "waterworks",
+      "pack": "W-water-waste",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "water-waste",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/waterworks/baseline.png",
+        "contaminated-intake": "assets/sprites/buildings/waterworks/contaminated-intake.png",
+        "offline": "assets/sprites/buildings/waterworks/offline.png",
+        "upgraded": "assets/sprites/buildings/waterworks/upgraded.png"
+      },
+      "operationalLayers": [
+        "basin-water-via-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "contaminated-intake": "pending",
+        "offline": "pending",
+        "upgraded": "pending"
+      }
+    },
+    {
+      "id": "town-hall",
+      "pack": "M1-municipal-services",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "municipal-service",
+      "footprint": [
+        2,
+        2
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/town-hall/baseline.png",
+        "damaged": "assets/sprites/buildings/town-hall/damaged.png",
+        "resilient-upgraded": "assets/sprites/buildings/town-hall/resilient-upgraded.png"
+      },
+      "operationalLayers": [
+        "flag-via-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "damaged": "pending",
+        "resilient-upgraded": "pending"
+      }
+    },
+    {
+      "id": "wind-turbine",
+      "pack": "R-renewable-grid",
+      "lifecycle": "licensed-pack-mapping-pending",
+      "category": "renewable-grid",
+      "footprint": [
+        1,
+        1
+      ],
+      "fallbackState": "baseline",
+      "aliases": {
+        "default": "baseline"
+      },
+      "assets": {
+        "baseline": "assets/sprites/buildings/wind-turbine/baseline.png",
+        "offline": "assets/sprites/buildings/wind-turbine/offline.png",
+        "damaged": "assets/sprites/buildings/wind-turbine/damaged.png"
+      },
+      "operationalLayers": [
+        "rotor-via-overlay"
+      ],
+      "artworkStatus": {
+        "baseline": "pending",
+        "offline": "pending",
+        "damaged": "pending"
+      }
+    }
+  ],
+  "maintainedBy": "docs/licensed-asset-pack-adoption.md",
+  "nativeContract": {
+    "projection": "penzilla-512x292",
+    "sourceTile": [
+      512,
+      292
+    ],
+    "defaultCameraScale": 0.125,
+    "defaultDisplayedTile": [
+      64,
+      36.5
+    ],
+    "correctiveTransformsAllowed": false,
+    "familyAnchorReviewRequired": true,
+    "pendingArtworkFallback": "procedural-footprint-placeholder"
+  }
+}
