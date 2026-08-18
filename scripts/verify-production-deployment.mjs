@@ -153,7 +153,7 @@ try {
     );
   }
   for (const required of [
-    "/assets/data/structural-assets.json",
+    "/assets/data/runtime-assets.json",
     "/assets/data/motion-overlay-defaults.json",
     "/assets/scenarios/contracts/",
   ]) {

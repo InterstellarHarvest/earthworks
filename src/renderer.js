@@ -1,3 +1,5 @@
+import { configureCanvasFrame } from "./canvas-render-quality.js";
+import { buildingSpriteFlipX } from "./building-orientation.js";
 import {
   WORLD,
   BUILDINGS,
@@ -21,6 +23,7 @@ import {
   bridgeLeafSceneY,
   bridgeOpenness,
   scheduledTraffic,
+  travelDirectionForVelocity,
 } from "./traffic.js";
 import {
   deterministicOverlayState,
@@ -46,6 +49,12 @@ const colors = {
 };
 
 const restoredWetlandColors = ["#4f8968", "#275947", "#8fc47b"];
+const RIVERBEND_ROAD_FACING_MIRRORS = new Set([
+  "power-plant",
+  "town-hall",
+  "school",
+  "homes-west",
+]);
 const buildingCenter = id => {
   const building = BUILDINGS.find(candidate => candidate.id === id);
   return {
@@ -121,6 +130,20 @@ function drawWorldBase(ctx) {
   ], "rgba(12, 21, 18, .32)");
   polygon(ctx, [right, bottom, { x: bottom.x, y: bottom.y + 30 }, { x: right.x, y: right.y + 30 }], "#513c28", "#2b251d");
   polygon(ctx, [left, bottom, { x: bottom.x, y: bottom.y + 30 }, { x: left.x, y: left.y + 30 }], "#6f5231", "#2b251d");
+}
+
+function clipToWorldSurface(ctx) {
+  const points = [
+    tilePoints(0, 0)[0],
+    tilePoints(WORLD.cols - 1, 0)[1],
+    tilePoints(WORLD.cols - 1, WORLD.rows - 1)[2],
+    tilePoints(0, WORLD.rows - 1)[3],
+  ];
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  for (const point of points.slice(1)) ctx.lineTo(point.x, point.y);
+  ctx.closePath();
+  ctx.clip();
 }
 
 function overlayColor(kind, x, y, state) {
@@ -355,7 +378,7 @@ function drawTerrainTile(ctx, x, y, kind, variant, overlay, state, time, ecologi
   if (!ecologicalOwnsDetails && !suppressFallbackMotion) {
     drawTerrainMotion(ctx, x, y, kind, center, state, time);
   }
-  if (kind === "road") drawRoadMarkings(ctx, x, y, center);
+  if (kind === "road" && !ecologicalDrawn) drawRoadMarkings(ctx, x, y, center);
   if (kind === "water" && isRoadCell(x, y)) drawBridge(ctx, x, y, points, center, bridgeOpenness(time));
 
   const tint = overlayColor(overlay, x, y, state);
@@ -367,6 +390,23 @@ function fallbackBuilding(ctx, x, y, width = 64, height = 54) {
   ctx.fillRect(Math.round(x - width / 2), Math.round(y - height), width, height);
   ctx.fillStyle = "#c6b177";
   ctx.fillRect(Math.round(x - width / 2 + 6), Math.round(y - height + 7), width - 12, 8);
+}
+
+function drawRiverbendBuildingAsset(ctx, record, targetAnchor, scale, building) {
+  const flipX = buildingSpriteFlipX(building)
+    || RIVERBEND_ROAD_FACING_MIRRORS.has(building.id);
+  if (!flipX) return productionAssetRuntime.drawAsset(ctx, record, targetAnchor, scale);
+  // Apply the mirror in this revisioned renderer rather than relying on the
+  // runtime helper's optional argument. Firefox and VS Code webviews can retain
+  // an older nested runtime module after refreshing an iframe; this transform
+  // remains anchor-preserving even in that mixed-cache state.
+  ctx.save();
+  ctx.translate(Math.round(targetAnchor.x), 0);
+  ctx.scale(-1, 1);
+  ctx.translate(-Math.round(targetAnchor.x), 0);
+  const drawn = productionAssetRuntime.drawAsset(ctx, record, targetAnchor, scale);
+  ctx.restore();
+  return drawn;
 }
 
 function drawConstruction(ctx, building, time) {
@@ -400,7 +440,7 @@ function drawBuilding(ctx, building, state, time) {
       requestedState: plantState,
       seed: building.id,
     });
-    if (!productionAssetRuntime.drawAsset(ctx, record, { x, y: baseline }, WORLD.tileW / 512)) {
+    if (!drawRiverbendBuildingAsset(ctx, record, { x, y: baseline }, WORLD.tileW / 512, building)) {
       fallbackBuilding(ctx, x, baseline, 120, 90);
     }
     if (projectActive(state, "scrubber") || projectActive(state, "cooling")) {
@@ -417,7 +457,7 @@ function drawBuilding(ctx, building, state, time) {
         requestedState: "storage-upgraded",
         seed: building.id,
       });
-      if (!productionAssetRuntime.drawAsset(ctx, record, { x, y: baseline }, WORLD.tileW / 512)) {
+      if (!drawRiverbendBuildingAsset(ctx, record, { x, y: baseline }, WORLD.tileW / 512, building)) {
         fallbackBuilding(ctx, x, baseline);
       }
     }
@@ -454,7 +494,7 @@ function drawBuilding(ctx, building, state, time) {
     requestedState,
     seed: building.id,
   });
-  if (!record || !productionAssetRuntime.drawAsset(ctx, record, { x, y: baseline }, WORLD.tileW / 512)) {
+  if (!record || !drawRiverbendBuildingAsset(ctx, record, { x, y: baseline }, WORLD.tileW / 512, building)) {
     fallbackBuilding(ctx, x, baseline);
   }
 }
@@ -479,7 +519,7 @@ function drawPowerLines(ctx) {
   ctx.setLineDash([]);
 }
 
-function movingItems(time) {
+export function movingItems(time) {
   const farm = (time / 9200) % 1;
   const traffic = scheduledTraffic(time);
   return [
@@ -488,7 +528,7 @@ function movingItems(time) {
       y: MAIN_ROAD_ROW - 0.07,
       family: "municipal-truck",
       state: "utility",
-      direction: traffic.velocities.truck >= 0 ? "east" : "west",
+      direction: travelDirectionForVelocity(traffic.velocities.truck, "east"),
       seed: "riverbend-utility-truck",
     },
     {
@@ -496,7 +536,7 @@ function movingItems(time) {
       y: traffic.carY,
       family: "passenger-car",
       state: "baseline",
-      direction: traffic.velocities.car >= 0 ? "south" : "north",
+      direction: travelDirectionForVelocity(traffic.velocities.car, "south"),
       seed: "riverbend-passenger-car",
     },
     {
@@ -512,7 +552,7 @@ function movingItems(time) {
       y: traffic.boatY,
       family: "river-boat",
       state: "recreational",
-      direction: traffic.velocities.boat >= 0 ? "south" : "north",
+      direction: travelDirectionForVelocity(traffic.velocities.boat, "south"),
       seed: "riverbend-river-boat",
       motion: "ferry",
     },
@@ -624,18 +664,20 @@ function drawRegionHighlight(ctx, region, selected = false) {
   ctx.restore();
 }
 
-function drawBackdrop(ctx, time) {
-  const sky = ctx.createLinearGradient(0, 0, 0, WORLD.height);
-  sky.addColorStop(0, "#75b9c4");
-  sky.addColorStop(0.48, "#cde1bd");
-  sky.addColorStop(1, "#8dab75");
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+function drawBackdrop(ctx, time, transparent = false) {
+  if (!transparent) {
+    const sky = ctx.createLinearGradient(0, 0, 0, WORLD.height);
+    sky.addColorStop(0, "#75b9c4");
+    sky.addColorStop(0.48, "#cde1bd");
+    sky.addColorStop(1, "#8dab75");
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+  }
 
   ctx.fillStyle = "rgba(255, 250, 222, .38)";
   for (let i = 0; i < 5; i += 1) {
     const x = (i * 287 + time / 120) % (WORLD.width + 220) - 110;
-    const y = 42 + (i % 3) * 25;
+    const y = 24 + (i % 5) * 58;
     const cloud = [
       { x: x - 42, y: y + 6 }, { x: x - 22, y: y - 5 }, { x: x + 2, y: y - 11 },
       { x: x + 27, y: y - 3 }, { x: x + 48, y: y + 8 }, { x: x + 32, y: y + 14 },
@@ -646,9 +688,9 @@ function drawBackdrop(ctx, time) {
 }
 
 export function render(ctx, state, ui, time, options = {}) {
-  ctx.imageSmoothingEnabled = false;
+  configureCanvasFrame(ctx);
   ctx.clearRect(0, 0, WORLD.width, WORLD.height);
-  drawBackdrop(ctx, time);
+  drawBackdrop(ctx, time, options.transparentBackdrop === true);
   drawWorldBase(ctx);
 
   const tiles = [];
@@ -670,6 +712,13 @@ export function render(ctx, state, ui, time, options = {}) {
       time,
       options.ecologicalRenderer,
     );
+  }
+  for (const item of tiles) {
+    if (item.kind !== "road") continue;
+    const center = iso(item.x, item.y);
+    drawRiverbendEcologicalTile(ctx, item.x, item.y, state, center, time, { topOnly: true });
+    const tint = overlayColor(ui.overlay, item.x, item.y, state);
+    if (tint) polygon(ctx, tilePoints(item.x, item.y), tint);
   }
 
   const hoveredRegion = LAND_REGIONS.find(region => region.id === ui.hoverRegion);
@@ -712,6 +761,8 @@ export function render(ctx, state, ui, time, options = {}) {
       x: mover.x,
       y: mover.y,
       draw: () => {
+        ctx.save();
+        clipToWorldSurface(ctx);
         const p = iso(mover.x, mover.y, 3);
         const baseline = p.y + 8;
         const record = productionAssetRuntime.requestElementAsset(mover.family, mover.state, {
@@ -729,6 +780,7 @@ export function render(ctx, state, ui, time, options = {}) {
         if (mover.motion === "ferry" && motionPlacement) {
           drawMotionOverlay(ctx, "elements/boat/exhaust", motionPlacement, time, { flip: record.flipX });
         }
+        ctx.restore();
       },
     });
   }

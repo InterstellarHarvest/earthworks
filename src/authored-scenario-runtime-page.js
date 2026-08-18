@@ -20,6 +20,7 @@ export async function mountAuthoredScenarioRuntimePage(scenarioId, options = {})
   const canvas = root.querySelector("#map");
   const status = root.querySelector("#status");
   const controls = root.querySelector(".controls");
+  const transparentPreviewBackdrop = new URLSearchParams(globalThis.location?.search || "").get("ui-preview") === "map";
   if (!canvas || !status || !controls) throw new Error("Authored scenario runtime page requires #map, #status, and .controls.");
 
   status.textContent = "Loading scenario and production catalogs…";
@@ -74,7 +75,7 @@ export async function mountAuthoredScenarioRuntimePage(scenarioId, options = {})
       state,
       productionAssetRuntime,
       reducedMotion ? 0 : time,
-      { ...runtime.adapter, selectedObjectId },
+      { ...runtime.adapter, selectedObjectId, transparentBackdrop: transparentPreviewBackdrop },
     );
     status.textContent = authoredScenarioRuntimeStatus(
       runtime,

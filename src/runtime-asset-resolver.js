@@ -14,10 +14,10 @@ const hash = value => {
 };
 
 const DEFAULT_TRAVEL_DIRECTION_MAP = Object.freeze({
-  north: Object.freeze({ drawnDirection: "back", flipX: false }),
-  east: Object.freeze({ drawnDirection: "front", flipX: true }),
-  south: Object.freeze({ drawnDirection: "front", flipX: false }),
-  west: Object.freeze({ drawnDirection: "back", flipX: true }),
+  north: Object.freeze({ drawnDirection: "back", flipX: true }),
+  east: Object.freeze({ drawnDirection: "front", flipX: false }),
+  south: Object.freeze({ drawnDirection: "front", flipX: true }),
+  west: Object.freeze({ drawnDirection: "back", flipX: false }),
 });
 
 function familyKey(manifest, familyId, kind = "structure") {
@@ -62,9 +62,12 @@ function directionRequest(family, request) {
   const map = family.travelDirectionMap || DEFAULT_TRAVEL_DIRECTION_MAP;
   const resolved = map[direction];
   if (!resolved) throw new RangeError(`Unknown travel direction: ${request.direction}.`);
+  const projectionFacing = DEFAULT_TRAVEL_DIRECTION_MAP[direction];
   return {
     drawnDirection: resolved.drawnDirection,
-    flipX: Boolean(resolved.flipX),
+    flipX: resolved.drawnDirection === projectionFacing.drawnDirection
+      ? projectionFacing.flipX
+      : Boolean(resolved.flipX),
     travelDirection: direction,
   };
 }
@@ -130,6 +133,17 @@ export function resolveRuntimeAsset(manifest, familyId, request = {}) {
   if (direction.drawnDirection) {
     const matching = records.filter(record => record.direction === direction.drawnDirection);
     if (matching.length) records = matching;
+  }
+  if (request.geometryVariantId) {
+    const requestedGeometry = normalize(request.geometryVariantId);
+    const matching = records.filter(record => normalize(record.geometryVariantId) === requestedGeometry);
+    if (!matching.length) {
+      if (request.allowMissingGeometryVariant) return null;
+      throw new RangeError(
+        `Unavailable geometry variant for ${family.familyId}/${stateResolution.state}: ${request.geometryVariantId}.`,
+      );
+    }
+    records = matching;
   }
   if (request.visualVariantId) {
     const matching = records.filter(record => record.visualVariantId === request.visualVariantId);

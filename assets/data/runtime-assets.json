@@ -7546,12 +7546,12 @@
       "states": {
         "baseline": [
           {
-            "visualVariantId": "default",
+            "visualVariantId": "straight-ns",
             "direction": null,
-            "geometryVariantId": null,
+            "geometryVariantId": "straight-ns",
             "cosmeticVariantId": null,
-            "assetRole": "network-tile-7",
-            "productionPath": "assets/sprites/terrain/road/terrain_road_baseline_network_tile_7.png",
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_baseline_straight_ns.png",
             "footprint": [
               1,
               1
@@ -7568,18 +7568,271 @@
               512,
               512
             ],
-            "sha256": "e40931d1337a4050004cff0538ebac9666066ad39bbaedc2df57a518f4ee9aa6"
+            "sha256": "53803626909b264065e5c1fef8b3233fada387177781bb9b18fd975704a61d59"
+          },
+          {
+            "visualVariantId": "straight-ew",
+            "direction": null,
+            "geometryVariantId": "straight-ew",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_baseline_straight_ew.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "497d0e59f7a40b7710549a541ca6d0f6b641832ab4549df61a75280238c38454"
+          },
+          {
+            "visualVariantId": "corner-ne",
+            "direction": null,
+            "geometryVariantId": "corner-ne",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_baseline_corner_ne.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "0675ea1ccc1d6cca295582bad8ee393a3d7b7f2e915f669ad489c09665aa8252"
+          },
+          {
+            "visualVariantId": "corner-es",
+            "direction": null,
+            "geometryVariantId": "corner-es",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_baseline_corner_es.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "e6eaada0296a20a7da421c0bd1cac9232eedaa2f7b7e8f349467015a731b0c00"
+          },
+          {
+            "visualVariantId": "corner-sw",
+            "direction": null,
+            "geometryVariantId": "corner-sw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_baseline_corner_sw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "731cce806bbfa38997469eb52a2bfe9a56ac0ae9334f4ac1607c7b42a5a7e242"
+          },
+          {
+            "visualVariantId": "corner-wn",
+            "direction": null,
+            "geometryVariantId": "corner-wn",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_baseline_corner_wn.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "6d1c9beb175711e8ad861d616c955487eb2c482a2ed80811e80dcd750bc60841"
+          },
+          {
+            "visualVariantId": "t-nes",
+            "direction": null,
+            "geometryVariantId": "t-nes",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_baseline_t_nes.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "a0cd7f74661336c501fbbebb87efab029bfbc5e09f53bc17a82adb042fce3ffc"
+          },
+          {
+            "visualVariantId": "t-esw",
+            "direction": null,
+            "geometryVariantId": "t-esw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_baseline_t_esw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "cbba77f8364acb4bcd8acc7bd7f64a33c79ae42a1dc75d654684485aa0d8c58b"
+          },
+          {
+            "visualVariantId": "t-swn",
+            "direction": null,
+            "geometryVariantId": "t-swn",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_baseline_t_swn.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "c42c6899760adbb3054e751165065ec09da1d9731810d92333a980b8a128fcfd"
+          },
+          {
+            "visualVariantId": "t-wne",
+            "direction": null,
+            "geometryVariantId": "t-wne",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_baseline_t_wne.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "1c7fc0eb70f3e3f2c21f1748c554f762a0edd87ef011d5c32fb176cbe8a635a6"
+          },
+          {
+            "visualVariantId": "cross-nesw",
+            "direction": null,
+            "geometryVariantId": "cross-nesw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_baseline_cross_nesw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "f6daa69fa428bec06d6414fdca01de9311847f3457156c8f7ad1e352f561e3c7"
           }
         ],
         "cracked": [
           {
-            "visualVariantId": "default",
+            "visualVariantId": "straight-ns",
             "direction": null,
-            "geometryVariantId": null,
+            "geometryVariantId": "straight-ns",
             "cosmeticVariantId": null,
-            "assetRole": "primary",
-            "productionPath": "assets/sprites/terrain/road/terrain_road_cracked.png",
-            "footprint": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_cracked_straight_ns.png",
+            "footprint": [
+              1,
+              1
+            ],
             "offset": [
               0,
               0
@@ -7592,18 +7845,271 @@
               512,
               512
             ],
-            "sha256": "f6afeabfbce57c73e543e89a06aadaafb1841ef5a270aaef14f1a31154d73388"
+            "sha256": "eb5289fa9bba8a92f014d7b3bcdaf9e2de5f250a77c418f78cdd247dd08945b7"
+          },
+          {
+            "visualVariantId": "straight-ew",
+            "direction": null,
+            "geometryVariantId": "straight-ew",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_cracked_straight_ew.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "cd5fdf1e5e07d0f5e7d5493df9f993579cd559cae39f35e0269f9ac5971f1a82"
+          },
+          {
+            "visualVariantId": "corner-ne",
+            "direction": null,
+            "geometryVariantId": "corner-ne",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_cracked_corner_ne.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "efa7f4b38b9f88005ea674c85d461ad6871c2b7d21327074461105e19bd7c583"
+          },
+          {
+            "visualVariantId": "corner-es",
+            "direction": null,
+            "geometryVariantId": "corner-es",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_cracked_corner_es.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "9ba37d142a01f82e397b03eec400489c246042c047fc5758a2a6832cc9e08bd6"
+          },
+          {
+            "visualVariantId": "corner-sw",
+            "direction": null,
+            "geometryVariantId": "corner-sw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_cracked_corner_sw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "4d9c2dd875ed710e4b0a6ef904fa6af531b307d48d24fc87afd1cd32e7582bbd"
+          },
+          {
+            "visualVariantId": "corner-wn",
+            "direction": null,
+            "geometryVariantId": "corner-wn",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_cracked_corner_wn.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "ff8d35e7633ba2f29c47af709ea7d34d9a9bed26990ea2e798bfae508478de44"
+          },
+          {
+            "visualVariantId": "t-nes",
+            "direction": null,
+            "geometryVariantId": "t-nes",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_cracked_t_nes.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "b5b66a695d99183a14dc55f9f75a3ccbdd5ee401087c6468c998f1a02a2538fd"
+          },
+          {
+            "visualVariantId": "t-esw",
+            "direction": null,
+            "geometryVariantId": "t-esw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_cracked_t_esw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "de15a1ac281ade4e08b11ef0c26b5cb4e5381ca94bda7e575c3b77cb5220f85c"
+          },
+          {
+            "visualVariantId": "t-swn",
+            "direction": null,
+            "geometryVariantId": "t-swn",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_cracked_t_swn.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "7e0a7b6005e849d085cd59c7c7cc0fde95c825ab952cd3cfa319d72482cebd88"
+          },
+          {
+            "visualVariantId": "t-wne",
+            "direction": null,
+            "geometryVariantId": "t-wne",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_cracked_t_wne.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "4907d7f73d67fc7680ce3952e9eaa4e2f8a02a40be20dac93d978692c3eadc30"
+          },
+          {
+            "visualVariantId": "cross-nesw",
+            "direction": null,
+            "geometryVariantId": "cross-nesw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_cracked_cross_nesw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "64969f26716e1904b837b801313db05d361a803dbbf11f064d36a2fcd531e60b"
           }
         ],
         "flooded": [
           {
-            "visualVariantId": "default",
+            "visualVariantId": "straight-ns",
             "direction": null,
-            "geometryVariantId": null,
+            "geometryVariantId": "straight-ns",
             "cosmeticVariantId": null,
-            "assetRole": "primary",
-            "productionPath": "assets/sprites/terrain/road/terrain_road_flooded.png",
-            "footprint": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_flooded_straight_ns.png",
+            "footprint": [
+              1,
+              1
+            ],
             "offset": [
               0,
               0
@@ -7616,18 +8122,271 @@
               512,
               512
             ],
-            "sha256": "29764543d2ca29b70d105d0afd678836e51b8b24cca139028f85430a8b3da8bf"
+            "sha256": "9a612ca788eabd436d78f3301c937475ff5287ab4c646f907528b7c40a16e796"
+          },
+          {
+            "visualVariantId": "straight-ew",
+            "direction": null,
+            "geometryVariantId": "straight-ew",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_flooded_straight_ew.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "a3f5c659fa5b5fb9b323f71ed0d9ad2e29f9c242637d17661a4cfaa994698865"
+          },
+          {
+            "visualVariantId": "corner-ne",
+            "direction": null,
+            "geometryVariantId": "corner-ne",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_flooded_corner_ne.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "27ed5e5cb8e1d4f2660abb5009477c73a91b8562302d5612bc81daacd1bb6ac4"
+          },
+          {
+            "visualVariantId": "corner-es",
+            "direction": null,
+            "geometryVariantId": "corner-es",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_flooded_corner_es.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "5a6aea1a645aae0469afc570aa89c1a146abf1108d189400e59a5bfd849efb2a"
+          },
+          {
+            "visualVariantId": "corner-sw",
+            "direction": null,
+            "geometryVariantId": "corner-sw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_flooded_corner_sw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "1fc7a45b69cbbb9d2011f8814027eff40ecf729753efca0a06cbe285144944f6"
+          },
+          {
+            "visualVariantId": "corner-wn",
+            "direction": null,
+            "geometryVariantId": "corner-wn",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_flooded_corner_wn.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "51b149f6fbe89f5bf93e41b0802beef5d2d00fd9fb7bf122547cfebedebdb2e8"
+          },
+          {
+            "visualVariantId": "t-nes",
+            "direction": null,
+            "geometryVariantId": "t-nes",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_flooded_t_nes.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "b43acca1e62ddc4270171560c40370cc7e768152d79ee61222f6367e429ab84a"
+          },
+          {
+            "visualVariantId": "t-esw",
+            "direction": null,
+            "geometryVariantId": "t-esw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_flooded_t_esw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "0c13e5de65b373379da446ac531c3bd2b4a6ce2885255ab11d9533db0175dadd"
+          },
+          {
+            "visualVariantId": "t-swn",
+            "direction": null,
+            "geometryVariantId": "t-swn",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_flooded_t_swn.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "993fc444df66d06353e61ac40d0890e2c5a19b32bab6384219018deabc061414"
+          },
+          {
+            "visualVariantId": "t-wne",
+            "direction": null,
+            "geometryVariantId": "t-wne",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_flooded_t_wne.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "1353b70c65a945b6e82e87d2d1a972fdb54cc6fd9dad9e3464f0205dfd509516"
+          },
+          {
+            "visualVariantId": "cross-nesw",
+            "direction": null,
+            "geometryVariantId": "cross-nesw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_flooded_cross_nesw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "9c9384b8458791c22b1851be80b6a23bf8157877d0aaf635cd9c8366d8987bcc"
           }
         ],
         "green-street": [
           {
-            "visualVariantId": "default",
+            "visualVariantId": "straight-ns",
             "direction": null,
-            "geometryVariantId": null,
+            "geometryVariantId": "straight-ns",
             "cosmeticVariantId": null,
-            "assetRole": "primary",
-            "productionPath": "assets/sprites/terrain/road/terrain_road_green_street.png",
-            "footprint": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_green_street_straight_ns.png",
+            "footprint": [
+              1,
+              1
+            ],
             "offset": [
               0,
               0
@@ -7640,18 +8399,271 @@
               512,
               512
             ],
-            "sha256": "7175027160cb938cd32b90952ce3af922c217ec6c41ef85c6d2fd0adfc737dcb"
+            "sha256": "4e9ef367255d525201229c9fa8ac93306879ca2ea965feb2f0f44676a52c1dd2"
+          },
+          {
+            "visualVariantId": "straight-ew",
+            "direction": null,
+            "geometryVariantId": "straight-ew",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_green_street_straight_ew.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "d0836a6f1e4769be3d02cf4eeacc0ed2bc9e63b3bc8ffd702b6aa50740f79a59"
+          },
+          {
+            "visualVariantId": "corner-ne",
+            "direction": null,
+            "geometryVariantId": "corner-ne",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_green_street_corner_ne.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "54e144619330ccc51b37d87747da71a0dfc6af449d89f98a956cf859406644df"
+          },
+          {
+            "visualVariantId": "corner-es",
+            "direction": null,
+            "geometryVariantId": "corner-es",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_green_street_corner_es.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "a13aa3945cddf22cab8746de0d8edd617fbf352f1f41a71dac8bf94cb290c3f1"
+          },
+          {
+            "visualVariantId": "corner-sw",
+            "direction": null,
+            "geometryVariantId": "corner-sw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_green_street_corner_sw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "c9a0ca8af8cdbc97bb1a77e2d08cd494f4a999882c0dcad37f8beec4e22dff4d"
+          },
+          {
+            "visualVariantId": "corner-wn",
+            "direction": null,
+            "geometryVariantId": "corner-wn",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_green_street_corner_wn.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "631b052744c21e5e7d1a75a26b0c9ab3edcdc006fb85bf0df594f2ccc5a3ab26"
+          },
+          {
+            "visualVariantId": "t-nes",
+            "direction": null,
+            "geometryVariantId": "t-nes",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_green_street_t_nes.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "f1cc860fefe1d4ffbc0078366edf0054ffa2cfef7fceef93446647735c29ba34"
+          },
+          {
+            "visualVariantId": "t-esw",
+            "direction": null,
+            "geometryVariantId": "t-esw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_green_street_t_esw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "1286244a368c15c6a3c7c597c62b5aae33b3dd2a330297e38075e931ff3eacfc"
+          },
+          {
+            "visualVariantId": "t-swn",
+            "direction": null,
+            "geometryVariantId": "t-swn",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_green_street_t_swn.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "b75476850f11df901e4c4b276dda800f01eff72cff13f744f723349371305caf"
+          },
+          {
+            "visualVariantId": "t-wne",
+            "direction": null,
+            "geometryVariantId": "t-wne",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_green_street_t_wne.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "12436225fd3bc2db9b999e742d33c36baf76012c063800d80b7a960d8ee88f55"
+          },
+          {
+            "visualVariantId": "cross-nesw",
+            "direction": null,
+            "geometryVariantId": "cross-nesw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_green_street_cross_nesw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "43257dda8a21f8c7f784bea96ee3265204cf135c2d5a3a93f7626dd729ad08af"
           }
         ],
         "permeable": [
           {
-            "visualVariantId": "default",
+            "visualVariantId": "straight-ns",
             "direction": null,
-            "geometryVariantId": null,
+            "geometryVariantId": "straight-ns",
             "cosmeticVariantId": null,
-            "assetRole": "primary",
-            "productionPath": "assets/sprites/terrain/road/terrain_road_permeable.png",
-            "footprint": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_permeable_straight_ns.png",
+            "footprint": [
+              1,
+              1
+            ],
             "offset": [
               0,
               0
@@ -7664,18 +8676,271 @@
               512,
               512
             ],
-            "sha256": "715e99009127d2b93e8f4882104258c7755bc04fbb9743c08ff568645d1f3a06"
+            "sha256": "a31c6a657fe9f21b6576604587d0351d1f5072d1ef1583baf40892bd114685e5"
+          },
+          {
+            "visualVariantId": "straight-ew",
+            "direction": null,
+            "geometryVariantId": "straight-ew",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_permeable_straight_ew.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "f8a0f0f777bc29aeaede5338c7382fcc53b4fcad813d83b380e8fd108acf14d5"
+          },
+          {
+            "visualVariantId": "corner-ne",
+            "direction": null,
+            "geometryVariantId": "corner-ne",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_permeable_corner_ne.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "a93ad0f02604ba80279ec30d089ac8af64dc1c58c475cfe6e51a3b31918f15ba"
+          },
+          {
+            "visualVariantId": "corner-es",
+            "direction": null,
+            "geometryVariantId": "corner-es",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_permeable_corner_es.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "67c60d9def6b198946afc18e42244c6202a2fdbc23ba2547ba91d3372536eccd"
+          },
+          {
+            "visualVariantId": "corner-sw",
+            "direction": null,
+            "geometryVariantId": "corner-sw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_permeable_corner_sw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "7b198940e6ff43ee21c81e735e2294983b3c64d6cef43d224621389f0bc03e02"
+          },
+          {
+            "visualVariantId": "corner-wn",
+            "direction": null,
+            "geometryVariantId": "corner-wn",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_permeable_corner_wn.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "9e12128e80ff3fb1cb832041e35a50cd59a5371a104b8a1ecf6a5429306a52b2"
+          },
+          {
+            "visualVariantId": "t-nes",
+            "direction": null,
+            "geometryVariantId": "t-nes",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_permeable_t_nes.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "16fb346a88f67eb5e720aafb7fae067eea7bafee30dba91436e009f803554208"
+          },
+          {
+            "visualVariantId": "t-esw",
+            "direction": null,
+            "geometryVariantId": "t-esw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_permeable_t_esw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "e6ff61a3117b802af2e9851112ce948d244e4648f82039d4fd29123901245267"
+          },
+          {
+            "visualVariantId": "t-swn",
+            "direction": null,
+            "geometryVariantId": "t-swn",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_permeable_t_swn.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "454e045c7df88db3a33d482e81959009ccd942378b071888b1153c72e93585f8"
+          },
+          {
+            "visualVariantId": "t-wne",
+            "direction": null,
+            "geometryVariantId": "t-wne",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_permeable_t_wne.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "f30bb73f3b582af92313c65ae61c71c967bfba81ea36bc1cf9763d44a8f2fb72"
+          },
+          {
+            "visualVariantId": "cross-nesw",
+            "direction": null,
+            "geometryVariantId": "cross-nesw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_permeable_cross_nesw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "6d1a2cfc0104090e2d3df5daeede0c4626521486340b62ace76a7777079d307b"
           }
         ],
         "repaired": [
           {
-            "visualVariantId": "default",
+            "visualVariantId": "straight-ns",
             "direction": null,
-            "geometryVariantId": null,
+            "geometryVariantId": "straight-ns",
             "cosmeticVariantId": null,
-            "assetRole": "primary",
-            "productionPath": "assets/sprites/terrain/road/terrain_road_repaired.png",
-            "footprint": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_repaired_straight_ns.png",
+            "footprint": [
+              1,
+              1
+            ],
             "offset": [
               0,
               0
@@ -7688,11 +8953,275 @@
               512,
               512
             ],
-            "sha256": "bab4fc1031c205e0e3bc6a470533036cf02dce2863dfa687aed1a7f3573178a5"
+            "sha256": "921ff62c45f949abb4e099d6a1f9a27d060949f6c036fbc17eaf42bb5c33bdef"
+          },
+          {
+            "visualVariantId": "straight-ew",
+            "direction": null,
+            "geometryVariantId": "straight-ew",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_repaired_straight_ew.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "9594fe17cca21dabada456ce37181a5207e6834583fe03ade26720ec91d78c5f"
+          },
+          {
+            "visualVariantId": "corner-ne",
+            "direction": null,
+            "geometryVariantId": "corner-ne",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_repaired_corner_ne.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "8d55f026251f032aa90661ffdb538d3c4bb4e57005d2dab19f7707f99bfb0092"
+          },
+          {
+            "visualVariantId": "corner-es",
+            "direction": null,
+            "geometryVariantId": "corner-es",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_repaired_corner_es.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "b1e0f5b3444ee415703bc1bd3470a199612f044a63a536135e6f799d17f7cda0"
+          },
+          {
+            "visualVariantId": "corner-sw",
+            "direction": null,
+            "geometryVariantId": "corner-sw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_repaired_corner_sw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "142713d42bae4621a05ba526608340c91d2df4656370f78ea75bad867006f8c7"
+          },
+          {
+            "visualVariantId": "corner-wn",
+            "direction": null,
+            "geometryVariantId": "corner-wn",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_repaired_corner_wn.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "1fd7be7c070cf30869aaa55f1f1543a305fecb7cc69ebc10f7888f1d3fa89aec"
+          },
+          {
+            "visualVariantId": "t-nes",
+            "direction": null,
+            "geometryVariantId": "t-nes",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_repaired_t_nes.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "1a6a480fff17fddfd0e62f966be4c60a2ab4b1489d8ed9003ff9925bcb7b0a50"
+          },
+          {
+            "visualVariantId": "t-esw",
+            "direction": null,
+            "geometryVariantId": "t-esw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_repaired_t_esw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "e6b187cd946ec1e35db3fd80a695d62fa9904e34c9c00b8f33a397f1f3caf161"
+          },
+          {
+            "visualVariantId": "t-swn",
+            "direction": null,
+            "geometryVariantId": "t-swn",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_repaired_t_swn.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "973d1116a7bf2de3e7901fadceb656622fbd50cde440936830feec0c31ba37e8"
+          },
+          {
+            "visualVariantId": "t-wne",
+            "direction": null,
+            "geometryVariantId": "t-wne",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_repaired_t_wne.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "41e94d8817ce45f2de0679531bffd930f35a7778a0c4e047f4b4a0b61940226b"
+          },
+          {
+            "visualVariantId": "cross-nesw",
+            "direction": null,
+            "geometryVariantId": "cross-nesw",
+            "cosmeticVariantId": null,
+            "assetRole": "topology",
+            "productionPath": "assets/sprites/terrain/road/terrain_road_repaired_cross_nesw.png",
+            "footprint": [
+              1,
+              1
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "anchor": [
+              256,
+              362
+            ],
+            "canvas": [
+              512,
+              512
+            ],
+            "sha256": "88f97a30b89d3301fd29872b433dbf0e9c91b253633b245a7f0853ddf0fddeb3"
           }
         ]
       },
-      "topologyMode": "surface-with-separated-network-overlays"
+      "topologyMode": "baked-connected-edge-topologies",
+      "topologyRequestField": "geometryVariantId",
+      "topologies": [
+        "straight-ns",
+        "straight-ew",
+        "corner-ne",
+        "corner-es",
+        "corner-sw",
+        "corner-wn",
+        "t-nes",
+        "t-esw",
+        "t-swn",
+        "t-wne",
+        "cross-nesw"
+      ]
     },
     "terrain.shore": {
       "kind": "terrain",

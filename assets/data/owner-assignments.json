@@ -1464,19 +1464,19 @@
     "terrain.road.baseline": {
       "familyId": "terrain.road",
       "state": "baseline",
-      "assignmentMode": "single",
-      "targetVariantCount": 1,
-      "maxVariantCount": 1,
+      "assignmentMode": "variant-pool",
+      "targetVariantCount": 11,
+      "maxVariantCount": 11,
       "directions": null,
       "assignments": [
         {
-          "sourceType": "licensed",
-          "sourcePath": "Tiles/Road_Tile7.png",
-          "visualVariantId": "default",
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_baseline_straight_ns.png",
+          "visualVariantId": "straight-ns",
           "direction": null,
-          "geometryVariantId": null,
+          "geometryVariantId": "straight-ns",
           "cosmeticVariantId": null,
-          "assetRole": "network-tile-7",
+          "assetRole": "topology",
           "footprint": [
             1,
             1
@@ -1486,43 +1486,466 @@
             0
           ],
           "alignmentStatus": "approved",
-          "alignmentReviewedAt": "2026-08-08",
+          "alignmentReviewedAt": "2026-08-09",
           "geometryRevision": 0,
-          "notes": ""
-        }
-      ],
-      "statusOverride": null,
-      "notes": ""
-    },
-    "terrain.road.green-street": {
-      "familyId": "terrain.road",
-      "state": "green-street",
-      "assignmentMode": "single",
-      "targetVariantCount": 1,
-      "maxVariantCount": 1,
-      "directions": null,
-      "assignments": [
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
         {
           "sourceType": "generated",
-          "sourcePath": "assets/sprites/terrain/road/terrain_road_green_street.png",
-          "visualVariantId": "default",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_baseline_straight_ew.png",
+          "visualVariantId": "straight-ew",
           "direction": null,
-          "geometryVariantId": null,
+          "geometryVariantId": "straight-ew",
           "cosmeticVariantId": null,
-          "assetRole": "primary",
-          "footprint": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
           "offset": [
             0,
             0
           ],
           "alignmentStatus": "approved",
-          "alignmentReviewedAt": "2026-08-08",
+          "alignmentReviewedAt": "2026-08-09",
           "geometryRevision": 0,
-          "notes": "Owner-approved production provenance: assets/data/production-art-provenance.json"
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_baseline_corner_ne.png",
+          "visualVariantId": "corner-ne",
+          "direction": null,
+          "geometryVariantId": "corner-ne",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_baseline_corner_es.png",
+          "visualVariantId": "corner-es",
+          "direction": null,
+          "geometryVariantId": "corner-es",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_baseline_corner_sw.png",
+          "visualVariantId": "corner-sw",
+          "direction": null,
+          "geometryVariantId": "corner-sw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_baseline_corner_wn.png",
+          "visualVariantId": "corner-wn",
+          "direction": null,
+          "geometryVariantId": "corner-wn",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_baseline_t_nes.png",
+          "visualVariantId": "t-nes",
+          "direction": null,
+          "geometryVariantId": "t-nes",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_baseline_t_esw.png",
+          "visualVariantId": "t-esw",
+          "direction": null,
+          "geometryVariantId": "t-esw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_baseline_t_swn.png",
+          "visualVariantId": "t-swn",
+          "direction": null,
+          "geometryVariantId": "t-swn",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_baseline_t_wne.png",
+          "visualVariantId": "t-wne",
+          "direction": null,
+          "geometryVariantId": "t-wne",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_baseline_cross_nesw.png",
+          "visualVariantId": "cross-nesw",
+          "direction": null,
+          "geometryVariantId": "cross-nesw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
         }
       ],
       "statusOverride": null,
-      "notes": ""
+      "notes": "Complete owner-approved connected-edge topology set; no endcaps or isolated tile."
+    },
+    "terrain.road.green-street": {
+      "familyId": "terrain.road",
+      "state": "green-street",
+      "assignmentMode": "variant-pool",
+      "targetVariantCount": 11,
+      "maxVariantCount": 11,
+      "directions": null,
+      "assignments": [
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_green_street_straight_ns.png",
+          "visualVariantId": "straight-ns",
+          "direction": null,
+          "geometryVariantId": "straight-ns",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_green_street_straight_ew.png",
+          "visualVariantId": "straight-ew",
+          "direction": null,
+          "geometryVariantId": "straight-ew",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_green_street_corner_ne.png",
+          "visualVariantId": "corner-ne",
+          "direction": null,
+          "geometryVariantId": "corner-ne",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_green_street_corner_es.png",
+          "visualVariantId": "corner-es",
+          "direction": null,
+          "geometryVariantId": "corner-es",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_green_street_corner_sw.png",
+          "visualVariantId": "corner-sw",
+          "direction": null,
+          "geometryVariantId": "corner-sw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_green_street_corner_wn.png",
+          "visualVariantId": "corner-wn",
+          "direction": null,
+          "geometryVariantId": "corner-wn",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_green_street_t_nes.png",
+          "visualVariantId": "t-nes",
+          "direction": null,
+          "geometryVariantId": "t-nes",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_green_street_t_esw.png",
+          "visualVariantId": "t-esw",
+          "direction": null,
+          "geometryVariantId": "t-esw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_green_street_t_swn.png",
+          "visualVariantId": "t-swn",
+          "direction": null,
+          "geometryVariantId": "t-swn",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_green_street_t_wne.png",
+          "visualVariantId": "t-wne",
+          "direction": null,
+          "geometryVariantId": "t-wne",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_green_street_cross_nesw.png",
+          "visualVariantId": "cross-nesw",
+          "direction": null,
+          "geometryVariantId": "cross-nesw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        }
+      ],
+      "statusOverride": null,
+      "notes": "Complete owner-approved connected-edge topology set; no endcaps or isolated tile."
     },
     "structure.coal-steam-plant.baseline": {
       "familyId": "structure.coal-steam-plant",
@@ -3559,122 +3982,974 @@
     "terrain.road.cracked": {
       "familyId": "terrain.road",
       "state": "cracked",
-      "assignmentMode": "single",
-      "targetVariantCount": 1,
-      "maxVariantCount": 1,
+      "assignmentMode": "variant-pool",
+      "targetVariantCount": 11,
+      "maxVariantCount": 11,
       "directions": null,
       "assignments": [
         {
           "sourceType": "generated",
-          "sourcePath": "assets/sprites/terrain/road/terrain_road_cracked.png",
-          "visualVariantId": "default",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_cracked_straight_ns.png",
+          "visualVariantId": "straight-ns",
           "direction": null,
-          "geometryVariantId": null,
+          "geometryVariantId": "straight-ns",
           "cosmeticVariantId": null,
-          "assetRole": "primary",
-          "footprint": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
           "offset": [
             0,
             0
           ],
           "alignmentStatus": "approved",
-          "alignmentReviewedAt": "2026-08-08",
+          "alignmentReviewedAt": "2026-08-09",
           "geometryRevision": 0,
-          "notes": "Owner-approved production provenance: assets/data/production-art-provenance.json"
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_cracked_straight_ew.png",
+          "visualVariantId": "straight-ew",
+          "direction": null,
+          "geometryVariantId": "straight-ew",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_cracked_corner_ne.png",
+          "visualVariantId": "corner-ne",
+          "direction": null,
+          "geometryVariantId": "corner-ne",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_cracked_corner_es.png",
+          "visualVariantId": "corner-es",
+          "direction": null,
+          "geometryVariantId": "corner-es",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_cracked_corner_sw.png",
+          "visualVariantId": "corner-sw",
+          "direction": null,
+          "geometryVariantId": "corner-sw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_cracked_corner_wn.png",
+          "visualVariantId": "corner-wn",
+          "direction": null,
+          "geometryVariantId": "corner-wn",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_cracked_t_nes.png",
+          "visualVariantId": "t-nes",
+          "direction": null,
+          "geometryVariantId": "t-nes",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_cracked_t_esw.png",
+          "visualVariantId": "t-esw",
+          "direction": null,
+          "geometryVariantId": "t-esw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_cracked_t_swn.png",
+          "visualVariantId": "t-swn",
+          "direction": null,
+          "geometryVariantId": "t-swn",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_cracked_t_wne.png",
+          "visualVariantId": "t-wne",
+          "direction": null,
+          "geometryVariantId": "t-wne",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_cracked_cross_nesw.png",
+          "visualVariantId": "cross-nesw",
+          "direction": null,
+          "geometryVariantId": "cross-nesw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
         }
       ],
       "statusOverride": null,
-      "notes": ""
+      "notes": "Complete owner-approved connected-edge topology set; no endcaps or isolated tile."
     },
     "terrain.road.flooded": {
       "familyId": "terrain.road",
       "state": "flooded",
-      "assignmentMode": "single",
-      "targetVariantCount": 1,
-      "maxVariantCount": 1,
+      "assignmentMode": "variant-pool",
+      "targetVariantCount": 11,
+      "maxVariantCount": 11,
       "directions": null,
       "assignments": [
         {
           "sourceType": "generated",
-          "sourcePath": "assets/sprites/terrain/road/terrain_road_flooded.png",
-          "visualVariantId": "default",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_flooded_straight_ns.png",
+          "visualVariantId": "straight-ns",
           "direction": null,
-          "geometryVariantId": null,
+          "geometryVariantId": "straight-ns",
           "cosmeticVariantId": null,
-          "assetRole": "primary",
-          "footprint": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
           "offset": [
             0,
             0
           ],
           "alignmentStatus": "approved",
-          "alignmentReviewedAt": "2026-08-08",
+          "alignmentReviewedAt": "2026-08-09",
           "geometryRevision": 0,
-          "notes": "Owner-approved production provenance: assets/data/production-art-provenance.json"
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_flooded_straight_ew.png",
+          "visualVariantId": "straight-ew",
+          "direction": null,
+          "geometryVariantId": "straight-ew",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_flooded_corner_ne.png",
+          "visualVariantId": "corner-ne",
+          "direction": null,
+          "geometryVariantId": "corner-ne",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_flooded_corner_es.png",
+          "visualVariantId": "corner-es",
+          "direction": null,
+          "geometryVariantId": "corner-es",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_flooded_corner_sw.png",
+          "visualVariantId": "corner-sw",
+          "direction": null,
+          "geometryVariantId": "corner-sw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_flooded_corner_wn.png",
+          "visualVariantId": "corner-wn",
+          "direction": null,
+          "geometryVariantId": "corner-wn",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_flooded_t_nes.png",
+          "visualVariantId": "t-nes",
+          "direction": null,
+          "geometryVariantId": "t-nes",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_flooded_t_esw.png",
+          "visualVariantId": "t-esw",
+          "direction": null,
+          "geometryVariantId": "t-esw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_flooded_t_swn.png",
+          "visualVariantId": "t-swn",
+          "direction": null,
+          "geometryVariantId": "t-swn",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_flooded_t_wne.png",
+          "visualVariantId": "t-wne",
+          "direction": null,
+          "geometryVariantId": "t-wne",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_flooded_cross_nesw.png",
+          "visualVariantId": "cross-nesw",
+          "direction": null,
+          "geometryVariantId": "cross-nesw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
         }
       ],
       "statusOverride": null,
-      "notes": ""
+      "notes": "Complete owner-approved connected-edge topology set; no endcaps or isolated tile."
     },
     "terrain.road.permeable": {
       "familyId": "terrain.road",
       "state": "permeable",
-      "assignmentMode": "single",
-      "targetVariantCount": 1,
-      "maxVariantCount": 1,
+      "assignmentMode": "variant-pool",
+      "targetVariantCount": 11,
+      "maxVariantCount": 11,
       "directions": null,
       "assignments": [
         {
           "sourceType": "generated",
-          "sourcePath": "assets/sprites/terrain/road/terrain_road_permeable.png",
-          "visualVariantId": "default",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_permeable_straight_ns.png",
+          "visualVariantId": "straight-ns",
           "direction": null,
-          "geometryVariantId": null,
+          "geometryVariantId": "straight-ns",
           "cosmeticVariantId": null,
-          "assetRole": "primary",
-          "footprint": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
           "offset": [
             0,
             0
           ],
           "alignmentStatus": "approved",
-          "alignmentReviewedAt": "2026-08-08",
+          "alignmentReviewedAt": "2026-08-09",
           "geometryRevision": 0,
-          "notes": "Owner-approved production provenance: assets/data/production-art-provenance.json"
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_permeable_straight_ew.png",
+          "visualVariantId": "straight-ew",
+          "direction": null,
+          "geometryVariantId": "straight-ew",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_permeable_corner_ne.png",
+          "visualVariantId": "corner-ne",
+          "direction": null,
+          "geometryVariantId": "corner-ne",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_permeable_corner_es.png",
+          "visualVariantId": "corner-es",
+          "direction": null,
+          "geometryVariantId": "corner-es",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_permeable_corner_sw.png",
+          "visualVariantId": "corner-sw",
+          "direction": null,
+          "geometryVariantId": "corner-sw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_permeable_corner_wn.png",
+          "visualVariantId": "corner-wn",
+          "direction": null,
+          "geometryVariantId": "corner-wn",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_permeable_t_nes.png",
+          "visualVariantId": "t-nes",
+          "direction": null,
+          "geometryVariantId": "t-nes",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_permeable_t_esw.png",
+          "visualVariantId": "t-esw",
+          "direction": null,
+          "geometryVariantId": "t-esw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_permeable_t_swn.png",
+          "visualVariantId": "t-swn",
+          "direction": null,
+          "geometryVariantId": "t-swn",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_permeable_t_wne.png",
+          "visualVariantId": "t-wne",
+          "direction": null,
+          "geometryVariantId": "t-wne",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_permeable_cross_nesw.png",
+          "visualVariantId": "cross-nesw",
+          "direction": null,
+          "geometryVariantId": "cross-nesw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
         }
       ],
       "statusOverride": null,
-      "notes": ""
+      "notes": "Complete owner-approved connected-edge topology set; no endcaps or isolated tile."
     },
     "terrain.road.repaired": {
       "familyId": "terrain.road",
       "state": "repaired",
-      "assignmentMode": "single",
-      "targetVariantCount": 1,
-      "maxVariantCount": 1,
+      "assignmentMode": "variant-pool",
+      "targetVariantCount": 11,
+      "maxVariantCount": 11,
       "directions": null,
       "assignments": [
         {
           "sourceType": "generated",
-          "sourcePath": "assets/sprites/terrain/road/terrain_road_repaired.png",
-          "visualVariantId": "default",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_repaired_straight_ns.png",
+          "visualVariantId": "straight-ns",
           "direction": null,
-          "geometryVariantId": null,
+          "geometryVariantId": "straight-ns",
           "cosmeticVariantId": null,
-          "assetRole": "primary",
-          "footprint": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
           "offset": [
             0,
             0
           ],
           "alignmentStatus": "approved",
-          "alignmentReviewedAt": "2026-08-08",
+          "alignmentReviewedAt": "2026-08-09",
           "geometryRevision": 0,
-          "notes": "Owner-approved production provenance: assets/data/production-art-provenance.json"
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_repaired_straight_ew.png",
+          "visualVariantId": "straight-ew",
+          "direction": null,
+          "geometryVariantId": "straight-ew",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_repaired_corner_ne.png",
+          "visualVariantId": "corner-ne",
+          "direction": null,
+          "geometryVariantId": "corner-ne",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_repaired_corner_es.png",
+          "visualVariantId": "corner-es",
+          "direction": null,
+          "geometryVariantId": "corner-es",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_repaired_corner_sw.png",
+          "visualVariantId": "corner-sw",
+          "direction": null,
+          "geometryVariantId": "corner-sw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_repaired_corner_wn.png",
+          "visualVariantId": "corner-wn",
+          "direction": null,
+          "geometryVariantId": "corner-wn",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_repaired_t_nes.png",
+          "visualVariantId": "t-nes",
+          "direction": null,
+          "geometryVariantId": "t-nes",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_repaired_t_esw.png",
+          "visualVariantId": "t-esw",
+          "direction": null,
+          "geometryVariantId": "t-esw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_repaired_t_swn.png",
+          "visualVariantId": "t-swn",
+          "direction": null,
+          "geometryVariantId": "t-swn",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_repaired_t_wne.png",
+          "visualVariantId": "t-wne",
+          "direction": null,
+          "geometryVariantId": "t-wne",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
+        },
+        {
+          "sourceType": "generated",
+          "sourcePath": "assets/sprites/terrain/road/terrain_road_repaired_cross_nesw.png",
+          "visualVariantId": "cross-nesw",
+          "direction": null,
+          "geometryVariantId": "cross-nesw",
+          "cosmeticVariantId": null,
+          "assetRole": "topology",
+          "footprint": [
+            1,
+            1
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "alignmentStatus": "approved",
+          "alignmentReviewedAt": "2026-08-09",
+          "geometryRevision": 0,
+          "notes": "Owner-approved road topology; inherits the condition source alignment."
         }
       ],
       "statusOverride": null,
-      "notes": ""
+      "notes": "Complete owner-approved connected-edge topology set; no endcaps or isolated tile."
     },
     "terrain.shore.armored": {
       "familyId": "terrain.shore",

@@ -79,6 +79,11 @@
       "id": "power-plant",
       "kind": "powerPlant",
       "name": "Riverbend Generating Station",
+      "orientation": {
+        "mirrorX": true,
+        "mode": "road-facing",
+        "roadEdge": "east"
+      },
       "w": 2,
       "x": 12,
       "y": 15
@@ -89,6 +94,11 @@
       "id": "town-hall",
       "kind": "townHall",
       "name": "Riverbend Town Hall",
+      "orientation": {
+        "mirrorX": true,
+        "mode": "road-facing",
+        "roadEdge": "east"
+      },
       "w": 2,
       "x": 3,
       "y": 14
@@ -119,6 +129,11 @@
       "id": "school",
       "kind": "school",
       "name": "Riverbend Middle School",
+      "orientation": {
+        "mirrorX": true,
+        "mode": "road-facing",
+        "roadEdge": "east"
+      },
       "w": 2,
       "x": 0,
       "y": 17
@@ -129,6 +144,11 @@
       "id": "homes-west",
       "kind": "homes",
       "name": "Willow Street Homes",
+      "orientation": {
+        "mirrorX": true,
+        "mode": "road-facing",
+        "roadEdge": "east"
+      },
       "w": 2,
       "x": 0,
       "y": 11

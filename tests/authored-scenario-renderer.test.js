@@ -7,6 +7,7 @@ import {
   authoredObjectAt,
   authoredObjectFootprint,
   authoredObjectPlacement,
+  authoredShoreQuarterTurns,
   drawNativeBuildingSprite,
   preloadAuthoredScenarioAssets,
   renderAuthoredScenario,
@@ -25,6 +26,30 @@ test("authored isometric coordinates honor scenario geometry", () => {
   assert.deepEqual(authoredIso(document, 0, 0), { x: 720, y: 112 });
   assert.deepEqual(authoredIso(document, 1, 0), { x: 748, y: 128 });
   assert.deepEqual(authoredIso(document, 0, 1), { x: 692, y: 128 });
+});
+
+test("shore artwork turns so its water side follows the neighboring water edge", () => {
+  const shore = terrain => ({ world: { cols: 3, rows: 3 }, terrain });
+  assert.equal(authoredShoreQuarterTurns(shore([
+    ["grass", "grass", "grass"],
+    ["grass", "shore", "water"],
+    ["grass", "grass", "grass"],
+  ]), 1, 1), 0);
+  assert.equal(authoredShoreQuarterTurns(shore([
+    ["grass", "grass", "grass"],
+    ["water", "shore", "grass"],
+    ["grass", "grass", "grass"],
+  ]), 1, 1), 2);
+  assert.equal(authoredShoreQuarterTurns(shore([
+    ["grass", "water", "grass"],
+    ["grass", "shore", "grass"],
+    ["grass", "grass", "grass"],
+  ]), 1, 1), 3);
+  assert.equal(authoredShoreQuarterTurns(shore([
+    ["grass", "grass", "grass"],
+    ["grass", "shore", "grass"],
+    ["grass", "water", "grass"],
+  ]), 1, 1), 1);
 });
 
 test("authored object placement and front-to-back hit testing follow rendered geometry", () => {
@@ -147,6 +172,53 @@ test("generic authored renderer traverses the complete map and object set", () =
   assert.equal(objectRequests, document.objects.length);
 });
 
+test("authored renderer mirrors an opted-in building around its production anchor", () => {
+  const drawCalls = [];
+  const mirroredDocument = structuredClone(document);
+  mirroredDocument.objects = [{
+    ...mirroredDocument.objects[0],
+    orientation: { mode: "road-facing", roadEdge: "east", mirrorX: true },
+  }];
+  const runtime = {
+    requestTerrainAsset: () => ({}),
+    drawTerrainAsset: () => false,
+    requestFutureAsset: () => ({
+      anchor: [256, 362],
+      canvas: [512, 512],
+      familyId: "test-building",
+      image: {},
+      state: "baseline",
+    }),
+    drawAsset: (...args) => {
+      drawCalls.push(args);
+      return true;
+    },
+  };
+  const gradient = { addColorStop: () => {} };
+  const context = {
+    beginPath: () => {},
+    moveTo: () => {},
+    lineTo: () => {},
+    closePath: () => {},
+    fill: () => {},
+    stroke: () => {},
+    save: () => {},
+    restore: () => {},
+    setLineDash: () => {},
+    clearRect: () => {},
+    fillRect: () => {},
+    strokeRect: () => {},
+    fillText: () => {},
+    createLinearGradient: () => gradient,
+  };
+  renderAuthoredScenario(context, mirroredDocument, state, runtime, 0, {
+    ecologicalCell: () => null,
+    operationalOverlays: () => [],
+  });
+  assert.equal(drawCalls.length, 1);
+  assert.deepEqual(drawCalls[0][4], { flipX: true });
+});
+
 test("authored renderer draws approved terrain and suppresses fallback road markings", () => {
   const roadDocument = {
     ...document,
@@ -155,11 +227,13 @@ test("authored renderer draws approved terrain and suppresses fallback road mark
     objects: [],
   };
   let terrainDraws = 0;
+  const terrainOptions = [];
   let lineDashCalls = 0;
   const runtime = {
     requestTerrainAsset: () => ({ family: "road" }),
-    drawTerrainAsset: () => {
+    drawTerrainAsset: (context, record, center, world, options = {}) => {
       terrainDraws += 1;
+      terrainOptions.push(options);
       return true;
     },
   };
@@ -184,7 +258,8 @@ test("authored renderer draws approved terrain and suppresses fallback road mark
     ...harborLoopRuntimeAdapter,
     ecologicalCell: () => ({ family: "road", condition: "baseline" }),
   });
-  assert.equal(terrainDraws, 1);
+  assert.equal(terrainDraws, 2);
+  assert.deepEqual(terrainOptions, [{ quarterTurns: 0 }, { topOnly: true }]);
   assert.equal(lineDashCalls, 0);
 });
 

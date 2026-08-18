@@ -19,8 +19,8 @@ test("durable production-art provenance covers every promoted generated sprite",
   assert.equal(provenance.schemaVersion, 1);
   assert.equal(provenance.kind, "earthworks-production-art-provenance");
   assert.equal(provenance.runtimeEnabled, false);
-  assert.equal(provenance.records.length, 200);
-  assert.equal(new Set(provenance.records.map(record => record.productionPath)).size, 200);
+  assert.equal(provenance.records.length, 261);
+  assert.equal(new Set(provenance.records.map(record => record.productionPath)).size, 261);
 
   for (const record of provenance.records) {
     assert.equal(record.approved, true, record.slotId);

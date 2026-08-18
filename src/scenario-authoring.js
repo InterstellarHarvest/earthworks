@@ -1,3 +1,5 @@
+import { buildingOrientationIssues } from "./building-orientation.js";
+
 const clone = value => globalThis.structuredClone
   ? globalThis.structuredClone(value)
   : JSON.parse(JSON.stringify(value));
@@ -259,6 +261,7 @@ export function validateScenarioDocument(document) {
     else if (objectIds.has(object.id)) errors.push(`Duplicate scenario object id: ${object.id}.`);
     objectIds.add(object.id);
     if (!Number.isInteger(object.x) || !Number.isInteger(object.y)) errors.push(`${object.id} requires integer coordinates.`);
+    errors.push(...buildingOrientationIssues(object));
   }
 
   const regionIds = new Set();

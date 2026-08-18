@@ -32,6 +32,13 @@ test("Riverbend authoring snapshot faithfully captures the current map model", (
   for (const object of riverbend.objects) {
     assert.deepEqual(scenarioPlacementIssues(riverbend, object), [], object.id);
   }
+  for (const objectId of ["power-plant", "town-hall", "school", "homes-west"]) {
+    assert.deepEqual(riverbend.objects.find(object => object.id === objectId).orientation, {
+      mirrorX: true,
+      mode: "road-facing",
+      roadEdge: "east",
+    });
+  }
 });
 
 test("authoring mutations require an explicit dev-mode toggle", () => {
@@ -103,4 +110,14 @@ test("scenario export is stable, validated, and round-trippable", () => {
   const broken = structuredClone(riverbend);
   broken.terrain.pop();
   assert.throws(() => exportScenarioDocument(broken), /Terrain must contain 20 rows/);
+});
+
+test("scenario validation rejects malformed building orientation metadata", () => {
+  const broken = structuredClone(riverbend);
+  broken.objects[0].orientation = { mode: "automatic", roadEdge: "up", mirrorX: "yes" };
+  assert.deepEqual(validateScenarioDocument(broken), [
+    "power-plant orientation mode must be road-facing.",
+    "power-plant orientation requires a north, east, south, or west roadEdge.",
+    "power-plant orientation mirrorX must be boolean.",
+  ]);
 });

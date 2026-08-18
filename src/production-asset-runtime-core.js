@@ -1,4 +1,5 @@
 import { selectEcologicalTransition } from "./ecological-autotile.js";
+import { configureCanvasImageSmoothing } from "./canvas-render-quality.js";
 import { resolveRuntimeAsset } from "./runtime-asset-resolver.js";
 import {
   RuntimeAssetRegistry,
@@ -7,6 +8,28 @@ import {
 } from "./runtime-asset-registry.js";
 
 const RUNTIME_MANIFEST = "./assets/data/runtime-assets.json";
+
+// The approved road artwork was authored on a slightly skewed source face.
+// This affine correction maps that measured face onto the canonical
+// 512×292 isometric diamond at draw time without changing its canvas or anchor.
+export const ROAD_FACE_AFFINE = Object.freeze([
+  1.0385728749269183,
+  0.03851583555549215,
+  0.11316611290943579,
+  1.0305588432415473,
+  -36.41393471843942,
+  -21.413692301110828,
+]);
+
+const normalizedQuarterTurns = value => ((Math.round(Number(value) || 0) % 4) + 4) % 4;
+
+function isometricQuarterTurnMatrix(turns, width, height) {
+  const turn = normalizedQuarterTurns(turns);
+  if (turn === 1) return [0, height / width, -width / height, 0];
+  if (turn === 2) return [-1, 0, 0, -1];
+  if (turn === 3) return [0, -height / width, width / height, 0];
+  return [1, 0, 0, 1];
+}
 
 function responseJson(response, source) {
   if (!response || ("ok" in response && !response.ok)) {
@@ -202,8 +225,21 @@ export class ProductionAssetRuntimeCore {
     const width = Math.round(canvasWidth * scale);
     const height = Math.round(canvasHeight * scale);
     context.save();
-    context.imageSmoothingEnabled = false;
+    configureCanvasImageSmoothing(context);
     context.globalAlpha *= options.alpha ?? 1;
+    if (options.affine) {
+      context.translate(targetAnchor.x, targetAnchor.y);
+      context.scale(scale, scale);
+      context.translate(-anchorX, -anchorY);
+      context.transform(...options.affine);
+      if (record.sourceRect) {
+        context.drawImage(record.image, ...record.sourceRect, 0, 0, canvasWidth, canvasHeight);
+      } else {
+        context.drawImage(record.image, 0, 0, canvasWidth, canvasHeight);
+      }
+      context.restore();
+      return true;
+    }
     if (record.flipX || options.flipX) {
       context.translate(Math.round(targetAnchor.x), 0);
       context.scale(-1, 1);
@@ -218,14 +254,66 @@ export class ProductionAssetRuntimeCore {
     return true;
   }
 
-  drawTerrainAsset(context, record, center, worldGeometry) {
+  drawTerrainTopRotation(context, record, targetAnchor, scale, quarterTurns) {
+    const turns = normalizedQuarterTurns(quarterTurns);
+    if (!turns) return;
+    const geometry = this.runtimeManifest.tileGeometry;
+    const [sourceWidth, sourceHeight] = geometry.sourceTopDiamond;
+    const [anchorX, anchorY] = record.anchor;
+    const sourceCenter = [geometry.sourceTopAnchor[0], geometry.sourceTopOffsetY + sourceHeight / 2];
+    const matrix = isometricQuarterTurnMatrix(turns, sourceWidth / 2, sourceHeight / 2);
+    const displayedWidth = sourceWidth * scale;
+    const displayedHeight = sourceHeight * scale;
+    const topCenterY = targetAnchor.y - displayedHeight / 2;
+
+    context.save();
+    configureCanvasImageSmoothing(context);
+    context.beginPath();
+    context.moveTo(targetAnchor.x, targetAnchor.y - displayedHeight);
+    context.lineTo(targetAnchor.x + displayedWidth / 2, topCenterY);
+    context.lineTo(targetAnchor.x, targetAnchor.y);
+    context.lineTo(targetAnchor.x - displayedWidth / 2, topCenterY);
+    context.closePath();
+    context.clip();
+    context.translate(targetAnchor.x, targetAnchor.y);
+    context.scale(scale, scale);
+    context.translate(-anchorX, -anchorY);
+    context.translate(sourceCenter[0], sourceCenter[1]);
+    context.transform(...matrix, 0, 0);
+    context.translate(-sourceCenter[0], -sourceCenter[1]);
+    context.drawImage(record.image, 0, 0, record.canvas[0], record.canvas[1]);
+    context.restore();
+  }
+
+  drawTerrainAsset(context, record, center, worldGeometry, options = {}) {
     if (!record || !this.runtimeManifest) return false;
     const sourceWidth = this.runtimeManifest.tileGeometry.sourceTopDiamond[0];
+    const sourceHeight = this.runtimeManifest.tileGeometry.sourceTopDiamond[1];
     const scale = worldGeometry.tileW / sourceWidth;
-    return this.drawAsset(context, record, {
+    const targetAnchor = {
       x: center.x,
       y: center.y + worldGeometry.tileH / 2,
-    }, scale);
+    };
+    if (options.topOnly) {
+      const displayedWidth = sourceWidth * scale;
+      const displayedHeight = sourceHeight * scale;
+      context.save();
+      context.beginPath();
+      context.moveTo(targetAnchor.x, targetAnchor.y - displayedHeight);
+      context.lineTo(targetAnchor.x + displayedWidth / 2, targetAnchor.y - displayedHeight / 2);
+      context.lineTo(targetAnchor.x, targetAnchor.y);
+      context.lineTo(targetAnchor.x - displayedWidth / 2, targetAnchor.y - displayedHeight / 2);
+      context.closePath();
+      context.clip();
+    }
+    const drawn = this.drawAsset(context, record, targetAnchor, scale, {
+      affine: record.familyId === "road" ? ROAD_FACE_AFFINE : undefined,
+    });
+    if (options.topOnly) context.restore();
+    if (drawn && record.familyId === "shore") {
+      this.drawTerrainTopRotation(context, record, targetAnchor, scale, options.quarterTurns);
+    }
+    return drawn;
   }
 
   async settle() {

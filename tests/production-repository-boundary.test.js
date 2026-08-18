@@ -116,7 +116,7 @@ test("CDP fallback audits every production route and enforces the same boundary"
   assert.match(verifier, /v3 mode must not load any staging resources/);
   assert.match(verifier, /procedural mode unexpectedly loaded the pending production terrain root/);
   assert.match(verifier, /assets\/sprites\/terrain\//);
-  assert.match(verifier, /assets\/data\/structural-assets\.json/);
+  assert.match(verifier, /assets\/data\/runtime-assets\.json/);
   assert.match(verifier, /assets\/scenarios\/contracts\//);
 });
 

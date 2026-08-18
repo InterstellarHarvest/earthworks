@@ -1,7 +1,7 @@
 import { ADVISORS, BUILDINGS, LAND_REGIONS, PROJECTS, WORLD, initialState, placementIssue } from "./data.js";
 import { projectSiteForProject } from "./project-sites.js";
 import { advanceDay, canStart, projectActive, projectComplete, runTest, setPlantMode, startProject } from "./simulation.js";
-import { buildingPosition, pickBuilding, pickRegion, regionPosition, render } from "./renderer.js";
+import { buildingPosition, pickBuilding, pickRegion, regionPosition, render } from "./renderer.js?v=20260818-road-facing-2";
 import { loadMotionOverlayDefaults } from "./motion-overlays.js";
 import { loadProductionAssetRuntime } from "./production-asset-runtime.js";
 import {
@@ -22,6 +22,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const canvas=$("#game-canvas"),ctx=canvas.getContext("2d"),saveKey="earthworks-riverbend-v1";
 let state=load(),ui={selected:null,selectedRegion:null,hover:null,hoverRegion:null,overlay:"none",tool:"select",buildTarget:null},modal=null,previousSpeed=1,timer=null,noticeTimer=null,advisorSelected="environment",renderTime=0,modalFocusReturn=null;
 const uiScaleKey="earthworks-ui-scale",uiScales=[1,1.15,1.3];
+const transparentPreviewBackdrop=new URLSearchParams(location.search).get("ui-preview")==="map";
 let storageWarningShown=false;
 function storageGet(key){try{return localStorage.getItem(key)}catch{return null}}
 let uiScaleIndex=Math.max(0,uiScales.indexOf(Number(storageGet(uiScaleKey)||1)));
@@ -126,4 +127,4 @@ if(state.intro){$("#intro-screen").classList.add("hidden");isolateInterface();}e
 reducedMotionQuery.addEventListener?.("change",syncMotionPreference);
 syncMotionPreference();
 applyUiScale();update();setSpeed(state.speed);
-function frame(time){renderTime=reducedMotion?0:time;render(ctx,state,ui,renderTime);requestAnimationFrame(frame);}requestAnimationFrame(frame);
+function frame(time){renderTime=reducedMotion?0:time;render(ctx,state,ui,renderTime,{transparentBackdrop:transparentPreviewBackdrop});requestAnimationFrame(frame);}requestAnimationFrame(frame);

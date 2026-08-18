@@ -142,6 +142,8 @@ def compile_manifest(runtime_enabled: bool) -> dict:
             "travelDirectionMap",
             "operationalLayers",
             "topologyMode",
+            "topologyRequestField",
+            "topologies",
         ):
             if key in metadata:
                 family[key] = metadata[key]
