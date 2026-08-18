@@ -77,7 +77,10 @@ export function ecologicalInsideCorners(catalog, source, x, y) {
   // Roads are a complete-diamond network surface. Diagonal terrain cutouts
   // remove their upper corners at bends and junctions, producing a narrowed,
   // jagged carriageway underneath otherwise-correct procedural markings.
-  if (family?.topologyMode === "surface-with-separated-network-overlays") return [];
+  if ([
+    "surface-with-separated-network-overlays",
+    "baked-connected-edge-topologies",
+  ].includes(family?.topologyMode)) return [];
   return catalog.insideCornerOverlays
     .filter(corner => {
       const [first, second] = corner.adjacentCardinals;

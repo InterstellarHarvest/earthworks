@@ -1,4 +1,5 @@
 export const TRAFFIC_CYCLE_MS = 18000;
+export const TRAFFIC_ROUTE_BOUNDS = Object.freeze({ entry: 0.4, exit: 19.6 });
 
 const clamp01 = value => Math.max(0, Math.min(1, value));
 const lerp = (from, to, amount) => from + (to - from) * clamp01(amount);
@@ -16,20 +17,20 @@ export function bridgeOpenness(time) {
 export function scheduledTraffic(time) {
   const phase = cycleTime(time);
   let boatY;
-  if (phase < 4000) boatY = lerp(-0.6, 8.6, phase / 4000);
+  if (phase < 4000) boatY = lerp(TRAFFIC_ROUTE_BOUNDS.entry, 8.6, phase / 4000);
   else if (phase < 5000) boatY = 8.6;
   else if (phase < 8500) boatY = lerp(8.6, 11.4, (phase - 5000) / 3500);
-  else boatY = lerp(11.4, 20.6, (phase - 8500) / 9500);
+  else boatY = lerp(11.4, TRAFFIC_ROUTE_BOUNDS.exit, (phase - 8500) / 9500);
 
   let truckX;
-  if (phase < 4000) truckX = lerp(-0.6, 8.1, phase / 4000);
+  if (phase < 4000) truckX = lerp(TRAFFIC_ROUTE_BOUNDS.entry, 8.1, phase / 4000);
   else if (phase < 9500) truckX = 8.1;
-  else truckX = lerp(8.1, 20.6, (phase - 9500) / 8500);
+  else truckX = lerp(8.1, TRAFFIC_ROUTE_BOUNDS.exit, (phase - 9500) / 8500);
 
   // The car uses Riverbend's north-south arterial. Its source sprite faces in
   // the positive-y isometric direction, so it can traverse the whole board
   // without visually reversing or teleporting in the middle of the map.
-  const carY = lerp(-0.6, 20.6, phase / TRAFFIC_CYCLE_MS);
+  const carY = lerp(TRAFFIC_ROUTE_BOUNDS.entry, TRAFFIC_ROUTE_BOUNDS.exit, phase / TRAFFIC_CYCLE_MS);
 
   return {
     boatY,
@@ -45,10 +46,22 @@ export function scheduledTraffic(time) {
 }
 
 export function isometricSpriteFlipForVelocity({ dx = 0, dy = 0 } = {}) {
-  if (dx > 0 && dy === 0) return true;
-  if (dy > 0 && dx === 0) return false;
-  if (dx === 0 && dy === 0) return null;
-  throw new RangeError("Riverbend vehicle art supports only positive-x or positive-y isometric travel.");
+  const direction = travelDirectionForVelocity({ dx, dy });
+  if (direction === null) return null;
+  return direction === "north" || direction === "south";
+}
+
+export function travelDirectionForVelocity({ dx = 0, dy = 0 } = {}, stationaryDirection = null) {
+  if (dx && dy) throw new RangeError("Riverbend vehicle travel must follow one cardinal grid axis.");
+  if (dx > 0) return "east";
+  if (dx < 0) return "west";
+  if (dy > 0) return "south";
+  if (dy < 0) return "north";
+  if (stationaryDirection === null) return null;
+  if (!["north", "east", "south", "west"].includes(stationaryDirection)) {
+    throw new RangeError(`Unknown stationary vehicle direction: ${stationaryDirection}.`);
+  }
+  return stationaryDirection;
 }
 
 export function bridgeLeafSceneY(column, roadRow, riverColumns) {

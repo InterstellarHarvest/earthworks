@@ -231,7 +231,21 @@
         "green-street"
       ],
       "firstReviewCondition": "baseline",
-      "topologyMode": "surface-with-separated-network-overlays"
+      "topologyMode": "baked-connected-edge-topologies",
+      "topologyRequestField": "geometryVariantId",
+      "topologies": [
+        "straight-ns",
+        "straight-ew",
+        "corner-ne",
+        "corner-es",
+        "corner-sw",
+        "corner-wn",
+        "t-nes",
+        "t-esw",
+        "t-swn",
+        "t-wne",
+        "cross-nesw"
+      ]
     },
     {
       "id": "forest-ground",

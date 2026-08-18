@@ -8,6 +8,7 @@ import {
 } from "../src/production-asset-runtime.js";
 import { RIVER_COLUMNS } from "../src/data.js";
 import { RuntimeAssetRegistry } from "../src/runtime-asset-registry.js";
+import { ROAD_FACE_AFFINE } from "../src/production-asset-runtime-core.js";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const runtimeManifest = JSON.parse(readFileSync(`${ROOT}assets/data/runtime-assets.json`, "utf8"));
@@ -53,6 +54,17 @@ test("Riverbend ecological states follow simulation recovery", () => {
   assert.deepEqual(riverbendEcologicalCell(0, 0, state), { family: "grass", condition: "baseline" });
 });
 
+test("road face correction reaches every canonical diamond edge", () => {
+  const [a, b, c, d, e, f] = ROAD_FACE_AFFINE;
+  const transform = ([x, y]) => [a * x + c * y + e, b * x + d * y + f];
+  const measured = [[273, 78.5], [505, 211.5], [241, 363.5], [10, 230]];
+  const canonical = [[256, 70], [512, 216], [256, 362], [0, 216]];
+  measured.map(transform).forEach((point, index) => {
+    assert.ok(Math.abs(point[0] - canonical[index][0]) < 1.1, `${index} x`);
+    assert.ok(Math.abs(point[1] - canonical[index][1]) < 1.1, `${index} y`);
+  });
+});
+
 test("production terrain rendering loads and draws the approved canonical sprite", async () => {
   const loaded = [];
   const registry = new RuntimeAssetRegistry({
@@ -82,6 +94,49 @@ test("production terrain rendering loads and draws the approved canonical sprite
   assert.equal(runtime.drawTerrainAsset(context, record, { x: 400, y: 200 }, { tileW: 56, tileH: 31.9375 }), true);
   assert.equal(draws.length, 1);
   assert.deepEqual(loaded, [record.source]);
+});
+
+test("road top redraw clips to the logical diamond without changing its anchor", async () => {
+  const registry = new RuntimeAssetRegistry({ loadImage: async source => ({ source }) });
+  const runtime = new ProductionAssetRuntime({ registry, runtimeManifest });
+  let record = runtime.requestTerrainAsset("road", "baseline", {
+    geometryVariantId: "straight_ns",
+  });
+  await registry.load(record.source);
+  record = runtime.requestTerrainAsset("road", "baseline", {
+    geometryVariantId: "straight_ns",
+  });
+  const points = [];
+  const context = {
+    beginPath: () => points.push(["begin"]),
+    moveTo: (...args) => points.push(["move", ...args]),
+    lineTo: (...args) => points.push(["line", ...args]),
+    closePath: () => points.push(["close"]),
+    clip: () => points.push(["clip"]),
+    drawImage: () => {},
+    save: () => {},
+    restore: () => {},
+    translate: () => {},
+    scale: () => {},
+    transform: () => {},
+    globalAlpha: 1,
+  };
+  assert.equal(runtime.drawTerrainAsset(
+    context,
+    record,
+    { x: 400, y: 200 },
+    { tileW: 56, tileH: 31.9375 },
+    { topOnly: true },
+  ), true);
+  assert.deepEqual(points.slice(0, 7), [
+    ["begin"],
+    ["move", 400, 184.03125],
+    ["line", 428, 200],
+    ["line", 400, 215.96875],
+    ["line", 372, 200],
+    ["close"],
+    ["clip"],
+  ]);
 });
 
 test("approved structural states resolve and request their registered PNG files", async () => {

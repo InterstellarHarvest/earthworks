@@ -1,9 +1,15 @@
 import { futureOperationalOverlayRequests } from "./future-operational-overlays.js";
+import { buildingSpriteFlipX } from "./building-orientation.js";
+import {
+  configureCanvasFrame,
+  configureCanvasImageSmoothing,
+} from "./canvas-render-quality.js";
 import {
   isometricFootprint,
   isometricFootprintPlacement,
 } from "./isometric-footprint.js";
 import { drawMotionOverlay, spriteMotionPlacement } from "./motion-overlays.js";
+import { roadTopologyForTerrain } from "./road-topology.js";
 
 const colors = {
   grass: ["#719d55", "#3d6740", "#9bc36d"],
@@ -183,6 +189,35 @@ const defaultAdapter = {
 
 const runtimeAdapter = adapter => ({ ...defaultAdapter, ...(adapter || {}) });
 
+const ecologicalGeometryVariant = (document, ecological, x, y) => {
+  if (ecological.geometryVariantId) return ecological.geometryVariantId;
+  if (ecological.family !== "road") return undefined;
+  return roadTopologyForTerrain(document.terrain, x, y, {
+    // Existing authored contracts contain a few pre-rule access spurs and
+    // shoreline approaches. Render them as through roads, never as endcaps.
+    continueThroughLegacyEndpoint: true,
+  });
+};
+
+const WATER_TERRAIN = new Set(["water", "river"]);
+const SHORE_ROTATION_BY_WATER_EDGE = Object.freeze({ e: 0, s: 1, w: 2, n: 3 });
+
+export function authoredShoreQuarterTurns(document, x, y) {
+  const directions = [
+    ["n", 0, -1],
+    ["e", 1, 0],
+    ["s", 0, 1],
+    ["w", -1, 0],
+  ];
+  const waterEdges = directions.filter(([, dx, dy]) =>
+    WATER_TERRAIN.has(document.terrain[y + dy]?.[x + dx]));
+  if (!waterEdges.length) return 0;
+  return SHORE_ROTATION_BY_WATER_EDGE[waterEdges[0][0]];
+}
+
+const ecologicalQuarterTurns = (document, ecological, x, y) =>
+  ecological.family === "shore" ? authoredShoreQuarterTurns(document, x, y) : 0;
+
 function drawRoadMarkings(context, document, x, y, center) {
   const road = (cellX, cellY) =>
     cellX >= 0 && cellY >= 0 && cellX < document.world.cols && cellY < document.world.rows
@@ -217,8 +252,11 @@ function drawTerrain(context, document, state, runtime, adapter, x, y, time) {
     polygon(context, points, palette[0], null);
     const record = runtime.requestTerrainAsset(ecological.family, ecological.condition, {
       seed: `${document.id}:${x}:${y}`,
+      geometryVariantId: ecologicalGeometryVariant(document, ecological, x, y),
     });
-    ecologicalDrawn = runtime.drawTerrainAsset(context, record, center, document.world);
+    ecologicalDrawn = runtime.drawTerrainAsset(context, record, center, document.world, {
+      quarterTurns: ecologicalQuarterTurns(document, ecological, x, y),
+    });
   }
   if (!ecologicalDrawn) {
     polygon(context, points, palette[0], palette[1]);
@@ -237,6 +275,18 @@ function drawTerrain(context, document, state, runtime, adapter, x, y, time) {
     }
   }
   if (terrain === "road" && !ecologicalDrawn) drawRoadMarkings(context, document, x, y, center);
+}
+
+function redrawRoadTop(context, document, state, runtime, adapter, x, y) {
+  const ecological = adapter.ecologicalCell(document, state, x, y);
+  if (ecological?.family !== "road") return false;
+  const record = runtime.requestTerrainAsset(ecological.family, ecological.condition, {
+    seed: `${document.id}:${x}:${y}`,
+    geometryVariantId: ecologicalGeometryVariant(document, ecological, x, y),
+  });
+  return runtime.drawTerrainAsset(context, record, authoredIso(document, x, y), document.world, {
+    topOnly: true,
+  });
 }
 
 function drawBuildingFallback(context, document, object, center, selectedState) {
@@ -265,7 +315,7 @@ function drawObjectSelection(context, document, object) {
 }
 
 export function drawNativeBuildingSprite(context, image, placement) {
-  context.imageSmoothingEnabled = false;
+  configureCanvasImageSmoothing(context);
   context.drawImage(image, placement.left, placement.top);
 }
 
@@ -278,15 +328,21 @@ function drawAuthoredBuilding(context, document, state, runtime, adapter, object
   const nativeWidth = record?.canvas?.[0] || 224;
   const nativeHeight = record?.canvas?.[1] || 224;
   const { anchorX, center, scale, baseline } = placement;
+  const flipX = Boolean(record.flipX || buildingSpriteFlipX(object));
   if (record.image) {
-    runtime.drawAsset(context, record, { x: anchorX, y: baseline }, scale);
+    runtime.drawAsset(context, record, { x: anchorX, y: baseline }, scale, {
+      flipX: buildingSpriteFlipX(object),
+    });
   } else {
     drawBuildingFallback(context, document, object, center, record.state);
   }
-  const motionPlacement = spriteMotionPlacement(nativeWidth, nativeHeight, anchorX, baseline, scale);
+  const motionPlacement = spriteMotionPlacement(nativeWidth, nativeHeight, anchorX, baseline, scale, flipX);
   let operationalOverlaysDrawn = 0;
   for (const overlay of adapter.operationalOverlays(document, state, object, record)) {
-    if (drawMotionOverlay(context, overlay.id, motionPlacement, time, overlay)) operationalOverlaysDrawn += 1;
+    if (drawMotionOverlay(context, overlay.id, motionPlacement, time, {
+      ...overlay,
+      flip: flipX,
+    })) operationalOverlaysDrawn += 1;
   }
   if (adapter.selectedObjectId === object.id) drawObjectSelection(context, document, object);
   return operationalOverlaysDrawn;
@@ -301,6 +357,7 @@ export async function preloadAuthoredScenarioAssets(document, state, runtime, ad
       if (!ecological) continue;
       const record = runtime.requestTerrainAsset(ecological.family, ecological.condition, {
         seed: `${document.id}:${x}:${y}`,
+        geometryVariantId: ecologicalGeometryVariant(document, ecological, x, y),
       });
       if (record?.source) terrainLoads.push(runtime.registry.load(record.source));
     }
@@ -320,14 +377,16 @@ export async function preloadAuthoredScenarioAssets(document, state, runtime, ad
 
 export function renderAuthoredScenario(context, document, state, runtime, time = 0, adapterOptions = {}) {
   const adapter = runtimeAdapter(adapterOptions);
-  context.imageSmoothingEnabled = false;
+  configureCanvasFrame(context);
   context.clearRect(0, 0, document.world.width, document.world.height);
-  const sky = context.createLinearGradient(0, 0, 0, document.world.height);
-  sky.addColorStop(0, "#79bdc7");
-  sky.addColorStop(0.55, "#cde2bd");
-  sky.addColorStop(1, "#91ad7d");
-  context.fillStyle = sky;
-  context.fillRect(0, 0, document.world.width, document.world.height);
+  if (!adapterOptions.transparentBackdrop) {
+    const sky = context.createLinearGradient(0, 0, 0, document.world.height);
+    sky.addColorStop(0, "#79bdc7");
+    sky.addColorStop(0.55, "#cde2bd");
+    sky.addColorStop(1, "#91ad7d");
+    context.fillStyle = sky;
+    context.fillRect(0, 0, document.world.width, document.world.height);
+  }
   drawWorldBase(context, document);
 
   const tiles = [];
@@ -336,6 +395,11 @@ export function renderAuthoredScenario(context, document, state, runtime, time =
   }
   tiles.sort((a, b) => a.x + a.y - (b.x + b.y) || a.y - b.y);
   for (const tile of tiles) drawTerrain(context, document, state, runtime, adapter, tile.x, tile.y, time);
+  // Terrain sprites retain their approved 3D sidewalls. Repainting road tops
+  // after the terrain depth pass prevents an adjacent tile's sidewall from
+  // covering a connected NW–SE road edge, while the logical diamond clip
+  // preserves the original canvas, anchor, and outer map sidewalls.
+  for (const tile of tiles) redrawRoadTop(context, document, state, runtime, adapter, tile.x, tile.y);
 
   const objects = [...document.objects].sort((a, b) => objectDepth(a) - objectDepth(b));
   let operationalOverlaysDrawn = 0;

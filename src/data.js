@@ -3,12 +3,12 @@ export const RIVER_COLUMNS = Object.freeze([9, 10]);
 export const MAIN_ROAD_ROW = 10;
 
 export const BUILDINGS = [
-  { id:"power-plant", kind:"powerPlant", name:"Riverbend Generating Station", x:12, y:15, w:2, h:2, description:"A 32 MW municipal gas plant on a hardened utility campus. A buried cooling-water line connects it to the river; recent complaints mention haze and unusually warm discharge." },
-  { id:"town-hall", kind:"townHall", name:"Riverbend Town Hall", x:4, y:14, w:2, h:2, description:"The consultant office, department advisors, town budget, and scenario objectives are managed here." },
+  { id:"power-plant", kind:"powerPlant", name:"Riverbend Generating Station", x:12, y:15, w:2, h:2, orientation:{ mode:"road-facing", roadEdge:"east", mirrorX:true }, description:"A 32 MW municipal gas plant on a hardened utility campus. A buried cooling-water line connects it to the river; recent complaints mention haze and unusually warm discharge." },
+  { id:"town-hall", kind:"townHall", name:"Riverbend Town Hall", x:4, y:14, w:2, h:2, orientation:{ mode:"road-facing", roadEdge:"east", mirrorX:true }, description:"The consultant office, department advisors, town budget, and scenario objectives are managed here." },
   { id:"north-farm", kind:"farmstead", name:"Northbank Cooperative", x:3, y:3, w:2, h:2, description:"A productive cooperative growing corn and vegetables along the upper river valley." },
   { id:"market", kind:"market", name:"Riverside Market", x:17, y:4, w:2, h:2, description:"Local produce, shops, and weekend stalls generate tax and agricultural income from a dry civic plaza." },
-  { id:"school", kind:"school", name:"Riverbend Middle School", x:1, y:17, w:2, h:2, description:"A sensitive population center. The health department closely watches local air quality." },
-  { id:"homes-west", kind:"homes", name:"Willow Street Homes", x:1, y:11, w:2, h:2, description:"A compact neighborhood downwind of the generating station during prevailing summer winds." },
+  { id:"school", kind:"school", name:"Riverbend Middle School", x:1, y:17, w:2, h:2, orientation:{ mode:"road-facing", roadEdge:"east", mirrorX:true }, description:"A sensitive population center. The health department closely watches local air quality." },
+  { id:"homes-west", kind:"homes", name:"Willow Street Homes", x:1, y:11, w:2, h:2, orientation:{ mode:"road-facing", roadEdge:"east", mirrorX:true }, description:"A compact neighborhood downwind of the generating station during prevailing summer winds." },
   { id:"homes-east", kind:"homes", name:"Millbank Homes", x:7, y:15, w:2, h:2, description:"Homes near the riverfront. Water quality and tourism strongly affect this neighborhood." },
   { id:"waterfront", kind:"waterfront", name:"Old Mill Waterfront", x:7, y:11, w:2, h:2, description:"A small public promenade whose visitors and businesses depend on a healthy river." },
   { id:"substation", kind:"substation", name:"Regional Grid Intertie", x:17, y:8, w:2, h:2, description:"Imports electricity during shortages and exports up to 12 MW when Riverbend has a surplus." },

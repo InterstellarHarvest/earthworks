@@ -157,7 +157,7 @@ assert.deepEqual(
   "production loaded the unapproved ecological v2 candidate",
 );
 for (const required of [
-  "/assets/data/structural-assets.json",
+  "/assets/data/runtime-assets.json",
   "/assets/data/motion-overlay-defaults.json",
 ]) assert.ok(paths.includes(required), `production did not load ${required}`);
 assert.ok(
@@ -172,7 +172,7 @@ console.log(JSON.stringify({
   liveStagingPaths: staging.length,
   liveStagingRoots: [],
   productionTerrainRoot: terrainMode === "v3" ? "/assets/sprites/terrain/" : null,
-  productionStructuralManifest: true,
+  productionRuntimeManifest: true,
   productionMotionDefaults: true,
   productionScenarioContracts: true,
 }, null, 2));

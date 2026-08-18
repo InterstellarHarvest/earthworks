@@ -1,3 +1,5 @@
+import { configureCanvasImageSmoothing } from "./canvas-render-quality.js";
+
 const DEFAULTS_URL = new URL("../assets/data/motion-overlay-defaults.json", import.meta.url);
 
 let approvedDefaults = Object.freeze({});
@@ -561,7 +563,7 @@ export function drawMotionOverlay(ctx, id, placement, time, options = {}) {
   const speed = options.speed ?? state.speed ?? 100;
   const opacity = options.opacity ?? state.opacity ?? 100;
   ctx.save();
-  ctx.imageSmoothingEnabled = false;
+  configureCanvasImageSmoothing(ctx);
   ctx.globalAlpha *= options.alpha ?? opacity / 100;
   ctx.translate(placement.left, placement.top);
   ctx.scale(placement.scaleX, placement.scaleY);

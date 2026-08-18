@@ -31,7 +31,7 @@ try {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(`${baseUrl}/scenarios/play/?scenario=harbor-loop&state=initial`, { waitUntil: "networkidle" });
-    await page.waitForFunction(() => /Initial landfill emergency/.test(
+    await page.waitForFunction(() => /Initial pressure/.test(
       document.querySelector("#status")?.textContent || "",
     ));
     assert.doesNotMatch(await page.locator("#status").textContent(), /asset fallback/);
@@ -85,6 +85,7 @@ try {
     await page.goto(`${baseUrl}/scenarios/play/?scenario=harbor-loop&state=initial`, { waitUntil: "networkidle" });
     await page.waitForFunction(() => !document.querySelector("#session-summary")?.textContent.includes("Loading"));
     assert.match(await page.locator("#session-warning").textContent(), /Local storage is unavailable/);
+    await page.locator("#begin-contract").click();
     await page.locator(".project button:not(:disabled)").first().click();
     assert.match(await page.locator("#session-summary").textContent(), /1 active/);
     assert.match(await page.locator("#session-warning").textContent(), /Progress could not be saved locally/);
@@ -137,7 +138,7 @@ try {
     await context.close();
   }
 
-  console.log("Verified runtime retry, pending-art procedural rendering, clipboard fallback, and denied-storage recovery");
+  console.log("Verified contract retry, production rendering, clipboard fallback, and denied-storage recovery");
 } finally {
   await browser.close();
 }
